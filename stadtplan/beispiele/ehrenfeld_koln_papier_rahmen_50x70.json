@@ -1,0 +1,42 @@
+{
+ "titel": "Ehrenfeld",
+ "untertitel": "Köln",
+ "stil": "papier",
+ "format": "50x70",
+ "layout": "rahmen",
+ "mitte": [
+  50.950330349999994,
+  6.91126105
+ ],
+ "radius_m": 1100.0,
+ "strassennamen_gesetzt": 169,
+ "fakten": {
+  "flaeche_km2": 3.68,
+  "strassen": 94,
+  "strassen_km": 43.2,
+  "laengste_strasse": "Vogelsanger Straße",
+  "laengste_strasse_km": 2.52,
+  "gruen_prozent": 2.8,
+  "wasser_prozent": 0.0,
+  "strassen_mit_bekanntem_namensgeber": 18
+ },
+ "geschichten": [
+  {
+   "strasse": "Oskar-Jäger-Straße",
+   "text": "Oskar Jäger (1830–1910), deutscher Historiker und Pädagoge",
+   "mensch": true
+  },
+  {
+   "strasse": "Leyendeckerstraße",
+   "text": "Wilhelm Leyendecker (1816–1891), deutscher Unternehmer und Ratsmitglied in Köln",
+   "mensch": true
+  },
+  {
+   "strasse": "Wilhelm-Mauser-Straße",
+   "text": "Wilhelm Mauser (1834–1882), deutscher Waffenkonstrukteur und Fabrikant",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}
