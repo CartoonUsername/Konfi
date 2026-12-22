@@ -6,7 +6,7 @@ Stand: Dezember 2026. Was ich geprüft habe und was nicht, steht jeweils dabei. 
 
 - **Produkt:** Viertel-Poster nach Maß, gedruckt auf Bestellung durch einen Druckpartner, ohne Lager.
 - **Der besondere Touch:** nicht „irgendeine Stadtkarte“, sondern *dein Viertel*, jede Straße beim Namen, mit den Geschichten hinter den Straßennamen und deinen eigenen Orten.
-- **Wie es Kunden findet:** eine eigene Seite pro Viertel (SEO, wie bei emscraft24), dazu Pinterest mit dem bestehenden Pin-Tool. Keine Kaltakquise.
+- **Wie es Kunden findet:** eine eigene Seite pro Viertel (SEO), dazu Pinterest mit dem bestehenden Pin-Tool. Keine Kaltakquise.
 - **Gebaut ist:** der komplette Kartengenerator (`generator/`), 6 Stile, 3 Layouts, Mockups, Stapelverarbeitung, Kennzahlen pro Viertel.
 - **Fehlt noch:** Shop, Rechtstexte, Render-Server für die Live-Vorschau, Anbindung an den Druckpartner, die ersten Seiten.
 
@@ -95,7 +95,8 @@ Kunde ─► Shopify (Seite pro Viertel / Konfigurator)
 
 | Thema | Was zu klären ist |
 |---|---|
-| Gewerbe / Umsatzsteuer | Du betreibst mit emscraft24 vermutlich schon ein Gewerbe. Der neue Shop ist dann eine zusätzliche Tätigkeit im selben Gewerbe (beim Gewerbeamt die Tätigkeit ergänzen lassen). **Die Kleinunternehmerregelung zählt die Umsätze beider Shops zusammen**; bei knapp 24.000 € Jahresumsatz mit emscraft24 bist du nah an der Grenze. Mit Steuerberater klären. |
+| Gewerbe / Umsatzsteuer | Eigenes Gewerbe anmelden. Kleinunternehmerregelung ist am Anfang möglich (mit Steuerberatung klären). |
+| Nebentätigkeit | emscraft24 ist dein Arbeitgeber, nicht deine Firma: Arbeitsvertrag prüfen, Nebentätigkeit bei Bedarf anzeigen, weder Domain noch Mail, Daten oder Inhalte des Arbeitgebers verwenden. |
 | Impressum, Datenschutz, AGB, Widerruf | Pflicht. Rechtstexte über einen Dienst erzeugen lassen (z. B. IT-Recht Kanzlei oder Händlerbund, gegen Monatsgebühr), nicht selbst schreiben. |
 | Widerruf bei Personalisierung | Waren nach Kundenspezifikation (eigener Text, eigene Orte) sind vom Widerruf ausgenommen. Bei reinen Katalog-Postern ohne Änderung ist das **unklar**, darum im Zweifel 14 Tage Widerruf anbieten oder rechtlich klären lassen. |
 | OpenStreetMap | „© OpenStreetMap-Mitwirkende“ auf dem Poster (ist drin) **und** im Shop sichtbar. |
@@ -114,7 +115,7 @@ Kunde ─► Shopify (Seite pro Viertel / Konfigurator)
 6. **Zahlung, Rechnung, Bestellmails:** Standard, Mailtexte auf Deutsch, Hinweis „Poster wird auf Bestellung für dich gedruckt“.
 7. **Testbestellung** mit echter Zahlung (kleiner Betrag) und Prüfung der Rechnung.
 
-## 6. SEO (wie bei emscraft24)
+## 6. SEO
 
 **Prinzip:** Jede Seite ist ein echtes, bestellbares Produkt mit einer **eigenen Karte** (Bild ist pro Viertel verschieden), **eigenen Zahlen** und, wo belegt, **eigenen Geschichten**. So ist der Inhalt einzigartig und nicht „Text mit ausgetauschtem Ort“, wovor Google Seiten abwertet.
 
@@ -171,7 +172,7 @@ Faustregel für den Start: Wer dich nicht per Suche findet, kauft nicht. Darum z
 ## 11. Offene Fragen an dich
 
 1. Welcher Druckpartner war besser (Qualität, Papier, Ankunft gerollt oder gefaltet), und was hat dich ein Poster 50×70 inklusive Versand gekostet?
-2. Läuft emscraft24 mit Umsatzsteuer, und wie ist die Steuerlage (Kleinunternehmer ja/nein)?
+2. Hast du schon ein eigenes Gewerbe, und erlaubt dein Arbeitsvertrag eine Nebentätigkeit?
 3. Neuer Shopify-Shop oder der vorhandene Testshop „Mein Shop 4“ (der Test läuft dort noch)?
 4. Name: Kiezkarte oder ein anderer?
 5. Gelato und Prodigi haben je eine API: Soll die Bestellung später automatisch laufen, oder reicht dir Handarbeit bis zur 30. Bestellung?
