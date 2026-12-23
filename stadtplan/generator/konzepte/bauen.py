@@ -3,7 +3,7 @@
   python3 bauen.py                     Schriftkarten aller Viertel und je ein Muster für 3D und Weg
   python3 bauen.py bestellung.json     ein persönliches Poster nach Kundenangaben (3d oder weg)
 
-bestellung.json für 3D:  {"art":"3d","stadt":"Köln","adresse":"Körnerstraße 10, Köln","titel":"Familie Becker","zeile":"EHRENFELD · KÖLN"}
+bestellung.json für 3D:  {"art":"3d","stadt":"Köln","adresse":"Körnerstraße 10, Köln","titel":"Bei Mia & Ben","zeile":"EHRENFELD · KÖLN"}
 für den Weg:             {"art":"weg","stadt":"Köln","namen":"Lena & Jonas","zeile":"Unser Weg",
                           "orte":[{"adresse":"...","text":"Erstes Date","jahr":"2019"}, ...]}
 """
@@ -70,7 +70,7 @@ if __name__ == "__main__":
         bestellung(json.load(open(sys.argv[1])))
     else:
         schriftkarten()
-        bestellung({"art": "3d", "stadt": "Köln", "adresse": "Körnerstraße, Ehrenfeld, Köln", "titel": "Familie Becker",
+        bestellung({"art": "3d", "stadt": "Köln", "adresse": "Körnerstraße, Ehrenfeld, Köln", "titel": "Bei Mia & Ben",
                     "zeile": "EHRENFELD · KÖLN"})
         bestellung({"art": "weg", "stadt": "Köln", "namen": "Lena & Jonas", "zeile": "Unser Weg durch Ehrenfeld", "orte": [
             {"lat": 50.9472, "lon": 6.9105, "text": "Erstes Date", "jahr": "2019"},

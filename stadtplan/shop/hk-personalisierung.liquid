@@ -14,7 +14,7 @@
   </label>
   {%- if p.handle == 'kiez-in-3d' -%}
     <label>Straße und Hausnummer *<input type="text" name="properties[Adresse]" form="{{ f }}" required maxlength="80"></label>
-    <label>Titel auf dem Poster *<input type="text" name="properties[Titel]" form="{{ f }}" required maxlength="28" placeholder="z. B. Familie Becker"></label>
+    <label>Titel auf dem Poster *<input type="text" name="properties[Titel]" form="{{ f }}" required maxlength="28" placeholder="z. B. Bei Mia &amp; Ben"></label>
     <label>Unterzeile<input type="text" name="properties[Unterzeile]" form="{{ f }}" maxlength="40" placeholder="z. B. Ehrenfeld · Köln"></label>
   {%- else -%}
     <label>Eure Namen *<input type="text" name="properties[Namen]" form="{{ f }}" required maxlength="28" placeholder="z. B. Lena &amp; Jonas"></label>
