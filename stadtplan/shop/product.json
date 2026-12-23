@@ -3,25 +3,6 @@
     "main": {
       "type": "product-information",
       "blocks": {
-        "disclosures_3Uh8eA": {
-          "type": "disclosures",
-          "name": "t:names.disclosures",
-          "settings": {
-            "heading": "Disclosures",
-            "heading_preset": "h5",
-            "open_by_default": false,
-            "icon": "caret",
-            "disclosure_heading_preset": "paragraph",
-            "text_color": "",
-            "dividers": true,
-            "divider_color": "{{ settings.color_palette.color4 }}",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
         "media-gallery": {
           "type": "_product-media-gallery",
           "static": true,
@@ -101,18 +82,6 @@
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "reviews": {
-              "type": "review",
-              "settings": {
-                "stars_style": "shaded",
-                "show_number": true,
-                "text_color": "",
-                "type_preset": "paragraph",
-                "width": "100%",
-                "alignment": "left"
               },
               "blocks": {}
             },
@@ -378,7 +347,7 @@
                           "type": "text",
                           "name": "t:names.heading",
                           "settings": {
-                            "text": "<p>Made with care</p>",
+                            "text": "<p>Auf Bestellung gedruckt</p>",
                             "width": "100%",
                             "max_width": "normal",
                             "alignment": "center",
@@ -460,7 +429,7 @@
                           "type": "text",
                           "name": "t:names.heading",
                           "settings": {
-                            "text": "<p>Great value</p>",
+                            "text": "<p>Drei Größen</p>",
                             "width": "100%",
                             "max_width": "normal",
                             "alignment": "center",
@@ -587,7 +556,7 @@
                           "type": "text",
                           "name": "t:names.heading",
                           "settings": {
-                            "text": "<p>Elegant design</p>",
+                            "text": "<p>Echte Kartendaten</p>",
                             "width": "100%",
                             "max_width": "normal",
                             "alignment": "center",
@@ -669,7 +638,7 @@
                           "type": "text",
                           "name": "t:names.heading",
                           "settings": {
-                            "text": "<p>Quality materials</p>",
+                            "text": "<p>Ohne Rahmen</p>",
                             "width": "100%",
                             "max_width": "normal",
                             "alignment": "center",
@@ -742,7 +711,7 @@
                     "text_McjMWz": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>This product is crafted with quality materials to ensure durability and performance. Designed with your convenience in mind, it seamlessly fits into your everyday life.</p>",
+                        "text": "<p>Poster ohne Rahmen in 30 × 40, 50 × 70 oder 70 × 100 cm. Es wird erst gedruckt, wenn du bestellst. Kartendaten © OpenStreetMap-Mitwirkende.</p>",
                         "width": "100%",
                         "max_width": "normal",
                         "alignment": "left",
@@ -772,7 +741,7 @@
                 "accordion_row_aaFerA": {
                   "type": "_accordion-row",
                   "settings": {
-                    "heading": "Shipping & Returns",
+                    "heading": "Versand und Widerruf",
                     "open_by_default": false,
                     "icon": "none",
                     "width": 20
@@ -781,7 +750,7 @@
                     "text_DNPAct": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>We strive to process and ship all orders in a timely manner, working diligently to ensure that your items are on their way to you as soon as possible. </p><p>We are committed to ensuring a positive shopping experience for all our customers. If for any reason you wish to return an item, we invite you to reach out to our team for assistance, and we will evaluate every return request with care and consideration.</p>",
+                        "text": "<p>Alles zur Lieferung steht unter <a href=\"/pages/versand\">Versand und Lieferung</a>.</p><p>Poster mit deinen persönlichen Angaben werden eigens für dich angefertigt und sind vom Widerruf ausgeschlossen. Für alle anderen gilt unsere <a href=\"/pages/widerruf\">Widerrufsbelehrung</a>.</p>",
                         "width": "100%",
                         "max_width": "normal",
                         "alignment": "left",
@@ -822,7 +791,6 @@
           },
           "block_order": [
             "text_GnyQiN",
-            "reviews",
             "price_a7krng",
             "variant_picker_R3rGDr",
             "hk_personalisierung",
@@ -833,9 +801,7 @@
           ]
         }
       },
-      "block_order": [
-        "disclosures_3Uh8eA"
-      ],
+      "block_order": [],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
@@ -949,7 +915,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<p>Shop The Full Collection</p>",
+                "text": "<p>Weitere Viertel</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "center",
