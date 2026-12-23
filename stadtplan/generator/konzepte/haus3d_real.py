@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Realistisches Kiez-Modell (Niedersachsen): Luftbild (DOP20) auf Dächern und Boden, Hausformen aus LoD2,
+"""Kiez als Architekturmodell (Niedersachsen): Flächen und Dachfarben aus dem Luftbild (DOP20), Straßen aus OpenStreetMap, Hausformen aus LoD2,
 Bäume aus den Höhendaten. Wandfarben stehen in keinem Datensatz: die wählt der Kunde.
   python3 haus3d_real.py --lat .. --lon .. --zeile "STRASSE · ORT" --cache /pfad --out /pfad/poster [--vorschau]
   eigenes Haus: --wand "#9A5544" --klinker  bzw.  --wand "#EDE6D6"   (optional --dach "#5A4A48")"""
 import argparse
+import colorsys
 import math
 import os
 import random
@@ -21,8 +22,8 @@ import haus3d_echt as echt
 from basis import cairo, farbe, text
 from haus3d_nds import LOD, laden, raster, stac
 
-KLINKER = ["#9A5544", "#8C4A3C", "#A9654C", "#7E4E45"]
-PUTZ = ["#E9E2D3", "#DCD3C0", "#F2EEE4", "#CFC6B6"]
+KLINKER = ["#B06A55", "#A25C4B", "#BC7A5E", "#96645A"]
+PUTZ = ["#EFE7D6", "#E4D9C2", "#F6F1E6", "#D8CFBE"]
 
 
 def linear(h):
@@ -70,23 +71,77 @@ def netz(name, polys, mat):
     return bpy.context.collection.objects[-1] if name not in bpy.data.objects else bpy.data.objects[name]
 
 
+def modellboden(rgb, pflanze, strassen, r, groesse=3072):
+    """Ruhiger Modellboden: Grün, Pflaster, Erde und Sand wie im Luftbild, Straßen und Wege sauber aus der Karte."""
+    n = 1100
+    klein = np.array(Image.fromarray(rgb).resize((n, n), Image.BICUBIC).filter(ImageFilter.MedianFilter(5)), np.float32) / 255
+    hell, tief = klein.max(axis=2), klein.min(axis=2)
+    satt = (hell - tief) / (hell + 1e-6)
+    gruen = np.array(Image.fromarray((pflanze * 255).astype(np.uint8)).resize((n, n), Image.BILINEAR)) > 127
+    klassen = [(gruen, "#A3BC80"),
+               (~gruen & (satt < 0.15) & (hell <= 0.8), "#CBC6BD"),
+               (~gruen & (satt >= 0.15) & (hell <= 0.8), "#CFBF9F"),
+               (~gruen & (hell > 0.8), "#E8DDC2")]
+    beste, bild = np.zeros((groesse, groesse), np.float32), np.zeros((groesse, groesse, 3), np.uint8)
+    for wahl, c in klassen:  # weich zusammenfassen, die stärkste Fläche gewinnt: keine Flecken
+        m = Image.fromarray((wahl * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(9)).resize((groesse, groesse), Image.BILINEAR)
+        m = np.array(m, np.float32)
+        sieg = m >= beste
+        beste[sieg] = m[sieg]
+        bild[sieg] = [int(v * 255) for v in farbe(c)]
+    karte = Image.fromarray(bild)
+    z = ImageDraw.Draw(karte)
+
+    def punkte(ring):
+        return [((px + r) / (2 * r) * groesse, (r - py) / (2 * r) * groesse) for px, py in ring.coords]
+
+    kreis = Point(0, 0).buffer(r, 90)
+    for name, c in (("parken", "#C2BEB8"), ("gehweg", "#EEE9DD"), ("fahrbahn", "#A9A6A6"), ("mitte", "#F6F4EE"), ("pfad", "#E2D2AE")):
+        g = strassen[name].intersection(kreis)
+        for teil in getattr(g, "geoms", [g]):
+            if teil.geom_type == "Polygon" and not teil.is_empty:
+                z.polygon(punkte(teil.exterior), fill=c)
+    korn = np.random.default_rng(3).normal(0, 2.5, (groesse, groesse, 1))
+    return Image.fromarray(np.clip(np.array(karte) + korn, 0, 255).astype(np.uint8))
+
+
+def dachfarbe(fuss, rgb, r):
+    """Echte Dachfarbe aus dem Luftbild, etwas beruhigt."""
+    n = rgb.shape[0]
+    maske = Image.new("L", (n, n), 0)
+    z = ImageDraw.Draw(maske)
+    innen = fuss.buffer(-0.6)
+    innen = fuss if innen.is_empty else innen
+    for g in getattr(innen, "geoms", [innen]):
+        z.polygon([((px + r) / (2 * r) * n, (r - py) / (2 * r) * n) for px, py in g.exterior.coords], fill=1)
+    wahl = rgb[np.array(maske) > 0]
+    if not len(wahl):
+        return "#8A7C78"
+    h, sa, v = colorsys.rgb_to_hsv(*(np.median(wahl, axis=0) / 255))
+    if sa < 0.14 or 0.5 < h < 0.8:
+        h, sa = 0.6, 0.07
+    else:
+        sa = min(0.55, sa * 1.35)
+    return "#%02X%02X%02X" % tuple(int(c * 255) for c in colorsys.hsv_to_rgb(h, sa, min(0.82, 0.14 + 0.82 * v)))
+
+
 def krone(mat, seed):
     """Eine Krone aus vielen kleinen, unregelmäßigen Laubballen."""
     z = random.Random(seed)
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3, radius=1)
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1)
     o = bpy.context.object
     roh = [v.co.copy() for v in o.data.vertices]
     fl = [list(p.vertices) for p in o.data.polygons]
     bpy.data.objects.remove(o)
     ecken, flaechen = [], []
-    for _ in range(46):
+    for nr in range(150):
         while True:
             c = Vector((z.uniform(-1, 1), z.uniform(-1, 1), z.uniform(-1, 1)))
-            if 0.35 < c.length < 1:
+            if 0.55 < c.length < 1 or (nr < 12 and c.length < 0.4):
                 break
-        c *= 0.82
-        rad, n = z.uniform(0.2, 0.34), len(ecken)
-        ecken += [c + v * rad * z.uniform(0.6, 1.35) for v in roh]
+        c *= 0.88
+        rad, n = (0.42 if nr < 12 else z.uniform(0.11, 0.19)), len(ecken)
+        ecken += [c + v * rad * z.uniform(0.75, 1.2) for v in roh]
         flaechen += [[n + i for i in f] for f in fl]
     me = bpy.data.meshes.new("krone")
     me.from_pydata(ecken, [], flaechen)
@@ -106,8 +161,12 @@ def daten(a):
 
     echt.kacheln = kacheln
     alle = list(echt.gebaeude(x, y, a.radius + 90))
-    drin = [h for h in alle if h[0].distance(Point(0, 0)) < a.radius - 4]  # alles, was in den Kreis ragt
-    r = max([a.radius] + [math.hypot(*c) + 2 for h in drin for g in getattr(h[0], "geoms", [h[0]]) for c in g.exterior.coords])
+    r = a.radius
+    for _ in range(4):  # die Scheibe wächst, bis die angeschnittenen Häuser ganz darauf stehen
+        drin = [h for h in alle if h[0].distance(Point(0, 0)) < r - 3]
+        aussen = max(math.hypot(*c) + 2 for h in drin for g in getattr(h[0], "geoms", [h[0]]) for c in g.exterior.coords)
+        r = min(max(r, aussen), a.radius + 30)
+    drin = [h for h in alle if h[0].centroid.distance(Point(0, 0)) < r - 3]
     zwischen = os.path.join(a.cache, f"ausschnitt_{x:.0f}_{y:.0f}_{r:.0f}.npz")
     if not os.path.exists(zwischen):
         kach = stac("dop", "DOP", bbox)
@@ -127,8 +186,10 @@ def rendern(a):
     n = hoehen.shape[0]
     rgb = np.moveaxis(dop[:3], 0, -1).astype(np.uint8)
     pflanze = (dop[3] - dop[0]) / (dop[3] + dop[0] + 1e-6) > 0.18
-    bild = Image.fromarray(rgb).resize((2048, 2048), Image.BICUBIC).filter(ImageFilter.SMOOTH)
-    bild = ImageEnhance.Color(ImageEnhance.Brightness(bild).enhance(1.08)).enhance(1.25)
+    x, y = echt.UTM.transform(a.lon, a.lat)
+    osm = laden("https://api.openstreetmap.org/api/0.6/map?bbox=" + ",".join(
+        f"{v:.5f}" for v in (a.lon - .0025, a.lat - .0016, a.lon + .0025, a.lat + .0016)), os.path.join(a.cache, "ausschnitt.osm"))
+    bild = modellboden(rgb, pflanze, bunt.wege(a.lat, a.lon, x, y, datei=osm), r)
     datei = os.path.abspath(a.out + "_boden.png")
     bild.save(datei)
 
@@ -164,13 +225,13 @@ def rendern(a):
             bunt.fenster(w, rahmen_l, glas_l, tuer_l, 1.0, w is tw)
 
     for i, (_, f) in enumerate(haeuser):
-        haus(i, f, z.choice(mauern) if z.random() < 0.75 else z.choice(putze), None)
+        haus(i, f, z.choice(mauern) if z.random() < 0.75 else z.choice(putze), echt.material(f"dk{i}", dachfarbe(_, rgb, r), 0.85))
         trauf += [rs[0] for rs in f["Roof"]]
     fuss, f = held
     wand_held = mauer(a.wand, "kh") if a.klinker else echt.material("ph", a.wand, 0.95)
-    haus("held", f, wand_held, echt.material("dh", a.dach, 0.8) if a.dach else None)
+    haus("held", f, wand_held, echt.material("dh", a.dach or dachfarbe(fuss, rgb, r), 0.8))
     trauf += [rs[0] for rs in f["Roof"]]
-    bunt.kanten("trauf", trauf, 0.07, leiste)
+    bunt.kanten("trauf", trauf, 0.11, leiste)
     netz("rahmen", rahmen_l, weiss)
     netz("glas", glas_l, glas)
     netz("tueren", tuer_l, tuer)
@@ -190,17 +251,18 @@ def rendern(a):
             continue
         gesetzt.append((px, py))
         stueck = rgb[max(ii[k] - 6, 0):ii[k] + 7, max(jj[k] - 6, 0):jj[k] + 7].reshape(-1, 3)
-        c = np.clip(np.median(stueck, axis=0) * 0.45 + np.array(z.choice([(48, 66, 30), (58, 74, 34), (40, 58, 30)])), 25, 190)
+        c = np.array(z.choice([(112, 138, 84), (128, 150, 90), (96, 126, 82), (142, 156, 96), (104, 132, 92)]))
         key = tuple((c // 22).astype(int))
         if key not in kronen:
             kronen[key] = [krone(echt.material(f"l{len(kronen)}", "#%02X%02X%02X" % tuple(int(v) for v in c), 0.9), len(kronen) * 3 + t) for t in range(2)]
-        rad = min(3.8, max(1.1, pz * 0.33))
-        hoch = max(min(pz, 18) - rad, rad * 0.8 + 0.6)
+        rad = min(3.6, max(1.0, pz * 0.3))
+        hz = min(max((min(pz, 17) - 1.6) / 2, rad * 0.8), rad * 1.7)  # Krone füllt die echte Höhe
+        hoch = max(min(pz, 17) - hz, hz + 0.4)
         o = bpy.data.objects.new("baum", z.choice(kronen[key]))
-        o.location, o.scale, o.rotation_euler = (px, py, hoch), (rad, rad, rad * 1.1), (0, 0, z.uniform(0, 6.3))
+        o.location, o.scale, o.rotation_euler = (px, py, hoch), (rad, rad, hz), (0, 0, z.uniform(0, 6.3))
         bpy.context.collection.objects.link(o)
-        netz("stamm", [[[(px - .2, py, 0), (px + .2, py, 0), (px + .2, py, hoch), (px - .2, py, hoch)]],
-                       [[(px, py - .2, 0), (px, py + .2, 0), (px, py + .2, hoch), (px, py - .2, hoch)]]], stamm)
+        netz("stamm", [[[(px - .3, py, 0), (px + .3, py, 0), (px + .3, py, hoch), (px - .3, py, hoch)]],
+                       [[(px, py - .3, 0), (px, py + .3, 0), (px, py + .3, hoch), (px, py - .3, hoch)]]], stamm)
     print(f"{len(haeuser) + 1} Gebäude, {len(gesetzt)} Bäume", flush=True)
 
     szene = bpy.context.scene
@@ -213,15 +275,15 @@ def rendern(a):
     ko.rotation_euler = richtung.to_track_quat("Z", "Y").to_euler()
     szene.camera = ko
     sonne = bpy.data.lights.new("s", "SUN")
-    sonne.energy, sonne.angle, sonne.color = 2.6, math.radians(2), (1.0, 0.93, 0.82)
+    sonne.energy, sonne.angle, sonne.color = 2.2, math.radians(9), (1.0, 0.94, 0.85)
     so = bpy.data.objects.new("s", sonne)
     so.rotation_euler = (math.radians(50), 0, math.radians(a.dreh - 55))
     szene.collection.objects.link(so)
     welt = bpy.data.worlds.new("w")
     welt.use_nodes = True
     hg = welt.node_tree.nodes["Background"]
-    hg.inputs["Color"].default_value = (0.7, 0.8, 1.0, 1)
-    hg.inputs["Strength"].default_value = 0.5
+    hg.inputs["Color"].default_value = (0.86, 0.88, 0.95, 1)
+    hg.inputs["Strength"].default_value = 0.65
     szene.world = welt
     szene.render.engine = "CYCLES"
     szene.cycles.samples = 10 if a.vorschau else a.proben
@@ -238,7 +300,7 @@ def rendern(a):
         bpy.context.view_layer.update()
 
     pixel = 1100 if a.vorschau else a.pixel
-    bild_von(Vector((0, 0, 0)), 2 * r * 1.03, pixel, "_modell.png")
+    bild_von(Vector((0, 0, 0)), 2 * r * 1.16, pixel, "_modell.png")
     spitze = max(q[2] for rs in f["Roof"] for q in rs[0])
     v = world_to_camera_view(szene, ko, Vector((mitte.x, mitte.y, spitze)))
     l, u, re_, ob = fuss.bounds
@@ -276,7 +338,7 @@ def poster(a, haus):
         c.paint()
         text(c, a.titel, 250, 618, "Cormorant Garamond", 44, ink, True, 2)
         text(c, a.zeile, 250, 647, "Montserrat", 10, rot, True, 3)
-        text(c, "Gebäude, Höhen, Luftbild: © GeoBasis-DE / LGLN (CC BY 4.0), verändert", 250, 684, "Montserrat", 5, ink)
+        text(c, "Gebäude, Höhen, Luftbild: © GeoBasis-DE / LGLN (CC BY 4.0), verändert · Karte: © OpenStreetMap-Mitwirkende", 250, 684, "Montserrat", 5, ink)
 
     def zeiger(c):
         c.set_source_rgb(*rot)
