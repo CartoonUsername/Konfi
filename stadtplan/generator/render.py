@@ -8,6 +8,7 @@ import cairocffi as cairo
 from shapely import affinity
 from shapely.geometry import LineString, MultiLineString, Point, Polygon, box
 from shapely.ops import linemerge, substring, unary_union
+from shapely.strtree import STRtree
 
 from stile import HW_GROUP, HW_MIN, HW_ORDER, HW_REAL, LABEL_HW, STILE
 
@@ -300,6 +301,15 @@ def labels_platzieren(st, cfg, plan):
     for pb in pin_blocks:
         for c in cells(pb.bounds):
             grid.setdefault(c, []).append(pb)
+    quer = [(r["name"], HW_GROUP[r["hw"]] in ("major", "sec"), r["line_mm"]) for r in plan["roads"] if HW_GROUP[r["hw"]] != "path"]
+    baum = STRtree([q[2] for q in quer])
+
+    def kreuzt(win, name, nur_haupt):
+        for i in baum.query(win):
+            n2, haupt, ln = quer[i]
+            if n2 != name and (haupt or not nur_haupt) and win.crosses(ln):
+                return True
+        return False
     for (name, major), lines in order:
         drin = im_viertel(lines)
         merged = linemerge(MultiLineString(lines)) if len(lines) > 1 else lines[0]
@@ -321,8 +331,11 @@ def labels_platzieren(st, cfg, plan):
                 L = p.length
                 limit = 3 if L > w * 5 else (2 if L > w * 3 else 1)
                 used = []
-                starts = sorted([(L - w) * k / 10 for k in range(11)], key=lambda a: abs(a - (L - w) / 2))
-                for a in starts:
+                starts = sorted([(L - w) * k / 20 for k in range(21)], key=lambda a: abs(a - (L - w) / 2))
+                # erst Stellen ohne Kreuzung, dann notfalls nur Nebenstrassen kreuzen, nie eine Hauptstrasse
+                sauber = [a for a in starts if not kreuzt(substring(p, a, a + w), name, False)]
+                notfalls = [a for a in starts if a not in sauber and not kreuzt(substring(p, a, a + w), name, True)]
+                for a in sauber + notfalls:
                     if total >= maxn or len(used) >= limit:
                         break
                     if any(abs(a - u) < w * 1.35 for u in used):
@@ -357,6 +370,14 @@ def _glyphs_on_path(ctx, st, lab):
     total = tw(ctx, name, track)
     L = line.length
     d = (L - total) / 2
+    band = substring(line, max(d - fs * 0.35, 0), min(d + total + fs * 0.35, L))
+    ctx.new_path()
+    _line_path(ctx, band)
+    ctx.set_line_cap(cairo.LINE_CAP_BUTT)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    ctx.set_line_width(fs * 1.18)
+    ctx.set_source_rgba(*col(st["halo"]))
+    ctx.stroke()
     for ch in name:
         adv = ctx.text_extents(ch)[4]
         mid = d + adv / 2

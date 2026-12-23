@@ -56,7 +56,7 @@
    6.91126105
   ],
   "radius_m": 1728.4695749887128,
-  "strassennamen_gesetzt": 139,
+  "strassennamen_gesetzt": 140,
   "fakten": {
    "flaeche_km2": 3.68,
    "strassen": 97,
@@ -102,7 +102,7 @@
    6.91126105
   ],
   "radius_m": 1728.4695749887128,
-  "strassennamen_gesetzt": 203,
+  "strassennamen_gesetzt": 202,
   "fakten": {
    "flaeche_km2": 3.68,
    "strassen": 97,
@@ -137,6 +137,144 @@
    "vorschau": "ehrenfeld_koln_papier_rahmen_70x100_vorschau.jpg"
   }
  },
+ "Nippes, Nippes, Köln|50x70": {
+  "titel": "Nippes",
+  "untertitel": "Köln",
+  "stil": "salbei",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   50.963671000000005,
+   6.954954900000001
+  ],
+  "radius_m": 1212.6659227317914,
+  "strassennamen_gesetzt": 219,
+  "fakten": {
+   "flaeche_km2": 2.97,
+   "strassen": 109,
+   "strassen_km": 42.1,
+   "laengste_strasse": "Kempener Straße",
+   "laengste_strasse_km": 2.9,
+   "gruen_prozent": 21.4,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 23
+  },
+  "geschichten": [
+   {
+    "strasse": "Konrad-Adenauer-Ufer",
+    "text": "Konrad Adenauer (1876–1967), deutscher Politiker (Zentrum; CDU), Bundeskanzler",
+    "mensch": true
+   },
+   {
+    "strasse": "Elsa-Brändström-Straße",
+    "text": "Elsa Brändström (1888–1948), schwedische Philanthropin",
+    "mensch": true
+   },
+   {
+    "strasse": "Amsterdamer Straße",
+    "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
+    "mensch": false
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "nippes_koln_salbei_rahmen_50x70.pdf",
+   "vorschau": "nippes_koln_salbei_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Nippes, Nippes, Köln|30x40": {
+  "titel": "Nippes",
+  "untertitel": "Köln",
+  "stil": "salbei",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   50.963671000000005,
+   6.954954900000001
+  ],
+  "radius_m": 1309.4527154553618,
+  "strassennamen_gesetzt": 156,
+  "fakten": {
+   "flaeche_km2": 2.97,
+   "strassen": 109,
+   "strassen_km": 42.1,
+   "laengste_strasse": "Kempener Straße",
+   "laengste_strasse_km": 2.9,
+   "gruen_prozent": 21.4,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 23
+  },
+  "geschichten": [
+   {
+    "strasse": "Konrad-Adenauer-Ufer",
+    "text": "Konrad Adenauer (1876–1967), deutscher Politiker (Zentrum; CDU), Bundeskanzler",
+    "mensch": true
+   },
+   {
+    "strasse": "Amsterdamer Straße",
+    "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
+    "mensch": false
+   },
+   {
+    "strasse": "Neusser Straße",
+    "text": "benannt nach Neuss, Großstadt am Rhein in Nordrhein-Westfalen",
+    "mensch": false
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "nippes_koln_salbei_rahmen_30x40.pdf",
+   "vorschau": "nippes_koln_salbei_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Nippes, Nippes, Köln|70x100": {
+  "titel": "Nippes",
+  "untertitel": "Köln",
+  "stil": "salbei",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   50.963671000000005,
+   6.954954900000001
+  ],
+  "radius_m": 1175.4313177796744,
+  "strassennamen_gesetzt": 216,
+  "fakten": {
+   "flaeche_km2": 2.97,
+   "strassen": 109,
+   "strassen_km": 42.1,
+   "laengste_strasse": "Kempener Straße",
+   "laengste_strasse_km": 2.9,
+   "gruen_prozent": 21.4,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 23
+  },
+  "geschichten": [
+   {
+    "strasse": "Konrad-Adenauer-Ufer",
+    "text": "Konrad Adenauer (1876–1967), deutscher Politiker (Zentrum; CDU), Bundeskanzler",
+    "mensch": true
+   },
+   {
+    "strasse": "Elsa-Brändström-Straße",
+    "text": "Elsa Brändström (1888–1948), schwedische Philanthropin",
+    "mensch": true
+   },
+   {
+    "strasse": "Amsterdamer Straße",
+    "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
+    "mensch": false
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "nippes_koln_salbei_rahmen_70x100.pdf",
+   "vorschau": "nippes_koln_salbei_rahmen_70x100_vorschau.jpg"
+  }
+ },
  "Kreuzberg, Berlin|50x70": {
   "titel": "Kreuzberg",
   "untertitel": "Berlin",
@@ -148,7 +286,7 @@
    13.410579349999999
   ],
   "radius_m": 3214.6446902039465,
-  "strassennamen_gesetzt": 371,
+  "strassennamen_gesetzt": 366,
   "fakten": {
    "flaeche_km2": 10.35,
    "strassen": 209,
@@ -194,7 +332,7 @@
    13.410579349999999
   ],
   "radius_m": 3214.6446902039465,
-  "strassennamen_gesetzt": 221,
+  "strassennamen_gesetzt": 218,
   "fakten": {
    "flaeche_km2": 10.35,
    "strassen": 209,
@@ -240,7 +378,7 @@
    13.410579349999999
   ],
   "radius_m": 3214.6446902039465,
-  "strassennamen_gesetzt": 351,
+  "strassennamen_gesetzt": 348,
   "fakten": {
    "flaeche_km2": 10.35,
    "strassen": 209,
@@ -286,7 +424,7 @@
    13.434476649999999
   ],
   "radius_m": 2853.592831729781,
-  "strassennamen_gesetzt": 379,
+  "strassennamen_gesetzt": 383,
   "fakten": {
    "flaeche_km2": 10.98,
    "strassen": 224,
@@ -332,7 +470,7 @@
    13.434476649999999
   ],
   "radius_m": 2853.592831729781,
-  "strassennamen_gesetzt": 224,
+  "strassennamen_gesetzt": 222,
   "fakten": {
    "flaeche_km2": 10.98,
    "strassen": 224,
@@ -378,7 +516,7 @@
    13.434476649999999
   ],
   "radius_m": 2853.592831729781,
-  "strassennamen_gesetzt": 369,
+  "strassennamen_gesetzt": 366,
   "fakten": {
    "flaeche_km2": 10.98,
    "strassen": 224,
@@ -454,7 +592,7 @@
    9.98253655
   ],
   "radius_m": 1259.133797578205,
-  "strassennamen_gesetzt": 159,
+  "strassennamen_gesetzt": 160,
   "fakten": {
    "flaeche_km2": 2.65,
    "strassen": 75,
@@ -484,7 +622,7 @@
    9.98253655
   ],
   "radius_m": 1130.26249934775,
-  "strassennamen_gesetzt": 180,
+  "strassennamen_gesetzt": 181,
   "fakten": {
    "flaeche_km2": 2.65,
    "strassen": 75,
@@ -514,7 +652,7 @@
    10.01416455
   ],
   "radius_m": 2123.713799835194,
-  "strassennamen_gesetzt": 318,
+  "strassennamen_gesetzt": 319,
   "fakten": {
    "flaeche_km2": 7.52,
    "strassen": 141,
@@ -560,7 +698,7 @@
    10.01416455
   ],
   "radius_m": 2293.2142727154705,
-  "strassennamen_gesetzt": 240,
+  "strassennamen_gesetzt": 239,
   "fakten": {
    "flaeche_km2": 7.52,
    "strassen": 141,
@@ -606,7 +744,7 @@
    10.01416455
   ],
   "radius_m": 2058.5056968565204,
-  "strassennamen_gesetzt": 304,
+  "strassennamen_gesetzt": 305,
   "fakten": {
    "flaeche_km2": 7.52,
    "strassen": 141,
@@ -652,7 +790,7 @@
    11.6011221
   ],
   "radius_m": 800,
-  "strassennamen_gesetzt": 130,
+  "strassennamen_gesetzt": 129,
   "fakten": {},
   "geschichten": [
    {
@@ -689,7 +827,7 @@
    11.6011221
   ],
   "radius_m": 800,
-  "strassennamen_gesetzt": 99,
+  "strassennamen_gesetzt": 101,
   "fakten": {},
   "geschichten": [
    {
@@ -763,7 +901,7 @@
    11.5899503
   ],
   "radius_m": 800,
-  "strassennamen_gesetzt": 143,
+  "strassennamen_gesetzt": 141,
   "fakten": {},
   "geschichten": [
    {
@@ -800,7 +938,7 @@
    11.5899503
   ],
   "radius_m": 800,
-  "strassennamen_gesetzt": 120,
+  "strassennamen_gesetzt": 122,
   "fakten": {},
   "geschichten": [
    {
@@ -837,7 +975,7 @@
    11.5899503
   ],
   "radius_m": 800,
-  "strassennamen_gesetzt": 144,
+  "strassennamen_gesetzt": 147,
   "fakten": {},
   "geschichten": [
    {
@@ -920,7 +1058,7 @@
    12.33418485
   ],
   "radius_m": 1163.4901201890225,
-  "strassennamen_gesetzt": 113,
+  "strassennamen_gesetzt": 114,
   "fakten": {
    "flaeche_km2": 1.75,
    "strassen": 42,
@@ -966,7 +1104,7 @@
    12.33418485
   ],
   "radius_m": 1163.4901201890225,
-  "strassennamen_gesetzt": 143,
+  "strassennamen_gesetzt": 145,
   "fakten": {
    "flaeche_km2": 1.75,
    "strassen": 42,
@@ -1012,7 +1150,7 @@
    12.3714634
   ],
   "radius_m": 1364.0393855902275,
-  "strassennamen_gesetzt": 125,
+  "strassennamen_gesetzt": 123,
   "fakten": {
    "flaeche_km2": 2.38,
    "strassen": 35,
@@ -1058,7 +1196,7 @@
    12.3714634
   ],
   "radius_m": 1364.0393855902275,
-  "strassennamen_gesetzt": 100,
+  "strassennamen_gesetzt": 102,
   "fakten": {
    "flaeche_km2": 2.38,
    "strassen": 35,
@@ -1104,7 +1242,7 @@
    12.3714634
   ],
   "radius_m": 1364.0393855902275,
-  "strassennamen_gesetzt": 128,
+  "strassennamen_gesetzt": 127,
   "fakten": {
    "flaeche_km2": 2.38,
    "strassen": 35,
@@ -1137,144 +1275,6 @@
   "dateien": {
    "pdf": "sudvorstadt_leipzig_terracotta_rahmen_70x100.pdf",
    "vorschau": "sudvorstadt_leipzig_terracotta_rahmen_70x100_vorschau.jpg"
-  }
- },
- "Nippes, Nippes, Köln|50x70": {
-  "titel": "Nippes",
-  "untertitel": "Köln",
-  "stil": "salbei",
-  "format": "50x70",
-  "layout": "rahmen",
-  "mitte": [
-   50.963671000000005,
-   6.954954900000001
-  ],
-  "radius_m": 1212.6659227317914,
-  "strassennamen_gesetzt": 217,
-  "fakten": {
-   "flaeche_km2": 2.97,
-   "strassen": 109,
-   "strassen_km": 42.1,
-   "laengste_strasse": "Kempener Straße",
-   "laengste_strasse_km": 2.9,
-   "gruen_prozent": 21.4,
-   "wasser_prozent": 0.0,
-   "strassen_mit_bekanntem_namensgeber": 23
-  },
-  "geschichten": [
-   {
-    "strasse": "Konrad-Adenauer-Ufer",
-    "text": "Konrad Adenauer (1876–1967), deutscher Politiker (Zentrum; CDU), Bundeskanzler",
-    "mensch": true
-   },
-   {
-    "strasse": "Elsa-Brändström-Straße",
-    "text": "Elsa Brändström (1888–1948), schwedische Philanthropin",
-    "mensch": true
-   },
-   {
-    "strasse": "Amsterdamer Straße",
-    "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
-    "mensch": false
-   }
-  ],
-  "pins": [],
-  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
-  "dateien": {
-   "pdf": "nippes_koln_salbei_rahmen_50x70.pdf",
-   "vorschau": "nippes_koln_salbei_rahmen_50x70_vorschau.jpg"
-  }
- },
- "Nippes, Nippes, Köln|30x40": {
-  "titel": "Nippes",
-  "untertitel": "Köln",
-  "stil": "salbei",
-  "format": "30x40",
-  "layout": "rahmen",
-  "mitte": [
-   50.963671000000005,
-   6.954954900000001
-  ],
-  "radius_m": 1309.4527154553618,
-  "strassennamen_gesetzt": 154,
-  "fakten": {
-   "flaeche_km2": 2.97,
-   "strassen": 109,
-   "strassen_km": 42.1,
-   "laengste_strasse": "Kempener Straße",
-   "laengste_strasse_km": 2.9,
-   "gruen_prozent": 21.4,
-   "wasser_prozent": 0.0,
-   "strassen_mit_bekanntem_namensgeber": 23
-  },
-  "geschichten": [
-   {
-    "strasse": "Konrad-Adenauer-Ufer",
-    "text": "Konrad Adenauer (1876–1967), deutscher Politiker (Zentrum; CDU), Bundeskanzler",
-    "mensch": true
-   },
-   {
-    "strasse": "Amsterdamer Straße",
-    "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
-    "mensch": false
-   },
-   {
-    "strasse": "Neusser Straße",
-    "text": "benannt nach Neuss, Großstadt am Rhein in Nordrhein-Westfalen",
-    "mensch": false
-   }
-  ],
-  "pins": [],
-  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
-  "dateien": {
-   "pdf": "nippes_koln_salbei_rahmen_30x40.pdf",
-   "vorschau": "nippes_koln_salbei_rahmen_30x40_vorschau.jpg"
-  }
- },
- "Nippes, Nippes, Köln|70x100": {
-  "titel": "Nippes",
-  "untertitel": "Köln",
-  "stil": "salbei",
-  "format": "70x100",
-  "layout": "rahmen",
-  "mitte": [
-   50.963671000000005,
-   6.954954900000001
-  ],
-  "radius_m": 1175.4313177796744,
-  "strassennamen_gesetzt": 214,
-  "fakten": {
-   "flaeche_km2": 2.97,
-   "strassen": 109,
-   "strassen_km": 42.1,
-   "laengste_strasse": "Kempener Straße",
-   "laengste_strasse_km": 2.9,
-   "gruen_prozent": 21.4,
-   "wasser_prozent": 0.0,
-   "strassen_mit_bekanntem_namensgeber": 23
-  },
-  "geschichten": [
-   {
-    "strasse": "Konrad-Adenauer-Ufer",
-    "text": "Konrad Adenauer (1876–1967), deutscher Politiker (Zentrum; CDU), Bundeskanzler",
-    "mensch": true
-   },
-   {
-    "strasse": "Elsa-Brändström-Straße",
-    "text": "Elsa Brändström (1888–1948), schwedische Philanthropin",
-    "mensch": true
-   },
-   {
-    "strasse": "Amsterdamer Straße",
-    "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
-    "mensch": false
-   }
-  ],
-  "pins": [],
-  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
-  "dateien": {
-   "pdf": "nippes_koln_salbei_rahmen_70x100.pdf",
-   "vorschau": "nippes_koln_salbei_rahmen_70x100_vorschau.jpg"
   }
  }
 }
