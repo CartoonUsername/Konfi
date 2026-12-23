@@ -49,18 +49,22 @@ def herz(c, x, y, r):
     c.close_path()
 
 
-def poster(d, a, stil, ziel):
+FORMATE = {"30x40": (300, 400), "50x70": (500, 700), "70x100": (700, 1000)}  # mm
+
+
+def poster(d, a, stil, ziel, format="50x70"):
     bg, strasse, wasser, gruen, geb, schrift, rot = (None if h is None else render.col(h) for h in STILE[stil])
-    W, H = 500, 700
-    fx, fy, fw, fh = 38, 38, 424, 500
+    bmm, hmm = FORMATE[format]
+    W, H = 500, 500 * hmm / bmm  # gezeichnet wird immer 500 breit, das PDF skaliert aufs Format
+    fx, fy, fw, fh = 38, 38, 424, H - 200
     s = fw / (2 * a.radius)
 
     def xy(p):
         return fx + fw / 2 + p[0] * s, fy + fh / 2 - p[1] * s
 
-    pdf = cairo.PDFSurface(ziel, W * PT, H * PT)
+    pdf = cairo.PDFSurface(ziel, bmm * PT, hmm * PT)
     c = cairo.Context(pdf)
-    c.scale(PT, PT)
+    c.scale(PT * bmm / W, PT * bmm / W)
     c.set_source_rgba(*bg)
     c.paint()
     c.save()
@@ -117,11 +121,11 @@ def poster(d, a, stil, ziel):
         c.set_source_rgba(*farbe)
         render.put(c, text, W / 2, y, sperr * size)
 
-    zeile(a.titel.upper(), 602, "Montserrat", 46, schrift, False, .28)
-    zeile(a.namen, 634, "Cormorant Garamond", 27, schrift, True)
-    zeile(a.zeile.upper(), 656, "Montserrat", 9.5, schrift, False, .22)
-    zeile(f"{a.lat:.4f}° N  ·  {a.lon:.4f}° E", 672, "Montserrat", 8, schrift, False, .2)
-    zeile("Kartendaten © OpenStreetMap-Mitwirkende", 690, "Montserrat", 5, schrift)
+    zeile(a.titel.upper(), H - 98, "Montserrat", 46, schrift, False, .28)
+    zeile(a.namen, H - 66, "Cormorant Garamond", 27, schrift, True)
+    zeile(a.zeile.upper(), H - 44, "Montserrat", 9.5, schrift, False, .22)
+    zeile(f"{a.lat:.4f}° N  ·  {a.lon:.4f}° E", H - 28, "Montserrat", 8, schrift, False, .2)
+    zeile("Kartendaten © OpenStreetMap-Mitwirkende", H - 10, "Montserrat", 5, schrift)
     pdf.finish()
 
 
@@ -249,7 +253,8 @@ if __name__ == "__main__":
     os.makedirs(a.out, exist_ok=True)
     d, raw, proj = daten_holen(a.ort, a.lat, a.lon, a.radius)
     for stil in STILE:
-        poster(d, a, stil, os.path.join(a.out, f"zuhause_{stil}.pdf"))
+        for f in FORMATE:
+            poster(d, a, stil, os.path.join(a.out, f"zuhause_{stil}_{f}.pdf"), f)
     modell(d, raw, proj, a, os.path.join(a.out, "stadt3d"))
     holz(d, a, os.path.join(a.out, "holz.svg"))
     print("fertig")
