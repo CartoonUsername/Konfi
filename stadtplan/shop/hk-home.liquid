@@ -1,0 +1,313 @@
+{%- assign s = section.settings -%}
+<div class="hk">
+  <div class="hk-hero">
+    <div class="hk-hero-text">
+      <p class="hk-kicker">{{ s.kicker }}</p>
+      <h1>{{ s.title }}</h1>
+      <p class="hk-lead">{{ s.lead }}</p>
+      <div class="hk-btns"><a class="hk-btn" href="{{ s.link1 }}">{{ s.button1 }}</a><a class="hk-btn hk-btn-2" href="{{ s.link2 }}">{{ s.button2 }}</a></div>
+    </div>
+    <div class="hk-hero-img"><img src="{{ s.hero | image_url: width: 1600 }}" alt="Poster von Ehrenfeld im Wohnzimmer" fetchpriority="high"></div>
+  </div>
+
+  <ul class="hk-trust">
+    {%- for b in section.blocks -%}{%- if b.type == 'trust' -%}<li {{ b.shopify_attributes }}><strong>{{ b.settings.title }}</strong><span>{{ b.settings.text }}</span></li>{%- endif -%}{%- endfor -%}
+  </ul>
+
+  <div class="hk-wrap">
+    <h2>{{ s.cat_title }}</h2>
+    <div class="hk-cats">
+      {%- for b in section.blocks -%}{%- if b.type == 'category' -%}
+      <a class="hk-cat" href="{{ b.settings.link }}" {{ b.shopify_attributes }}><img src="{{ b.settings.image | image_url: width: 1000 }}" alt="{{ b.settings.title }}" loading="lazy"><span class="hk-cat-t">{{ b.settings.title }}</span><span>{{ b.settings.text }}</span></a>
+      {%- endif -%}{%- endfor -%}
+    </div>
+  </div>
+
+  <div class="hk-wrap">
+    <h2>{{ s.grid_title }}</h2>
+    <div class="hk-grid">
+      {%- for b in section.blocks -%}{%- if b.type == 'poster' -%}
+      <a class="hk-card" href="{{ b.settings.link }}" {{ b.shopify_attributes }}><img src="{{ b.settings.image | image_url: width: 800 }}" alt="{{ b.settings.title }}" loading="lazy"><strong>{{ b.settings.title }}</strong><span>{{ b.settings.text }}</span></a>
+      {%- endif -%}{%- endfor -%}
+    </div>
+    <p class="hk-cities">{%- for b in section.blocks -%}{%- if b.type == 'city' -%}<a href="{{ b.settings.link }}" {{ b.shopify_attributes }}>{{ b.settings.title }}</a>{%- endif -%}{%- endfor -%}</p>
+  </div>
+
+  <div class="hk-how"><div class="hk-wrap">
+    <h2>{{ s.how_title }}</h2>
+    <ol>
+      {%- for b in section.blocks -%}{%- if b.type == 'step' -%}<li {{ b.shopify_attributes }}><strong>{{ b.settings.title }}</strong><span>{{ b.settings.text }}</span></li>{%- endif -%}{%- endfor -%}
+    </ol>
+  </div></div>
+
+  <div class="hk-story">
+    <img src="{{ s.story_image | image_url: width: 1200 }}" alt="Stadtplan-Poster über einem Schreibtisch" loading="lazy">
+    <div><h2>{{ s.story_title }}</h2><p>{{ s.story_text }}</p><a class="hk-btn" href="{{ s.story_link }}">{{ s.story_button }}</a></div>
+  </div>
+
+  <div class="hk-wrap hk-faq">
+    <h2>{{ s.faq_title }}</h2>
+    {%- for b in section.blocks -%}{%- if b.type == 'faq' -%}<details {{ b.shopify_attributes }}><summary>{{ b.settings.title }}</summary><p>{{ b.settings.text }}</p></details>{%- endif -%}{%- endfor -%}
+  </div>
+</div>
+
+{% stylesheet %}
+.hk{grid-column:1/-1;width:100%;--a:#9E4A33;--s:#E9DECB;--i:#2B221E;--p:#F5EFE3;color:var(--i)}
+.hk img{display:block;width:100%;height:100%;object-fit:cover}
+.hk h1,.hk h2{font-family:var(--font-heading--family);font-weight:600;color:var(--i);margin:0;line-height:1.05;text-wrap:balance}
+.hk h1{font-size:clamp(2.6rem,5.4vw,5rem)}
+.hk h2{font-size:clamp(2rem,3.4vw,3rem);text-align:center;margin-bottom:32px}
+.hk-wrap{max-width:1240px;margin:0 auto;padding:72px 24px}
+.hk-hero{display:grid;grid-template-columns:5fr 6fr;min-height:min(78vh,720px);background:var(--s)}
+.hk-hero-text{display:flex;flex-direction:column;justify-content:center;gap:20px;padding:56px clamp(24px,6vw,96px)}
+.hk-hero-img{position:relative;min-height:420px}.hk-hero-img img{position:absolute;inset:0;object-position:60% 40%}
+.hk p{margin:0}
+.hk-kicker{text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;color:var(--a);font-weight:600}
+.hk-lead{font-size:1.1rem;line-height:1.6;max-width:34ch}
+.hk-btns{display:flex;flex-wrap:wrap;gap:12px}
+.hk a.hk-btn{display:inline-block;align-self:flex-start;background:var(--a);color:#F5EFE3;padding:14px 28px;border:1px solid var(--a);border-radius:2px;text-decoration:none;font-weight:600}
+.hk a.hk-btn-2{background:transparent;color:var(--i);border-color:var(--i)}
+.hk a:focus-visible,.hk summary:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.hk-trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:24px;background:var(--i);color:var(--p);text-align:center}
+.hk-trust strong,.hk-trust span{display:block}.hk-trust span{font-size:.82rem;opacity:.8}
+.hk-cats{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.hk a.hk-cat,.hk a.hk-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--i)}
+.hk-cat img{aspect-ratio:4/5;margin-bottom:8px}
+.hk-cat-t{font-family:var(--font-heading--family);font-size:1.9rem;font-weight:600}
+.hk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 16px}
+.hk-card img{aspect-ratio:3/4;margin-bottom:8px;transition:transform .25s}.hk-card:hover img{transform:translateY(-4px)}
+.hk-card span{font-size:.9rem}
+.hk p.hk-cities{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}
+.hk-cities a{border:1px solid var(--i);padding:10px 22px;border-radius:40px;text-decoration:none;color:var(--i)}
+.hk-how{background:var(--s)}
+.hk-how ol{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;list-style:none;padding:0;margin:0;counter-reset:n}
+.hk-how li{counter-increment:n;text-align:center}.hk-how li::before{content:counter(n);display:block;font-family:var(--font-heading--family);font-size:3rem;color:var(--a)}
+.hk-how strong,.hk-how span{display:block}.hk-how strong{margin-bottom:8px}
+.hk-story{display:grid;grid-template-columns:1fr 1fr;background:var(--i);color:var(--p)}
+.hk-story img{aspect-ratio:1/1}
+.hk-story div{display:flex;flex-direction:column;justify-content:center;gap:24px;padding:48px clamp(24px,6vw,96px)}
+.hk .hk-story h2{color:var(--p);text-align:left;margin:0}.hk-story p{line-height:1.7}
+.hk-faq{max-width:780px}
+.hk-faq details{border-bottom:1px solid #c9bba6;padding:18px 0}.hk-faq summary{cursor:pointer;font-weight:600}.hk-faq details p{padding-top:12px;line-height:1.6}
+@media (max-width:749px){
+.hk-hero,.hk-story{grid-template-columns:1fr}.hk-hero-img{order:-1;min-height:0;aspect-ratio:4/5}
+.hk-hero-text{padding:36px 20px}.hk-wrap{padding:48px 16px}
+.hk-trust{grid-template-columns:1fr 1fr}.hk-cats,.hk-how ol{grid-template-columns:1fr}.hk-grid{grid-template-columns:1fr 1fr;gap:24px 10px}
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+ "name": "Heimkarte Startseite",
+ "settings": [
+  {
+   "type": "image_picker",
+   "id": "hero",
+   "label": "Titelbild"
+  },
+  {
+   "type": "text",
+   "id": "kicker",
+   "label": "Überzeile"
+  },
+  {
+   "type": "text",
+   "id": "title",
+   "label": "Überschrift"
+  },
+  {
+   "type": "textarea",
+   "id": "lead",
+   "label": "Text"
+  },
+  {
+   "type": "text",
+   "id": "button1",
+   "label": "Knopf 1"
+  },
+  {
+   "type": "url",
+   "id": "link1",
+   "label": "Link 1"
+  },
+  {
+   "type": "text",
+   "id": "button2",
+   "label": "Knopf 2"
+  },
+  {
+   "type": "url",
+   "id": "link2",
+   "label": "Link 2"
+  },
+  {
+   "type": "text",
+   "id": "cat_title",
+   "label": "Überschrift Kategorien"
+  },
+  {
+   "type": "text",
+   "id": "grid_title",
+   "label": "Überschrift Poster"
+  },
+  {
+   "type": "text",
+   "id": "how_title",
+   "label": "Überschrift Ablauf"
+  },
+  {
+   "type": "image_picker",
+   "id": "story_image",
+   "label": "Bild Geschichte"
+  },
+  {
+   "type": "text",
+   "id": "story_title",
+   "label": "Überschrift Geschichte"
+  },
+  {
+   "type": "textarea",
+   "id": "story_text",
+   "label": "Text Geschichte"
+  },
+  {
+   "type": "text",
+   "id": "story_button",
+   "label": "Knopf Geschichte"
+  },
+  {
+   "type": "url",
+   "id": "story_link",
+   "label": "Link Geschichte"
+  },
+  {
+   "type": "text",
+   "id": "faq_title",
+   "label": "Überschrift Fragen"
+  }
+ ],
+ "blocks": [
+  {
+   "type": "trust",
+   "name": "Vorteil",
+   "settings": [
+    {
+     "type": "text",
+     "id": "title",
+     "label": "Titel"
+    },
+    {
+     "type": "textarea",
+     "id": "text",
+     "label": "Text"
+    }
+   ]
+  },
+  {
+   "type": "category",
+   "name": "Kategorie",
+   "settings": [
+    {
+     "type": "image_picker",
+     "id": "image",
+     "label": "Bild"
+    },
+    {
+     "type": "text",
+     "id": "title",
+     "label": "Titel"
+    },
+    {
+     "type": "textarea",
+     "id": "text",
+     "label": "Text"
+    },
+    {
+     "type": "url",
+     "id": "link",
+     "label": "Link"
+    }
+   ]
+  },
+  {
+   "type": "poster",
+   "name": "Poster",
+   "settings": [
+    {
+     "type": "image_picker",
+     "id": "image",
+     "label": "Bild"
+    },
+    {
+     "type": "text",
+     "id": "title",
+     "label": "Titel"
+    },
+    {
+     "type": "textarea",
+     "id": "text",
+     "label": "Text"
+    },
+    {
+     "type": "url",
+     "id": "link",
+     "label": "Link"
+    }
+   ]
+  },
+  {
+   "type": "city",
+   "name": "Stadt",
+   "settings": [
+    {
+     "type": "text",
+     "id": "title",
+     "label": "Titel"
+    },
+    {
+     "type": "url",
+     "id": "link",
+     "label": "Link"
+    }
+   ]
+  },
+  {
+   "type": "step",
+   "name": "Schritt",
+   "settings": [
+    {
+     "type": "text",
+     "id": "title",
+     "label": "Titel"
+    },
+    {
+     "type": "textarea",
+     "id": "text",
+     "label": "Text"
+    }
+   ]
+  },
+  {
+   "type": "faq",
+   "name": "Frage",
+   "settings": [
+    {
+     "type": "text",
+     "id": "title",
+     "label": "Titel"
+    },
+    {
+     "type": "textarea",
+     "id": "text",
+     "label": "Text"
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "name": "Heimkarte Startseite"
+  }
+ ]
+}
+{% endschema %}
