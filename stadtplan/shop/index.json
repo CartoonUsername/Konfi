@@ -1,269 +1,289 @@
 {
- "sections": {
-  "hk": {
-   "type": "hk-home",
-   "blocks": {
-    "trust0": {
-     "type": "trust",
-     "settings": {
-      "title": "Auf Bestellung",
-      "text": "Jedes Poster wird für dich gedruckt"
-     }
-    },
-    "trust1": {
-     "type": "trust",
-     "settings": {
-      "title": "Drei Größen",
-      "text": "30×40, 50×70 und 70×100 cm"
-     }
-    },
-    "trust2": {
-     "type": "trust",
-     "settings": {
-      "title": "Echte Straßennamen",
-      "text": "Aus OpenStreetMap-Daten gezeichnet"
-     }
-    },
-    "trust3": {
-     "type": "trust",
-     "settings": {
-      "title": "14 Tage Widerruf",
-      "text": "Für Poster ohne persönliche Angaben"
-     }
-    },
-    "category4": {
-     "type": "category",
-     "settings": {
-      "image": "shopify://shop_images/hk-stadtplan-ehrenfeld.jpg",
-      "title": "Stadtpläne",
-      "text": "Dein Viertel als Karte, jede Straße beschriftet.",
-      "link": "shopify://collections/stadtplan-poster"
-     }
-    },
-    "category5": {
-     "type": "category",
-     "settings": {
-      "image": "shopify://shop_images/hk-schrift-kreuzberg.jpg",
-      "title": "Schriftkarten",
-      "text": "Nur aus Straßennamen gezeichnet, ohne eine Linie.",
-      "link": "shopify://collections/schriftkarten"
-     }
-    },
-    "poster6": {
-     "type": "poster",
-     "settings": {
-      "image": "shopify://shop_images/hk-schrift-ehrenfeld.jpg",
-      "title": "Ehrenfeld, Köln",
-      "text": "Schriftkarte · ab 34 €",
-      "link": "shopify://products/schriftkarte-ehrenfeld-koln"
-     }
-    },
-    "poster7": {
-     "type": "poster",
-     "settings": {
-      "image": "shopify://shop_images/hk-stadtplan-kreuzberg.jpg",
-      "title": "Kreuzberg, Berlin",
-      "text": "Stadtplan · ab 34 €",
-      "link": "shopify://products/stadtplan-poster-kreuzberg-berlin"
-     }
-    },
-    "poster8": {
-     "type": "poster",
-     "settings": {
-      "image": "shopify://shop_images/hk-schrift-eppendorf.jpg",
-      "title": "Eppendorf, Hamburg",
-      "text": "Schriftkarte · ab 34 €",
-      "link": "shopify://products/schriftkarte-eppendorf-hamburg"
-     }
-    },
-    "poster9": {
-     "type": "poster",
-     "settings": {
-      "image": "shopify://shop_images/hk-stadtplan-haidhausen.jpg",
-      "title": "Haidhausen, München",
-      "text": "Stadtplan · ab 34 €",
-      "link": "shopify://products/stadtplan-poster-haidhausen-munchen"
-     }
-    },
-    "poster10": {
-     "type": "poster",
-     "settings": {
-      "image": "shopify://shop_images/hk-stadtplan-plagwitz.jpg",
-      "title": "Plagwitz, Leipzig",
-      "text": "Stadtplan · ab 34 €",
-      "link": "shopify://products/stadtplan-poster-plagwitz-leipzig"
-     }
-    },
-    "poster11": {
-     "type": "poster",
-     "settings": {
-      "image": "shopify://shop_images/hk-schrift-prenzlauer-berg.jpg",
-      "title": "Prenzlauer Berg, Berlin",
-      "text": "Schriftkarte · ab 34 €",
-      "link": "shopify://products/schriftkarte-prenzlauer-berg-berlin"
-     }
-    },
-    "poster12": {
-     "type": "poster",
-     "settings": {
-      "image": "shopify://shop_images/hk-stadtplan-winterhude.jpg",
-      "title": "Winterhude, Hamburg",
-      "text": "Stadtplan · ab 34 €",
-      "link": "shopify://products/stadtplan-poster-winterhude-hamburg"
-     }
-    },
-    "poster13": {
-     "type": "poster",
-     "settings": {
-      "image": "shopify://shop_images/hk-schrift-nippes.jpg",
-      "title": "Nippes, Köln",
-      "text": "Schriftkarte · ab 34 €",
-      "link": "shopify://products/schriftkarte-nippes-koln"
-     }
-    },
-    "city14": {
-     "type": "city",
-     "settings": {
-      "title": "Berlin",
-      "link": "shopify://collections/berlin"
-     }
-    },
-    "city15": {
-     "type": "city",
-     "settings": {
-      "title": "Hamburg",
-      "link": "shopify://collections/hamburg"
-     }
-    },
-    "city16": {
-     "type": "city",
-     "settings": {
-      "title": "Köln",
-      "link": "shopify://collections/koeln"
-     }
-    },
-    "city17": {
-     "type": "city",
-     "settings": {
-      "title": "München",
-      "link": "shopify://collections/muenchen"
-     }
-    },
-    "city18": {
-     "type": "city",
-     "settings": {
-      "title": "Leipzig",
-      "link": "shopify://collections/leipzig"
-     }
-    },
-    "step19": {
-     "type": "step",
-     "settings": {
-      "title": "Viertel wählen",
-      "text": "Such dir deine Stadt und dein Viertel aus."
-     }
-    },
-    "step20": {
-     "type": "step",
-     "settings": {
-      "title": "Art und Größe wählen",
-      "text": "Stadtplan oder Schriftkarte, in drei Größen."
-     }
-    },
-    "step21": {
-     "type": "step",
-     "settings": {
-      "title": "Wir drucken für dich",
-      "text": "Dein Poster entsteht erst, wenn du es bestellst."
-     }
-    },
-    "faq22": {
-     "type": "faq",
-     "settings": {
-      "title": "Ist ein Rahmen dabei?",
-      "text": "Nein, du bekommst das Poster ohne Rahmen; die Rahmen auf den Fotos sind Dekoration."
-     }
-    },
-    "faq23": {
-     "type": "faq",
-     "settings": {
-      "title": "Welche Größen gibt es?",
-      "text": "30×40 cm, 50×70 cm und 70×100 cm. Den Preis je Größe siehst du auf der Produktseite."
-     }
-    },
-    "faq24": {
-     "type": "faq",
-     "settings": {
-      "title": "Woher stammen die Kartendaten?",
-      "text": "Aus OpenStreetMap. Kartendaten © OpenStreetMap-Mitwirkende."
-     }
-    },
-    "faq25": {
-     "type": "faq",
-     "settings": {
-      "title": "Mein Viertel fehlt. Was nun?",
-      "text": "Schreib uns über die Kontaktseite, welches Viertel du suchst."
-     }
-    },
-    "faq26": {
-     "type": "faq",
-     "settings": {
-      "title": "Sind die Fotos echt?",
-      "text": "Die Räume sind computergeneriert, das Poster darauf entspricht dem Druckmotiv."
-     }
+  "sections": {
+    "hk": {
+      "type": "hk-home",
+      "blocks": {
+        "trust0": {
+          "type": "trust",
+          "settings": {
+            "title": "Auf Bestellung",
+            "text": "Jedes Poster wird für dich gedruckt"
+          }
+        },
+        "trust1": {
+          "type": "trust",
+          "settings": {
+            "title": "Drei Größen",
+            "text": "30×40, 50×70 und 70×100 cm"
+          }
+        },
+        "trust2": {
+          "type": "trust",
+          "settings": {
+            "title": "Echte Straßennamen",
+            "text": "Aus OpenStreetMap-Daten gezeichnet"
+          }
+        },
+        "trust3": {
+          "type": "trust",
+          "settings": {
+            "title": "14 Tage Widerruf",
+            "text": "Für Poster ohne persönliche Angaben"
+          }
+        },
+        "category4": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261223_113815_997c53d8-6f0f-44cf-84c2-41109b76aa45.png",
+            "title": "Stadtpläne",
+            "text": "Dein Viertel als Karte, jede Straße beschriftet.",
+            "link": "shopify://collections/stadtplan-poster"
+          }
+        },
+        "category5": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261223_113852_996a2636-1889-4192-9e63-73484019bfa5.png",
+            "title": "Schriftkarten",
+            "text": "Nur aus Straßennamen gezeichnet, ohne eine Linie.",
+            "link": "shopify://collections/schriftkarten"
+          }
+        },
+        "poster6": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261223_113846_c4885f48-a2ee-4a8f-b195-aace90c307a8.png",
+            "title": "Ehrenfeld, Köln",
+            "text": "Schriftkarte · ab 34 €",
+            "link": "shopify://products/schriftkarte-ehrenfeld-koln"
+          }
+        },
+        "poster7": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261223_113817_4c97d986-caa9-479b-bc69-c76717c3b202.png",
+            "title": "Kreuzberg, Berlin",
+            "text": "Stadtplan · ab 34 €",
+            "link": "shopify://products/stadtplan-poster-kreuzberg-berlin"
+          }
+        },
+        "poster8": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261223_113902_7f3c19a5-de6b-4a15-a51a-a80c1a096a53.png",
+            "title": "Eppendorf, Hamburg",
+            "text": "Schriftkarte · ab 34 €",
+            "link": "shopify://products/schriftkarte-eppendorf-hamburg"
+          }
+        },
+        "poster9": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261223_113832_21749e8e-c8aa-486c-b149-d902df6e467f.png",
+            "title": "Haidhausen, München",
+            "text": "Stadtplan · ab 34 €",
+            "link": "shopify://products/stadtplan-poster-haidhausen-munchen"
+          }
+        },
+        "poster10": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261223_113841_b63c164e-447d-44e6-8502-1cfde3944b6f.png",
+            "title": "Plagwitz, Leipzig",
+            "text": "Stadtplan · ab 34 €",
+            "link": "shopify://products/stadtplan-poster-plagwitz-leipzig"
+          }
+        },
+        "poster11": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261223_113853_f6eb7bd5-db81-47d1-b653-0dc17b880677.png",
+            "title": "Prenzlauer Berg, Berlin",
+            "text": "Schriftkarte · ab 34 €",
+            "link": "shopify://products/schriftkarte-prenzlauer-berg-berlin"
+          }
+        },
+        "poster12": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261223_113826_b88c9456-d830-4d1a-8beb-e0ef517ddb92.png",
+            "title": "Winterhude, Hamburg",
+            "text": "Stadtplan · ab 34 €",
+            "link": "shopify://products/stadtplan-poster-winterhude-hamburg"
+          }
+        },
+        "poster13": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261223_113855_50a980ff-8f5e-4a91-954c-bf654205750d.png",
+            "title": "Nippes, Köln",
+            "text": "Schriftkarte · ab 34 €",
+            "link": "shopify://products/schriftkarte-nippes-koln"
+          }
+        },
+        "city14": {
+          "type": "city",
+          "settings": {
+            "title": "Berlin",
+            "link": "shopify://collections/berlin"
+          }
+        },
+        "city15": {
+          "type": "city",
+          "settings": {
+            "title": "Hamburg",
+            "link": "shopify://collections/hamburg"
+          }
+        },
+        "city16": {
+          "type": "city",
+          "settings": {
+            "title": "Köln",
+            "link": "shopify://collections/koeln"
+          }
+        },
+        "city17": {
+          "type": "city",
+          "settings": {
+            "title": "München",
+            "link": "shopify://collections/muenchen"
+          }
+        },
+        "city18": {
+          "type": "city",
+          "settings": {
+            "title": "Leipzig",
+            "link": "shopify://collections/leipzig"
+          }
+        },
+        "step19": {
+          "type": "step",
+          "settings": {
+            "title": "Viertel wählen",
+            "text": "Such dir deine Stadt und dein Viertel aus."
+          }
+        },
+        "step20": {
+          "type": "step",
+          "settings": {
+            "title": "Art und Größe wählen",
+            "text": "Stadtplan oder Schriftkarte, in drei Größen."
+          }
+        },
+        "step21": {
+          "type": "step",
+          "settings": {
+            "title": "Wir drucken für dich",
+            "text": "Dein Poster entsteht erst, wenn du es bestellst."
+          }
+        },
+        "faq22": {
+          "type": "faq",
+          "settings": {
+            "title": "Ist ein Rahmen dabei?",
+            "text": "Nein, du bekommst das Poster ohne Rahmen; die Rahmen auf den Fotos sind Dekoration."
+          }
+        },
+        "faq23": {
+          "type": "faq",
+          "settings": {
+            "title": "Welche Größen gibt es?",
+            "text": "30×40 cm, 50×70 cm und 70×100 cm. Den Preis je Größe siehst du auf der Produktseite."
+          }
+        },
+        "faq24": {
+          "type": "faq",
+          "settings": {
+            "title": "Woher stammen die Kartendaten?",
+            "text": "Aus OpenStreetMap. Kartendaten © OpenStreetMap-Mitwirkende."
+          }
+        },
+        "faq25": {
+          "type": "faq",
+          "settings": {
+            "title": "Mein Viertel fehlt. Was nun?",
+            "text": "Schreib uns über die Kontaktseite, welches Viertel du suchst."
+          }
+        },
+        "faq26": {
+          "type": "faq",
+          "settings": {
+            "title": "Sind die Fotos echt?",
+            "text": "Die Räume sind computergeneriert, das Poster darauf entspricht dem Druckmotiv."
+          }
+        },
+        "poster3d": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261223_122811_bc0074a3-46a7-4e7c-be42-a9a56f413d75.png",
+            "title": "Kiez in 3D",
+            "text": "Dein Haus leuchtet · ab 44 €",
+            "link": "shopify://products/kiez-in-3d"
+          }
+        },
+        "posterweg": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261223_113913_50515749-9887-4966-8b4e-5d9de4b15f2a.png",
+            "title": "Unser Weg",
+            "text": "Eure Orte als Route · ab 39 €",
+            "link": "shopify://products/unser-weg"
+          }
+        }
+      },
+      "block_order": [
+        "trust0",
+        "trust1",
+        "trust2",
+        "trust3",
+        "category4",
+        "category5",
+        "poster3d",
+        "posterweg",
+        "poster6",
+        "poster7",
+        "poster8",
+        "poster9",
+        "poster10",
+        "poster11",
+        "poster12",
+        "poster13",
+        "city14",
+        "city15",
+        "city16",
+        "city17",
+        "city18",
+        "step19",
+        "step20",
+        "step21",
+        "faq22",
+        "faq23",
+        "faq24",
+        "faq25",
+        "faq26"
+      ],
+      "settings": {
+        "hero": "shopify://shop_images/hf_20261223_113830_0c18ddef-f518-4431-b61e-e5cc37754285.png",
+        "kicker": "Poster aus deinem Viertel",
+        "title": "Dein Viertel an deiner Wand.",
+        "lead": "Stadtpläne und Schriftkarten mit den echten Straßennamen aus deinem Kiez.",
+        "button1": "Stadtpläne ansehen",
+        "link1": "shopify://collections/stadtplan-poster",
+        "button2": "Schriftkarten",
+        "link2": "shopify://collections/schriftkarten",
+        "cat_title": "Zwei Arten, dein Zuhause zu zeigen",
+        "grid_title": "Unsere Viertel",
+        "how_title": "So geht’s",
+        "story_image": "shopify://shop_images/hf_20261223_113846_475575f6-9d04-42ee-b1c1-b3e48f12b4bb.png",
+        "story_title": "Jede Straße hat einen Namen.",
+        "story_text": "Auf unseren Stadtplänen stehen die Namen direkt an den Straßen. Wo wir die Herkunft eines Namens belegen können, erzählen wir sie dazu.",
+        "story_button": "Zu den Stadtplänen",
+        "story_link": "shopify://collections/stadtplan-poster",
+        "faq_title": "Häufige Fragen"
+      }
     }
-   },
-   "block_order": [
-    "trust0",
-    "trust1",
-    "trust2",
-    "trust3",
-    "category4",
-    "category5",
-    "poster6",
-    "poster7",
-    "poster8",
-    "poster9",
-    "poster10",
-    "poster11",
-    "poster12",
-    "poster13",
-    "city14",
-    "city15",
-    "city16",
-    "city17",
-    "city18",
-    "step19",
-    "step20",
-    "step21",
-    "faq22",
-    "faq23",
-    "faq24",
-    "faq25",
-    "faq26"
-   ],
-   "settings": {
-    "hero": "shopify://shop_images/hk-hero.jpg",
-    "kicker": "Poster aus deinem Viertel",
-    "title": "Dein Viertel an deiner Wand.",
-    "lead": "Stadtpläne und Schriftkarten mit den echten Straßennamen aus deinem Kiez.",
-    "button1": "Stadtpläne ansehen",
-    "link1": "shopify://collections/stadtplan-poster",
-    "button2": "Schriftkarten",
-    "link2": "shopify://collections/schriftkarten",
-    "cat_title": "Zwei Arten, dein Zuhause zu zeigen",
-    "grid_title": "Unsere Viertel",
-    "how_title": "So geht’s",
-    "story_image": "shopify://shop_images/hk-stadtplan-nippes.jpg",
-    "story_title": "Jede Straße hat einen Namen.",
-    "story_text": "Auf unseren Stadtplänen stehen die Namen direkt an den Straßen. Wo wir die Herkunft eines Namens belegen können, erzählen wir sie dazu.",
-    "story_button": "Zu den Stadtplänen",
-    "story_link": "shopify://collections/stadtplan-poster",
-    "faq_title": "Häufige Fragen"
-   }
-  }
- },
- "order": [
-  "hk"
- ]
+  },
+  "order": [
+    "hk"
+  ]
 }
