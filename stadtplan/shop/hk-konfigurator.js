@@ -527,4 +527,6 @@
   window.matchMedia('(max-width: 749px)').addEventListener('change', abgleichen);
   setInterval(abgleichen, 400);
   abgleichen();
+  // gespeicherte Adresse neu pruefen und zeichnen
+  karteHolen();
 })();
