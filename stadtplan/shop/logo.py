@@ -33,6 +33,7 @@ def schriftzug(farbe):
     ImageDraw.Draw(im).text((214 - links, (170 - (unten - oben)) / 2 - oben), "Mellivo", font=f, fill=farbe)
     return im
 
-schriftzug(TINTE).save(HIER / "mellivo-logo-blau.png")
-schriftzug(CREME).save(HIER / "mellivo-logo-weiss.png")
-kachel(512).save(HIER / "mellivo-favicon-blau.png")
+if __name__ == "__main__":
+    schriftzug(TINTE).save(HIER / "mellivo-logo-blau.png")
+    schriftzug(CREME).save(HIER / "mellivo-logo-weiss.png")
+    kachel(512).save(HIER / "mellivo-favicon-blau.png")
