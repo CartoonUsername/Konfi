@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Personalisierte Varianten um eine Adresse: "Zuhause"-Poster (PDF), 3D-Stadtkarte (STL) und Holzkarte (SVG).
-Nutzt die OSM-Pakete aus kollektion.py. Kundendaten nur per Argument, nie im Repo speichern."""
-import argparse, math, os, struct, sys
+Holt Adresse (Nominatim) und Kartendaten (Overpass) fuer jeden Ort. Kundendaten nur per Argument, nie im Repo speichern."""
+import argparse, math, os, re, struct, subprocess, sys
 from xml.sax.saxutils import escape
 
 import cairocffi as cairo
@@ -13,7 +13,6 @@ from shapely.ops import unary_union
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 import karte  # noqa: E402
-import kollektion  # noqa: E402
 import render  # noqa: E402
 
 PT = 72 / 25.4
@@ -28,12 +27,30 @@ STILE = {  # Grund, Strassen, Wasser, Gruen, Gebaeude (None = ohne), Schrift, He
 }
 
 
-def daten_holen(ort, lat, lon, radius):
-    kollektion.VIERTEL = [(ort, "tinte")]
-    kollektion.laden()
-    (bbox, raw), = kollektion._daten.values()
+def adresse_suchen(adresse):
+    """Nur ein exakter Haustreffer zaehlt, sonst wuerde das Herz auf dem falschen Haus landen.
+    An den Ortsdienst geht nur die Adresse, nie Namen oder Datum."""
+    m = re.match(r"\s*(.+?)\s+(\d+\s*[a-zA-Z]?)\s*,\s*(\d{5})\s+(.+?)\s*$", adresse)
+    if not m:
+        raise SystemExit('Adresse bitte so angeben: "Strasse 12a, 12345 Ort"')
+    _, nr, plz, ort = m.groups()
+    norm = lambda x: x.replace(" ", "").lower()
+    for t in karte.D._nominatim(adresse):
+        ad = t.get("address", {})
+        if ad.get("postcode") == plz and norm(nr) in [norm(x) for x in re.split("[,;]", ad.get("house_number", ""))]:
+            return float(t["lat"]), float(t["lon"]), ort
+    raise SystemExit(f"Kein exakter Treffer fuer Hausnummer und PLZ: {adresse}. Bitte beim Kunden nachfragen.")
+
+
+def daten_holen(lat, lon, radius):
     proj = karte.D.Proj(lat, lon)
-    return karte.D.verarbeiten(raw, proj), raw, proj
+    halb = radius * 1.4  # das Kartenfenster ist hoeher als breit
+    (w, s), (e, n) = proj.inv(-halb, -halb), proj.inv(halb, halb)
+    raw = karte.D.holen((s, w, n, e), "voll")
+    d = karte.D.verarbeiten(raw, proj)
+    if not d.roads or not d.buildings:
+        raise SystemExit("Zu wenig Kartendaten an dieser Adresse (keine Strassen oder Gebaeude).")
+    return d, raw, proj
 
 
 def haus_finden(d):
@@ -238,23 +255,34 @@ def holz(d, a, ziel, b=300.0, h=400.0):
     print("Holz: lose Teile entfernt:", len(teile) - 1)
 
 
+def vorschau(pdf):
+    subprocess.run(["pdftoppm", "-jpeg", "-r", "60", "-singlefile", pdf, pdf[:-4] + "_vorschau"], check=True)
+
+
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--ort", required=True, help='Viertel fuer das Kartenpaket, z. B. "Eppendorf, Hamburg"')
-    ap.add_argument("--lat", type=float, required=True)
-    ap.add_argument("--lon", type=float, required=True)
-    ap.add_argument("--titel", default="Zuhause")
+    ap = argparse.ArgumentParser(description="Druckdatei fuer eine Bestellung. Ausgabe nie ins Repo legen.")
+    ap.add_argument("--adresse", required=True, help='"Strasse 12a, 12345 Ort"')
     ap.add_argument("--namen", required=True)
-    ap.add_argument("--zeile", required=True)
+    ap.add_argument("--zeile", default="", help="Datum oder Zeile darunter; der Ort wird angehaengt")
+    ap.add_argument("--titel", default="Zuhause")
+    ap.add_argument("--farbe", choices=list(STILE), default="weiss")
+    ap.add_argument("--format", choices=list(FORMATE), default="50x70")
+    ap.add_argument("--extra", action="store_true", help="zusaetzlich 3D-Dateien und Holzkarte")
     ap.add_argument("--radius", type=float, default=450)
     ap.add_argument("--radius-3d", type=float, default=240)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    d, raw, proj = daten_holen(a.ort, a.lat, a.lon, a.radius)
-    for stil in STILE:
-        for f in FORMATE:
-            poster(d, a, stil, os.path.join(a.out, f"zuhause_{stil}_{f}.pdf"), f)
-    modell(d, raw, proj, a, os.path.join(a.out, "stadt3d"))
-    holz(d, a, os.path.join(a.out, "holz.svg"))
-    print("fertig")
+    a.lat, a.lon, ort = adresse_suchen(a.adresse)
+    a.zeile = "  ·  ".join(x for x in (a.zeile.strip(), ort) if x)
+    d, raw, proj = daten_holen(a.lat, a.lon, a.radius)
+    abstand = haus_finden(d).distance(Point(0, 0))
+    if abstand > 10:
+        print(f"ACHTUNG: naechstes Gebaeude liegt {abstand:.0f} m neben der Adresse, bitte pruefen.")
+    pdf = os.path.join(a.out, f"zuhause_{a.farbe}_{a.format}.pdf")
+    poster(d, a, a.farbe, pdf, a.format)
+    vorschau(pdf)
+    if a.extra:
+        modell(d, raw, proj, a, os.path.join(a.out, "stadt3d"))
+        holz(d, a, os.path.join(a.out, "holz.svg"))
+    print("fertig:", pdf, f"({len(d.roads)} Wege, {len(d.buildings)} Gebaeude, Haus {abstand:.0f} m)")

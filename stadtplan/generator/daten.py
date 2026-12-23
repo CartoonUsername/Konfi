@@ -120,6 +120,7 @@ def overpass_query(bbox, detail):
              f'way["natural"~"^(wood|scrub|grassland)$"]({bb});']
     if detail == "voll":
         parts.append(f'way["building"]({bb});')
+        parts.append(f'relation["building"]({bb});')  # grosse Haeuser mit Innenhof
     return "[out:json][timeout:170];(" + "".join(parts) + ");out geom;"
 
 
@@ -190,10 +191,14 @@ def verarbeiten(raw, proj):
         is_water = t.get("natural") == "water" or t.get("waterway") == "riverbank"
         is_green = (t.get("leisure") in GREEN_L) or (t.get("landuse") in GREEN_U) or (t.get("natural") in GREEN_N)
         if typ == "relation":
-            if not (is_water or is_green):
+            is_haus = "building" in t
+            if not (is_water or is_green or is_haus):
                 continue
             g = _relation_geom(el, proj)
             if g is None or g.is_empty:
+                continue
+            if is_haus:  # Einzelflaechen, damit "das Haus an der Adresse" immer ein Polygon ist
+                d.buildings.extend(p for p in getattr(g.buffer(0), "geoms", [g.buffer(0)]) if p.geom_type == "Polygon")
                 continue
             (d.water if is_water else d.green).append(g.buffer(0))
             continue
