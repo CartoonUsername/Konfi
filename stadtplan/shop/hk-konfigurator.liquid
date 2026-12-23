@@ -19,7 +19,7 @@
   endif
 -%}
 {%- if zeigen and zu.variants.size > 0 -%}
-<div class="hk-konf" data-form="{{ f }}" data-zuhause="{{ ist_zuhause }}" {{ block.shopify_attributes }}>
+<div class="hk-konf" data-form="{{ f }}" data-motiv="{% if product.tags contains 'Schriftkarte' %}Schriftkarte{% else %}Stadtplan{% endif %}" data-zuhause="{{ ist_zuhause }}" {{ block.shopify_attributes }}>
   <script type="application/json" class="hk-konf-varianten">[{% for v in zu.variants %}{"id":{{ v.id }},"farbe":{{ v.option1 | json }},"groesse":{{ v.option2 | json }},"preis":{{ v.price }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
   <script type="application/json" class="hk-konf-eigene">[{% for v in p.variants %}{"id":{{ v.id }},"titel":{{ v.title | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
 
@@ -31,6 +31,11 @@
     </div>
   {%- endunless -%}
   <div class="hk-eigen-wahl">
+    <span class="hk-kopf">Motiv</span>
+    <div class="hk-reihe hk-zwei" role="group" aria-label="Motiv">
+      <button type="button" class="hk-kachel" data-motivwahl="Stadtplan"><strong>Stadtplan</strong><span>Karte mit deinem Haus</span></button>
+      <button type="button" class="hk-kachel" data-motivwahl="Schriftkarte"><strong>Schriftkarte</strong><span>nur aus Straßennamen</span></button>
+    </div>
     <span class="hk-kopf">Farbe</span>
     <div class="hk-reihe hk-farben" role="group" aria-label="Farbe"></div>
   </div>
@@ -45,6 +50,7 @@
     <label>Namen *<input type="text" data-k="namen" name="properties[Namen]" form="{{ f }}" maxlength="28" placeholder="z. B. Anna &amp; Jonas" ><small class="hk-zaehler"></small></label>
     <label>Datum oder Zeile darunter<input type="text" data-k="zeile" name="properties[Zeile]" form="{{ f }}" maxlength="40" placeholder="z. B. Seit dem 14. Juni 2024" ><small class="hk-zaehler"></small></label>
     <p class="hk-status" role="status"></p>
+    <input type="hidden" class="hk-motiv" name="properties[Motiv]" value="Stadtplan" form="{{ f }}" disabled>
     <div class="hk-trotzdem" hidden>
       <label><input type="checkbox"> Die Adresse stimmt, trotzdem bestellen. Wir prüfen die Karte vor dem Druck.</label>
       <input type="hidden" name="properties[_Adresse prüfen]" value="von der Karte nicht gefunden" form="{{ f }}" disabled>
@@ -117,10 +123,12 @@
 <style>
   {{ block.settings.schrift | font_face: font_display: 'swap' }}
   {{ block.settings.schrift | font_modify: 'weight', '700' | font_face: font_display: 'swap' }}
+  {{ block.settings.wortschrift | font_face: font_display: 'swap' }}
+  {{ block.settings.wortschrift | font_modify: 'weight', '700' | font_face: font_display: 'swap' }}
   {{ block.settings.zierschrift | font_face: font_display: 'swap' }}
 </style>
 <script src="{{ 'hk-konfigurator.js' | asset_url }}" defer
-  data-wand="{{ 'hk-wand.jpg' | asset_url }}" data-beispiel="{{ 'hk-beispiel.json' | asset_url }}" data-schrift="{{ block.settings.schrift.family }}" data-zier="{{ block.settings.zierschrift.family }}"></script>
+  data-wort="{{ block.settings.wortschrift.family }}" data-wand="{{ 'hk-wand.jpg' | asset_url }}" data-beispiel="{{ 'hk-beispiel.json' | asset_url }}" data-schrift="{{ block.settings.schrift.family }}" data-zier="{{ block.settings.zierschrift.family }}"></script>
 {%- endif -%}
 
 {% schema %}
@@ -128,6 +136,7 @@
   "name": "Konfigurator",
   "settings": [
     { "type": "font_picker", "id": "schrift", "label": "Schrift auf dem Poster", "default": "jost_n4" },
+    { "type": "font_picker", "id": "wortschrift", "label": "Schrift der Schriftkarte", "default": "montserrat_n4" },
     { "type": "font_picker", "id": "zierschrift", "label": "Schrift der Namen", "default": "cormorant_n6" }
   ],
   "presets": [{ "name": "Konfigurator" }]

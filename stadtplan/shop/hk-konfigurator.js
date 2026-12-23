@@ -3,6 +3,7 @@
   if (window.hkKonf) return;
   window.hkKonf = true;
   const skript = document.currentScript;
+  const WORT = skript?.dataset.wort || 'Montserrat';
   const SCHRIFT = skript?.dataset.schrift || 'Jost', ZIER = skript?.dataset.zier || 'Cormorant Garamond';
   // Farbwelten wie generator/stile.py. casing = null: Strassen als Linien, sonst helle Flaechen mit Rand.
   const STILE = {
@@ -25,7 +26,7 @@
   // Zustand lebt ausserhalb des DOM: beim Groessenwechsel baut das Theme die Produktdetails neu auf.
   const z = { modus: 'eigen', farbe: 'Salbei', ansicht: 'poster', felder: {}, karte: null, beispiel: null,
     status: '', laedt: false, gesucht: '', marke: '', kacheln: '',
-    unbekannt: false, trotzdem: false };
+    unbekannt: false, trotzdem: false, motiv: null };
   try { z.felder = JSON.parse(sessionStorage.getItem('hk-felder')) || {}; } catch (e) { /* ohne Speicher */ }
   const PFLICHT_MUSTER = [/\s\d+\s*[a-zA-Z]?$/, /^\d{5}\s+\S.+$/];
   let rahmen = null, zeitgeber = 0;
@@ -35,6 +36,7 @@
   const istZuhause = (b) => b.dataset.zuhause === 'true';
   const formular = (b) => document.getElementById(b.dataset.form);
   const lesen = (b, klasse) => JSON.parse(b.querySelector(klasse).textContent);
+  const motiv = (b) => z.motiv || b.dataset.motiv;
   const euro = (cent) => (cent / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 
   // Welche Zuhause-Variante (Farbe und Groesse) gerade eingestellt ist
@@ -55,18 +57,19 @@
 
   function kacheln(b, v) {
     const alle = lesen(b, '.hk-konf-varianten');
-    const marke = `${v.farbe}|${v.groesse}|${Boolean(z.beispiel)}`;
+    const art = motiv(b);
+    const marke = `${v.farbe}|${v.groesse}|${art}|${Boolean(z.beispiel)}`;
     const farben = b.querySelector('.hk-farben'), groessen = b.querySelector('.hk-groessen');
     if (marke === z.kacheln && farben.children.length) return;
     z.kacheln = marke;
     const knopf = (art, wert, an, inhalt) => `<button type="button" class="hk-kachel" data-${art}="${wert}" aria-pressed="${an}">${inhalt}</button>`;
-    farben.innerHTML = Object.keys(STILE).map((f) => knopf('farbe', f, f === v.farbe,
+    farben.innerHTML = Object.keys(art === 'Schriftkarte' ? WORT_FARBEN : STILE).map((f) => knopf('farbe', f, f === v.farbe,
       `<canvas data-mini="${f}"></canvas><span>${f}</span>`)).join('');
     groessen.innerHTML = alle.filter((a) => a.farbe === v.farbe).map((a) => knopf('groesse', a.groesse, a.groesse === v.groesse,
       `<strong>${a.groesse}</strong><span>${euro(a.preis)}</span>`)).join('');
     if (z.beispiel) for (const c of farben.querySelectorAll('canvas')) {
       const gross = document.createElement('canvas');
-      zeichnen(gross, z.beispiel, { farbe: c.dataset.mini, groesse: '30 x 40' }, 1000);
+      zeichnen(gross, z.beispiel, { farbe: c.dataset.mini, groesse: '30 x 40', motiv: art }, 1000);
       c.width = c.height = 200;
       // Kartenmitte: Kartenfeld beginnt bei 6 % und ist 88 % der Blattbreite breit
       c.getContext('2d').drawImage(gross, 270, 220, 460, 460, 0, 0, 200, 200);
@@ -105,7 +108,7 @@
     const karte = z.karte || z.beispiel;
     if (!karte) return;
     const f = z.felder;
-    const marke = [v.farbe, v.groesse, f.titel, f.namen, f.zeile, karte.nr, z.ansicht].join('|');
+    const marke = [v.farbe, v.groesse, motiv(b), f.titel, f.namen, f.zeile, karte.nr, z.ansicht].join('|');
     if (marke === z.marke) return;
     z.marke = marke;
     const [breit, hoch] = v.groesse.match(/\d+/g).map(Number);
@@ -114,15 +117,19 @@
     rahmen.querySelector('p').textContent = [z.karte ? 'Deine Karte' : 'Beispielkarte', v.groesse,
       z.ansicht === 'wand' ? 'maßstäblich über einem 2,30-m-Sofa, Poster ohne Rahmen' : (z.karte ? '' : 'mit deiner Adresse wird es eure')]
       .filter(Boolean).join(' · ');
-    zeichnen(rahmen.querySelector('canvas'), karte, { ...f, namen: f.namen || 'Anna & Jonas', farbe: v.farbe, groesse: v.groesse }, 1600);
+    zeichnen(rahmen.querySelector('canvas'), karte, { ...f, adresse: z.karte ? f.adresse : '', namen: f.namen || 'Anna & Jonas', farbe: v.farbe, groesse: v.groesse, motiv: motiv(b) }, 1600);
   }
 
   function abgleichen() {
     const b = box();
     if (!b) return;
     const eigen = istZuhause(b) || z.modus === 'eigen';
-    const v = auswahl(b);
+    let v = auswahl(b);
     if (!v) return;
+    if (eigen && motiv(b) === 'Schriftkarte' && !WORT_FARBEN[v.farbe]) {
+      if (istZuhause(b)) themaWaehlen(b, 'Salbei'); else z.farbe = 'Salbei';
+      v = auswahl(b);
+    }
     const bereich = b.querySelector('.hk-eigen');
     if (bereich.hidden === eigen) bereich.hidden = !eigen;
     for (const k of b.querySelectorAll('[data-modus]')) k.setAttribute('aria-pressed', k.dataset.modus === z.modus);
@@ -131,6 +138,11 @@
       i.required = eigen && !['zeile', 'titel'].includes(i.dataset.k);
       if (z.felder[i.dataset.k] !== undefined && i !== document.activeElement) i.value = z.felder[i.dataset.k];
     }
+    const art = motiv(b);
+    for (const k of b.querySelectorAll('[data-motivwahl]')) k.setAttribute('aria-pressed', k.dataset.motivwahl === art);
+    const feld = b.querySelector('.hk-motiv');
+    feld.value = art;
+    feld.disabled = !eigen;
     const status = b.querySelector('.hk-status');
     if (status.textContent !== z.status) status.textContent = z.status;
     const trotzdem = b.querySelector('.hk-trotzdem');
@@ -338,6 +350,190 @@
     }
   }
 
+  // Schriftkarte wie generator/konzepte/schrift.py: das Viertel nur aus seinen Strassennamen
+  const WORT_FARBEN = { 'Weiß': ['#FFFFFF', '#111111', '#C2362B'], 'Schwarz': ['#141414', '#F2EFE8', '#E9555F'],
+    'Salbei': ['#E6EADB', '#2F3D2B', '#B5654A'] };
+  const RANG = { motorway: 0, trunk: 0, primary: 0, secondary: 1, tertiary: 1, unclassified: 2, residential: 2,
+    living_street: 2, pedestrian: 2, service: 3, footway: 3 };
+  const BREITE_M = 900;
+
+  // Strassenstuecke zu moeglichst langen Zuegen verbinden (an Kreuzungen geradeaus weiter)
+  function ketten(linien) {
+    const offen = linien.map((l) => l.slice()).sort((a, b) => b.length - a.length);
+    const richtung = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]);
+    const aus = [];
+    while (offen.length) {
+      let k = offen.shift();
+      for (let seite = 0; seite < 2; seite++) {
+        for (;;) {
+          let best = null;
+          offen.forEach((st, i) => {
+            for (const t of [st, st.slice().reverse()]) {
+              if (Math.hypot(k.at(-1)[0] - t[0][0], k.at(-1)[1] - t[0][1]) >= 2) continue;
+              let d = richtung(k.at(-2), k.at(-1)) - richtung(t[0], t[1]);
+              d = Math.abs(Math.atan2(Math.sin(d), Math.cos(d)));
+              if (d < 1 && (!best || d < best.d)) best = { d, i, t };
+            }
+          });
+          if (!best) break;
+          offen.splice(best.i, 1);
+          k = k.concat(best.t.slice(1));
+        }
+        k.reverse();
+      }
+      aus.push(k);
+    }
+    return aus;
+  }
+
+  // Die eigene Strasse: wie eingetippt, sonst die benannte Strasse am naechsten beim Haus
+  function eigeneStrasse(k, adresse) {
+    const kurz = (t) => (t || '').toLowerCase().replace(/strasse|straße|str\./g, 'str').replace(/[^a-z0-9äöü]/g, '');
+    const gesucht = kurz((adresse || '').replace(/\s*\d+\s*[a-zA-Z]?$/, ''));
+    const treffer = gesucht && k.wege.find((w) => kurz(w.name) === gesucht);
+    if (treffer) return treffer.name;
+    let best = null, abst = Infinity;
+    for (const w of k.wege) {
+      if (!w.name) continue;
+      for (const p of w.pts) {
+        const d = Math.hypot(p[0] - k.haus[0][0][0], p[1] - k.haus[0][0][1]);
+        if (d < abst) { abst = d; best = w.name; }
+      }
+    }
+    return best;
+  }
+
+  function zeichnenSchrift(c, k, o, H) {
+    const [bg, tinte, akzent] = WORT_FARBEN[o.farbe] || WORT_FARBEN.Salbei;
+    c.fillStyle = bg;
+    c.fillRect(0, 0, 500, H);
+    const r = { x: 26, y: 26, w: 448, h: H - 176 }, s = r.w / BREITE_M;
+    const xy = (p) => [r.x + r.w / 2 + p[0] * s, r.y + r.h / 2 - p[1] * s];
+    const held = eigeneStrasse(k, o.adresse);
+    const gruppen = new Map();
+    for (const w of k.wege) {
+      if (!w.name || RANG[w.art] === undefined) continue;
+      const schluessel = `${RANG[w.art]}|${w.name}`;
+      if (!gruppen.has(schluessel)) gruppen.set(schluessel, { name: w.name, rang: RANG[w.art], linien: [] });
+      gruppen.get(schluessel).linien.push(w.pts);
+    }
+    const laenge = (p) => p.reduce((a, q, i) => (i ? a + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0), 0);
+    // die eigene Strasse zuerst, damit sie sicher Platz bekommt
+    const reihen = [...gruppen.values()].map((g) => ({ ...g, lang: g.linien.reduce((a, l) => a + laenge(l), 0) }))
+      .sort((a, b) => (b.name === held) - (a.name === held) || a.rang - b.rang || b.lang - a.lang);
+    const ecken = k.haus[0].slice(0, -1);
+    const haus = xy([0, 1].map((i) => ecken.reduce((a, p) => a + p[i], 0) / ecken.length));
+    const belegt = new Set();
+    const zellen = (x, y, rr) => {
+      const z = [];
+      const fx = Math.floor(x / 1.6), fy = Math.floor(y / 1.6);
+      for (let i = -rr; i <= rr; i++) for (let j = -rr; j <= rr; j++) z.push((fx + i) * 10000 + fy + j);
+      return z;
+    };
+    for (const z of zellen(haus[0], haus[1], 7)) belegt.add(z);
+    c.save();
+    c.beginPath();
+    c.rect(r.x, r.y, r.w, r.h);
+    c.clip();
+    c.textAlign = 'left';
+    c.textBaseline = 'alphabetic';
+
+    function setzen(name, rang, zug, faktor) {
+      const eigen = name === held;
+      const fs = Math.max([11.5, 8.8, 6.3, 4.6][rang] * faktor * (eigen ? 1.25 : 1), 3.6);
+      let pts = zug.map(xy);
+      if (pts.at(-1)[0] < pts[0][0]) pts = pts.reverse();
+      const seg = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]));
+      const lang = seg.reduce((a, b) => a + b, 0);
+      const bei = (t) => {
+        for (let i = 0; i < seg.length; i++) {
+          if (t <= seg[i] && seg[i] > 0) {
+            const a = pts[i], b = pts[i + 1];
+            return [a[0] + (b[0] - a[0]) * t / seg[i], a[1] + (b[1] - a[1]) * t / seg[i]];
+          }
+          t -= seg[i];
+        }
+        return pts.at(-1);
+      };
+      const wort = rang < 2 || eigen ? name.toUpperCase() : name;
+      c.font = `${rang < 3 ? 700 : 400} ${fs}px "${WORT}"`;
+      const adv = [...wort].map((ch) => c.measureText(ch).width + fs * .04);
+      const ww = adv.reduce((a, b) => a + b, 0), luecke = fs * 1.5;
+      if (ww > lang) return 0;
+      const n = Math.max(1, Math.floor((lang + luecke) / (ww + luecke)));
+      let pos = (lang - n * ww - (n - 1) * luecke) / 2, gesetzt = 0;
+      while (pos + ww <= lang + .01) {
+        let x = pos, ok = true;
+        const folge = [], neu = [];
+        [...wort].every((ch, i) => {
+          const p = bei(x), q = bei(x + adv[i]), m = bei(x + adv[i] / 2);
+          const w = Math.atan2(q[1] - p[1], q[0] - p[0]);
+          if (ch.trim()) {
+            const z = zellen(m[0], m[1], Math.max(1, Math.round(fs * .36 / 1.6)));
+            if (z.some((v) => belegt.has(v))) ok = false;
+            neu.push(...z);
+          }
+          if (folge.length) {
+            const d = w - folge.at(-1).w;
+            if (Math.abs(Math.atan2(Math.sin(d), Math.cos(d))) > .6) ok = false;
+          }
+          folge.push({ ch, p, w });
+          x += adv[i];
+          return ok;
+        });
+        if (!ok) { pos += 3; continue; }
+        for (const v of neu) belegt.add(v);
+        c.fillStyle = eigen ? akzent : tinte;
+        for (const t of folge) {
+          c.save();
+          c.translate(...t.p);
+          c.rotate(t.w);
+          c.fillText(t.ch, 0, fs * .35);
+          c.restore();
+        }
+        gesetzt++;
+        pos += ww + luecke;
+      }
+      return gesetzt;
+    }
+
+    for (const g of reihen) {
+      for (const zug of ketten(g.linien)) {
+        if (zug.length < 2) continue;
+        for (const faktor of [1, .8, .62]) if (setzen(g.name, g.rang, zug, faktor)) break;
+      }
+    }
+    const [x, y] = haus, gr = 8;
+    c.beginPath();
+    c.moveTo(x, y + gr);
+    c.bezierCurveTo(x - gr * 1.9, y - gr * .25, x - gr * .75, y - gr * 1.45, x, y - gr * .45);
+    c.bezierCurveTo(x + gr * .75, y - gr * 1.45, x + gr * 1.9, y - gr * .25, x, y + gr);
+    c.closePath();
+    c.fillStyle = akzent;
+    c.fill();
+    c.restore();
+    c.strokeStyle = tinte;
+    c.lineWidth = .6;
+    c.strokeRect(r.x, r.y, r.w, r.h);
+
+    const zeile = (text, yy, familie, groesse, gewicht, sperr, farbe) => {
+      c.fillStyle = farbe;
+      const setze = () => { c.font = `${gewicht} ${groesse}px "${familie}"`; };
+      const lang = () => [...text].reduce((a, ch) => a + c.measureText(ch).width, 0) + sperr * groesse * (text.length - 1);
+      setze();
+      while (lang() > r.w && groesse > 5) { groesse *= .95; setze(); }
+      if (!sperr) { c.textAlign = 'center'; c.fillText(text, 250, yy); c.textAlign = 'left'; return; }
+      let xx = 250 - lang() / 2;
+      for (const ch of text) { c.fillText(ch, xx, yy); xx += c.measureText(ch).width + sperr * groesse; }
+    };
+    const u = r.y + r.h;
+    zeile(((o.titel || '').trim() || 'Zuhause').toUpperCase(), u + 52, ZIER, 46, 600, .12, tinte);
+    zeile((o.namen || '').trim() || 'Eure Namen', u + 80, ZIER, 24, 600, 0, tinte);
+    zeile([(o.zeile || '').trim(), k.ort].filter(Boolean).join('  ·  ').toUpperCase(), u + 103, WORT, 8.5, 700, .28, akzent);
+    zeile(`${k.lat.toFixed(4)}° N  ·  ${k.lon.toFixed(4)}° E`, u + 118, WORT, 7, 400, .2, tinte);
+    zeile('Kartendaten © OpenStreetMap-Mitwirkende', H - 10, WORT, 5, 400, 0, tinte);
+  }
+
   // Zeichnet das fertige Poster; dieselbe Funktion erzeugt die Druckdatei (generator/drucken.js)
   function zeichnen(bild, k, o, pixel) {
     const st = STILE[o.farbe];
@@ -347,6 +543,7 @@
     bild.height = Math.round(pixel * H / W);
     const c = bild.getContext('2d');
     c.scale(pixel / W, pixel / W);
+    if (o.motiv === 'Schriftkarte') return zeichnenSchrift(c, k, o, H);
     c.fillStyle = st.bg;
     c.fillRect(0, 0, W, H);
     const r = { x: 30, y: 30, w: 440, h: H - 184 }, s = r.w / (2 * RADIUS);
@@ -452,7 +649,8 @@
   }
 
   window.hkPoster = { laden, zeichnen, fonts: () => Promise.all([
-    document.fonts.load(`400 20px "${SCHRIFT}"`), document.fonts.load(`700 20px "${SCHRIFT}"`), document.fonts.load(`600 20px "${ZIER}"`)]) };
+    document.fonts.load(`400 20px "${SCHRIFT}"`), document.fonts.load(`700 20px "${SCHRIFT}"`), document.fonts.load(`600 20px "${ZIER}"`),
+    document.fonts.load(`400 20px "${WORT}"`), document.fonts.load(`700 20px "${WORT}"`)]) };
 
   document.addEventListener('input', (e) => {
     const k = e.target.closest?.('.hk-konf [data-k]')?.dataset.k;
@@ -491,6 +689,7 @@
     if (!kachel) return;
     const d = kachel.dataset;
     if (d.modus) z.modus = d.modus;
+    if (d.motivwahl) z.motiv = d.motivwahl;
     if (d.ansicht) z.ansicht = d.ansicht;
     if (d.farbe) { if (istZuhause(b)) themaWaehlen(b, d.farbe); else z.farbe = d.farbe; }
     if (d.groesse) themaWaehlen(b, d.groesse);
