@@ -6,6 +6,7 @@ from xml.sax.saxutils import escape
 
 import cairocffi as cairo
 import shapely
+import shapely.ops
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 
@@ -125,6 +126,15 @@ def poster(d, a, stil, ziel):
 
 
 # ---------- 3D ----------
+def herzform(x, y, r, hoch=1):
+    """Herz als Polygon; hoch=1 fuer y nach oben (3D), -1 fuer y nach unten (SVG)."""
+    t = [2 * math.pi * i / 80 for i in range(80)]
+    k = r / 16
+    return Polygon([(x + 16 * math.sin(a) ** 3 * k,
+                     y + hoch * (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a)) * k)
+                    for a in t])
+
+
 def prismen(dreiecke, geom, z0, z1):
     """Flaeche (mit Loechern) von z0 bis z1 als geschlossene Dreiecke anhaengen."""
     for p in getattr(geom, "geoms", [geom]):
@@ -182,7 +192,12 @@ def modell(d, raw, proj, a, ziel, kante=200.0):
         if teil.is_empty or teil.area < .8:
             continue
         hoch = max(1.6, min(hoehen.get(key, 12.0) * s * 1.6, 22))
-        prismen(mein if g.equals(haus) else haeuser, teil, 2.8, 2.8 + hoch + (.8 if g.equals(haus) else 0))
+        if not g.equals(haus):
+            prismen(haeuser, teil, 2.8, 2.8 + hoch)
+    teil = mm(haus)
+    dach = 2.8 + max(1.6, min(hoehen.get(tuple(round(v, 1) for v in haus.exterior.coords[0]), 12.0) * s * 1.6, 22))
+    prismen(mein, teil, 2.8, dach)
+    prismen(mein, herzform(teil.centroid.x, teil.centroid.y, 7.0), dach - .2, dach + 3)
     stl(ziel + "_weiss.stl", platte + haeuser)
     stl(ziel + "_rot.stl", mein)
 
@@ -198,14 +213,16 @@ def holz(d, a, ziel, b=300.0, h=400.0):
     wege = [LineString([(cx + x * s, cy - y * s) for x, y in r["line"].coords]).buffer(max(BREITE.get(r["hw"], .6) * .5, .7), quad_segs=3)
             for r in d.roads if r["hw"] not in ("footway", "path", "steps", "cycleway", "service", "track")]
     netz = unary_union(wege).intersection(fenster.buffer(2))
-    teil = unary_union([box(0, 0, b, h).difference(fenster), netz])
+    haus = haus_finden(d).centroid
+    hx, hy = cx + haus.x * s, cy - haus.y * s
+    holzherz = herzform(hx, hy, 8.0, -1)
+    nah = shapely.ops.nearest_points(Point(hx, hy), netz)[1]
+    steg = LineString([(hx, hy), (nah.x, nah.y)]).buffer(1.2)
+    teil = unary_union([box(0, 0, b, h).difference(fenster), netz, holzherz, steg])
     teile = sorted(getattr(teil, "geoms", [teil]), key=lambda g: -g.area)
     teil = teile[0].simplify(.15)  # lose Stuecke wuerden beim Schneiden herausfallen
     pfad = "".join("M" + " L".join(f"{x:.2f},{y:.2f}" for x, y in ring.coords) + "Z" for ring in [teil.exterior, *teil.interiors])
-    haus = haus_finden(d).centroid
-    hx, hy, r = cx + haus.x * s, cy - haus.y * s, 6.0
-    herzpfad = (f"M{hx},{hy + r} C{hx - r * 1.9},{hy - r * .25} {hx - r * .75},{hy - r * 1.45} {hx},{hy - r * .45} "
-                f"C{hx + r * .75},{hy - r * 1.45} {hx + r * 1.9},{hy - r * .25} {hx},{hy + r}Z")
+    herzpfad = "M" + " L".join(f"{x:.2f},{y:.2f}" for x, y in herzform(hx, hy, 6.5, -1).exterior.coords) + "Z"
     with open(ziel, "w") as f:
         f.write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{b}mm" height="{h}mm" viewBox="0 0 {b} {h}">'
                 f'<path id="schnitt" d="{pfad}" fill="#C9A06A" fill-rule="evenodd" stroke="#FF0000" stroke-width="0.1"/>'
