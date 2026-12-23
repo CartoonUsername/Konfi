@@ -40,13 +40,13 @@
         <label><input type="radio" name="hk-farbe" value="Häuser"> Häuser</label>
       </fieldset>
     {%- endunless -%}
+    <label>Überschrift<input type="text" data-k="titel" name="properties[Titel]" form="{{ f }}" maxlength="18" placeholder="Zuhause" {% unless ist_zuhause %}disabled{% endunless %}></label>
     <label>Straße und Hausnummer *<input type="text" data-k="adresse" name="properties[Adresse]" form="{{ f }}" maxlength="80" autocomplete="street-address" {% if ist_zuhause %}required{% else %}disabled{% endif %}></label>
     <label>PLZ und Ort *<input type="text" data-k="ort" name="properties[PLZ Ort]" form="{{ f }}" maxlength="60" placeholder="z. B. 20251 Hamburg" {% if ist_zuhause %}required{% else %}disabled{% endif %}></label>
     <label>Namen *<input type="text" data-k="namen" name="properties[Namen]" form="{{ f }}" maxlength="28" placeholder="z. B. Anna &amp; Jonas" {% if ist_zuhause %}required{% else %}disabled{% endif %}></label>
     <label>Datum oder Zeile darunter<input type="text" data-k="zeile" name="properties[Zeile]" form="{{ f }}" maxlength="40" placeholder="z. B. Seit dem 14. Juni 2024" {% unless ist_zuhause %}disabled{% endunless %}></label>
     <button type="button" class="hk-knopf">Vorschau anzeigen</button>
     <p class="hk-status" role="status"></p>
-    <canvas class="hk-bild" width="1000" height="1400" role="img" aria-label="Vorschau deines Posters" hidden></canvas>
     <p>* Pflichtfeld. Bitte prüfe Adresse und Schreibweise. Für die Vorschau wird nur die Adresse an die Kartendienste von OpenStreetMap übermittelt.</p>
   </div>
 </div>
@@ -62,7 +62,13 @@
   .hk-konf .hk-wahl label:has(:checked) { border-color: currentColor; box-shadow: 0 0 0 1px currentColor; }
   .hk-knopf { min-height: 48px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
   .hk-knopf:disabled { opacity: .5; cursor: wait; }
-  .hk-bild { width: 100%; height: auto; box-shadow: 0 8px 30px #0002; }
+  .product-information__media.hk-zeigt > :not(.hk-vorschau) { display: none !important; }
+  .hk-vorschau { position: sticky; top: 90px; align-self: start; display: grid; justify-items: center; gap: 8px; width: 100%; padding: clamp(12px, 3vw, 36px); background: #e9e8e4; border-radius: 20px; box-sizing: border-box; }
+  .hk-vorschau canvas { max-width: 100%; max-height: calc(100vh - 190px); width: auto; height: auto; cursor: zoom-in; box-shadow: 0 18px 50px #0003; }
+  .hk-vorschau p { margin: 0; font-size: .8rem; }
+  .hk-lupe { width: 96vw; height: 92vh; max-width: none; max-height: none; padding: 0; border: 0; overflow: auto; }
+  .hk-lupe img { display: block; width: 1800px; max-width: none; }
+  .hk-lupe button { position: sticky; top: 12px; left: 12px; min-height: 44px; margin: 12px; padding: 8px 18px; border-radius: 999px; border: 1px solid #222; background: #fff; color: #111; z-index: 1; }
   .hk-konf p { font-size: .8rem; margin: 0; }
   .hk-status:empty { display: none; }
   /* Express-Kauf wuerde die Pflichtfelder und den Variantenwechsel ueberspringen */
@@ -73,6 +79,7 @@
 {%- comment -%} Schriften von Shopify, damit keine Verbindung zu Google entsteht. {%- endcomment -%}
 <style>
   {{ block.settings.schrift | font_face: font_display: 'swap' }}
+  {{ block.settings.schrift | font_modify: 'weight', '700' | font_face: font_display: 'swap' }}
   {{ block.settings.zierschrift | font_face: font_display: 'swap' }}
 </style>
 <script src="{{ 'hk-konfigurator.js' | asset_url }}" defer
@@ -83,8 +90,8 @@
 {
   "name": "Konfigurator",
   "settings": [
-    { "type": "font_picker", "id": "schrift", "label": "Schrift auf dem Poster", "default": "montserrat_n4" },
-    { "type": "font_picker", "id": "zierschrift", "label": "Schrift der Namen", "default": "cormorant_n7" }
+    { "type": "font_picker", "id": "schrift", "label": "Schrift auf dem Poster", "default": "jost_n4" },
+    { "type": "font_picker", "id": "zierschrift", "label": "Schrift der Namen", "default": "cormorant_n6" }
   ],
   "presets": [{ "name": "Konfigurator" }]
 }

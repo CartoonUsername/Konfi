@@ -3,19 +3,28 @@
   if (window.hkKonf) return;
   window.hkKonf = true;
   const skript = document.currentScript;
-  const SCHRIFT = skript.dataset.schrift, ZIER = skript.dataset.zier;
-  // Grund, Strassen, Wasser, Gruen, Gebaeude, Schrift, Herz
+  const SCHRIFT = skript?.dataset.schrift || 'Jost', ZIER = skript?.dataset.zier || 'Cormorant Garamond';
+  // Farbwelten wie generator/stile.py. casing = null: Strassen als Linien, sonst helle Flaechen mit Rand.
   const STILE = {
-    'Weiß': ['#FFFFFF', '#161616', '#C9D9E0', null, null, '#161616', '#C8102E'],
-    'Schwarz': ['#141414', '#F2EFE8', '#2C3A42', null, null, '#F2EFE8', '#E0313F'],
-    'Salbei': ['#EEF0E8', '#24362A', '#7FA3AE', '#C3D3AC', null, '#24362A', '#B0492A'],
-    'Häuser': ['#F5F1E8', '#FFFFFF', '#A9C3CB', '#D7DEC4', '#D9CDB8', '#2A2420', '#C8102E'],
+    'Weiß': { bg: '#FFFFFF', land: '#FFFFFF', gruen: '#E9EEE2', wasser: '#C9D9E0', haus: '#E2DFDA', rand: null, strasse: '#1B1B1B',
+      weg: '#A5A29C', gleis: '#8A8A8A', name: '#111111', halo: '#FFFFFF', titel: '#161616', zart: '#6A6A6A', herz: '#C8102E' },
+    'Schwarz': { bg: '#141414', land: '#141414', gruen: '#1D241D', wasser: '#2C3A42', haus: '#303030', rand: null, strasse: '#F2EFE8',
+      weg: '#6E6D67', gleis: '#77766F', name: '#F2EFE8', halo: '#141414', titel: '#F2EFE8', zart: '#B4B1A8', herz: '#E0313F' },
+    'Salbei': { bg: '#E9EDDF', land: '#E4EAD6', gruen: '#BFD0A3', wasser: '#97BBC3', haus: '#C8D4B0', rand: '#9FAE8C', strasse: '#FFFFFF',
+      weg: '#F8FAF3', gleis: '#9AA68C', name: '#33442E', halo: '#FFFFFF', titel: '#2F3D2B', zart: '#6F8450', herz: '#B0492A' },
+    'Häuser': { bg: '#F5F1E8', land: '#EFE8DA', gruen: '#D3DCBE', wasser: '#A9C3CB', haus: '#CDBA9B', rand: '#B7A98E', strasse: '#FFFFFF',
+      weg: '#FBF8F1', gleis: '#A99C86', name: '#3A3128', halo: '#FFFFFF', titel: '#2A2420', zart: '#8A7458', herz: '#C8102E' },
   };
-  const BREITE = { motorway: 4.2, trunk: 4, primary: 3.6, secondary: 3, tertiary: 2.5, residential: 1.7, unclassified: 1.7,
-    living_street: 1.5, pedestrian: 1.3, service: .8, footway: .35, path: .35, cycleway: .35, steps: .35, track: .5 };
-  const RADIUS = 450;
+  // reale Breite in Metern, Mindestbreite in Zeichen-Einheiten (Blattbreite 500)
+  const WEGE = { motorway: [18, 5], trunk: [16, 4.6], primary: [14, 4.2], secondary: [12, 3.6], tertiary: [10, 3], unclassified: [8, 2.3],
+    residential: [8, 2.3], living_street: [7, 2.1], pedestrian: [6, 1.9], service: [4, 1.1], cycleway: [2, .6], footway: [1.6, .55],
+    path: [1.5, .5], track: [2.5, .7], steps: [1.6, .5] };
+  const NEBEN = ['cycleway', 'footway', 'path', 'track', 'steps'];
+  const BENANNT = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'living_street', 'pedestrian'];
+  const RADIUS = 400;
   // Zustand lebt ausserhalb des DOM: beim Groessenwechsel baut das Theme die Produktdetails neu auf.
-  const z = { modus: 'bild', farbe: 'Weiß', felder: {}, karte: null, status: '', laedt: false };
+  const z = { modus: 'bild', farbe: 'Weiß', felder: {}, karte: null, status: '', laedt: false, marke: '' };
+  let rahmen = null;
 
   const box = () => document.querySelector('.hk-konf');
   const istZuhause = (b) => b.dataset.zuhause === 'true';
@@ -30,6 +39,28 @@
     return alle.find((v) => v.farbe === z.farbe && v.groesse === titel);
   }
 
+  // Grosse Vorschau an die Stelle der Produktfotos haengen
+  function vorschau(b, eigen) {
+    const spalte = b.closest('.shopify-section')?.querySelector('.product-information__media');
+    if (!spalte) return;
+    const an = eigen && Boolean(z.karte);
+    spalte.classList.toggle('hk-zeigt', an);
+    if (!an) { rahmen?.remove(); return; }
+    const v = auswahl(b);
+    if (!v) return;
+    if (!rahmen) {
+      rahmen = document.createElement('div');
+      rahmen.className = 'hk-vorschau';
+      rahmen.innerHTML = '<canvas role="img" aria-label="Vorschau deines Posters" tabindex="0"></canvas><p>Antippen zum Vergrößern</p>';
+    }
+    if (rahmen.parentElement !== spalte) spalte.append(rahmen);
+    const marke = [v.farbe, v.groesse, z.felder.titel, z.felder.namen, z.felder.zeile, z.karte.nr].join('|');
+    if (marke !== z.marke) {
+      z.marke = marke;
+      zeichnen(rahmen.firstChild, z.karte, { ...z.felder, farbe: v.farbe, groesse: v.groesse }, 1800);
+    }
+  }
+
   function abgleichen() {
     const b = box();
     if (!b) return;
@@ -40,26 +71,17 @@
     for (const r of b.querySelectorAll('[name="hk-farbe"]')) r.checked = r.value === z.farbe;
     for (const i of b.querySelectorAll('[data-k]')) {
       i.disabled = !eigen;
-      i.required = eigen && i.dataset.k !== 'zeile';
+      i.required = eigen && !['zeile', 'titel'].includes(i.dataset.k);
       if (z.felder[i.dataset.k] !== undefined && i !== document.activeElement) i.value = z.felder[i.dataset.k];
     }
     const status = b.querySelector('.hk-status');
     if (status.textContent !== z.status) status.textContent = z.status;
     b.querySelector('.hk-knopf').disabled = z.laedt;
-    const bild = b.querySelector('.hk-bild');
-    bild.hidden = !z.karte;
-    if (z.karte) {
-      const v = auswahl(b);
-      const marke = v && `${v.id}|${z.felder.namen}|${z.felder.zeile}|${z.karte.nr}`;
-      if (v && bild.dataset.marke !== marke) {
-        bild.dataset.marke = marke;
-        zeichnen(bild, v);
-      }
-    }
+    vorschau(b, eigen);
   }
 
-  async function suchen() {
-    const strasse = (z.felder.adresse || '').trim(), ort = (z.felder.ort || '').trim();
+  async function suchen(felder) {
+    const strasse = (felder.adresse || '').trim(), ort = (felder.ort || '').trim();
     const nr = strasse.match(/\s(\d+\s*[a-zA-Z]?)$/), plz = ort.match(/^(\d{5})\s+(.+)$/);
     if (!nr || !plz) throw new Error('Bitte „Straße 12“ und „12345 Ort“ eingeben.');
     const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&countrycodes=de,at&q=' +
@@ -72,15 +94,16 @@
     return { lat: Number(t.lat), lon: Number(t.lon), ort: plz[2] };
   }
 
-  async function laden() {
-    const { lat, lon, ort } = await suchen();
+  async function laden(felder) {
+    const { lat, lon, ort } = await suchen(felder);
     const mLat = 111320, mLon = 111320 * Math.cos(lat * Math.PI / 180), halb = RADIUS * 1.4;
     const bb = [lat - halb / mLat, lon - halb / mLon, lat + halb / mLat, lon + halb / mLon].map((v) => v.toFixed(5)).join(',');
     const teile = [
       `way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|pedestrian|service|cycleway|footway|path|track|steps)(_link)?$"](${bb});`,
+      `way["railway"~"^(rail|light_rail|tram)$"](${bb});`, `way["waterway"~"^(river|canal|stream)$"](${bb});`,
       `way["natural"="water"](${bb});`, `relation["natural"="water"](${bb});`, `way["waterway"="riverbank"](${bb});`,
-      `way["leisure"~"^(park|garden|nature_reserve)$"](${bb});`, `relation["leisure"~"^(park|garden)$"](${bb});`,
-      `way["landuse"~"^(forest|grass|meadow|recreation_ground|village_green|cemetery|allotments)$"](${bb});`,
+      `way["leisure"~"^(park|garden|nature_reserve|pitch|playground)$"](${bb});`, `relation["leisure"~"^(park|garden)$"](${bb});`,
+      `way["landuse"~"^(forest|grass|meadow|recreation_ground|village_green|cemetery|allotments|orchard)$"](${bb});`,
       `way["natural"~"^(wood|scrub|grassland)$"](${bb});`, `way["building"](${bb});`, `relation["building"](${bb});`,
     ];
     const antwort = await fetch('https://overpass.openstreetmap.fr/api/interpreter', {
@@ -88,20 +111,24 @@
     });
     if (!antwort.ok) throw new Error('Der Kartendienst ist gerade überlastet. Bitte gleich noch einmal versuchen.');
     const punkt = (p) => [(p.lon - lon) * mLon, (p.lat - lat) * mLat];
-    const k = { lat, lon, ort, nr: Date.now(), wege: [], wasser: [], gruen: [], haeuser: [] };
+    const k = { lat, lon, ort, nr: Date.now(), wege: [], gleise: [], baeche: [], wasser: [], gruen: [], haeuser: [] };
     for (const el of (await antwort.json()).elements) {
       const t = el.tags || {};
       // Relationen: nur die Ringe, gefuellt mit "evenodd", damit Innenhoefe frei bleiben
       const ringe = el.type === 'relation'
         ? verbinden((el.members || []).filter((m) => m.geometry).map((m) => m.geometry.map(punkt)))
         : [(el.geometry || []).map(punkt)];
-      if (t.highway) k.wege.push({ art: t.highway.replace('_link', ''), pts: ringe[0] });
+      if (!ringe[0] || ringe[0].length < 2) continue;
+      if (t.highway) k.wege.push({ art: t.highway.replace('_link', ''), name: t.name, pts: ringe[0] });
       else if (t.building) k.haeuser.push(ringe);
       else if (t.natural === 'water' || t.waterway === 'riverbank') k.wasser.push(ringe);
+      else if (t.waterway) k.baeche.push(ringe[0]);
+      else if (t.railway) k.gleise.push(ringe[0]);
       else k.gruen.push(ringe);
     }
     if (!k.wege.length || !k.haeuser.length) throw new Error('Für diese Adresse gibt es zu wenig Kartendaten.');
     k.haus = k.haeuser.reduce((best, h) => (abstand(h) < abstand(best) ? h : best));
+    k.abstand = abstand(k.haus);
     return k;
   }
 
@@ -140,77 +167,188 @@
     return innen ? 0 : min;
   }
 
-  function zeichnen(bild, v) {
-    const [bg, strasse, wasser, gruen, geb, schrift, rot] = STILE[v.farbe];
-    const [bcm, hcm] = v.groesse.match(/\d+/g).map(Number);
-    const W = 500, H = 500 * hcm / bcm, k = z.karte;
-    bild.width = 1000;
-    bild.height = Math.round(1000 * H / W);
+  // Strassennamen entlang der Strasse, ohne Ueberlappung
+  function beschriften(c, k, st, xy, rand, breite, herz) {
+    const fs = 4.6, belegt = [{ x: herz[0], y: herz[1], r: 16 }], namen = new Map();
+    for (const w of k.wege) {
+      if (!w.name || !BENANNT.includes(w.art)) continue;
+      if (!namen.has(w.name)) namen.set(w.name, []);
+      namen.get(w.name).push({ art: w.art, pts: w.pts.map(xy) });
+    }
+    const laenge = (p) => p.reduce((a, q, i) => (i ? a + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0), 0);
+    const liste = [...namen].map(([name, teile]) => ({
+      name, art: teile[0].art, ketten: verbinden(teile.map((t) => t.pts)).sort((a, b) => laenge(b) - laenge(a)),
+    })).sort((a, b) => laenge(b.ketten[0]) - laenge(a.ketten[0]));
+    c.font = `400 ${fs}px "${SCHRIFT}"`;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.lineJoin = 'round';
+    for (const { name, art, ketten } of liste) {
+      const tb = c.measureText(name).width + name.length * .25;
+      let gesetzt = 0;
+      for (const kette of ketten) {
+        const gesamt = laenge(kette);
+        if (gesamt < tb * 1.05 || gesetzt >= 2) continue;
+        const bei = (d) => {
+          for (let i = 1; i < kette.length; i++) {
+            const [ax, ay] = kette[i - 1], [bx, by] = kette[i], l = Math.hypot(bx - ax, by - ay);
+            if (d <= l && l) return [ax + (bx - ax) * d / l, ay + (by - ay) * d / l, Math.atan2(by - ay, bx - ax)];
+            d -= l;
+          }
+          return null;
+        };
+        for (const anteil of [.5, .3, .7, .15, .85]) {
+          const start = (gesamt - tb) * anteil;
+          const a = bei(start), e = bei(start + tb - .01);
+          if (!a || !e) continue;
+          const rueck = e[0] < a[0];
+          let d = rueck ? start + tb : start, vorher = null, ok = true;
+          const zeichen = [];
+          for (const ch of name) {
+            const cb = c.measureText(ch).width + .25;
+            const p = bei(d + (rueck ? -cb / 2 : cb / 2));
+            d += rueck ? -cb : cb;
+            if (!p) { ok = false; break; }
+            let w = p[2] + (rueck ? Math.PI : 0);
+            w = Math.atan2(Math.sin(w), Math.cos(w));
+            if (vorher !== null && Math.abs(Math.atan2(Math.sin(w - vorher), Math.cos(w - vorher))) > .45) { ok = false; break; }
+            vorher = w;
+            const ab = st.rand ? 0 : (breite(art) / 2 + fs * .55);
+            const x = p[0] + Math.sin(w) * ab, y = p[1] - Math.cos(w) * ab;
+            if (x < rand.x + 4 || x > rand.x + rand.w - 4 || y < rand.y + 4 || y > rand.y + rand.h - 4 ||
+              belegt.some((q) => Math.hypot(q.x - x, q.y - y) < q.r + fs * .55)) { ok = false; break; }
+            zeichen.push({ ch, x, y, w });
+          }
+          if (!ok) continue;
+          for (const t of zeichen) {
+            c.save();
+            c.translate(t.x, t.y);
+            c.rotate(t.w);
+            c.strokeStyle = st.halo;
+            c.lineWidth = st.rand ? .9 : 1.6;
+            c.strokeText(t.ch, 0, 0);
+            c.fillStyle = st.name;
+            c.fillText(t.ch, 0, 0);
+            c.restore();
+          }
+          for (const t of zeichen) belegt.push({ x: t.x, y: t.y, r: fs * .55 });
+          gesetzt++;
+          break;
+        }
+      }
+    }
+  }
+
+  // Zeichnet das fertige Poster; dieselbe Funktion erzeugt die Druckdatei (generator/drucken.js)
+  function zeichnen(bild, k, o, pixel) {
+    const st = STILE[o.farbe];
+    const [bcm, hcm] = o.groesse.match(/\d+/g).map(Number);
+    const W = 500, H = 500 * hcm / bcm;
+    bild.width = pixel;
+    bild.height = Math.round(pixel * H / W);
     const c = bild.getContext('2d');
-    c.scale(2, 2);
-    c.fillStyle = bg;
+    c.scale(pixel / W, pixel / W);
+    c.fillStyle = st.bg;
     c.fillRect(0, 0, W, H);
-    const fx = 38, fy = 38, fw = 424, fh = H - 200, s = fw / (2 * RADIUS);
-    const xy = (p) => [fx + fw / 2 + p[0] * s, fy + fh / 2 - p[1] * s];
+    const r = { x: 30, y: 30, w: 440, h: H - 184 }, s = r.w / (2 * RADIUS);
+    const xy = (p) => [r.x + r.w / 2 + p[0] * s, r.y + r.h / 2 - p[1] * s];
     const pfad = (pts) => pts.forEach((p, i) => (i ? c.lineTo(...xy(p)) : c.moveTo(...xy(p))));
     const flaechen = (liste, farbe) => {
-      if (!farbe) return;
       c.fillStyle = farbe;
       for (const ringe of liste) {
         c.beginPath();
-        for (const r of ringe) { pfad(r); c.closePath(); }
+        for (const ring of ringe) { pfad(ring); c.closePath(); }
         c.fill('evenodd');
       }
     };
+    const linie = (pts, farbe, dicke) => {
+      c.strokeStyle = farbe;
+      c.lineWidth = dicke;
+      c.beginPath();
+      pfad(pts);
+      c.stroke();
+    };
+    const breite = (art) => {
+      const [m, min] = WEGE[art] || [2, .6];
+      return Math.max(m * s * (st.rand ? .85 : .42), min * (st.rand ? 1 : .55));
+    };
     c.save();
     c.beginPath();
-    c.rect(fx, fy, fw, fh);
+    c.rect(r.x, r.y, r.w, r.h);
     c.clip();
-    flaechen(k.gruen, gruen);
-    flaechen(k.wasser, wasser);
-    flaechen(k.haeuser, geb);
+    c.fillStyle = st.land;
+    c.fillRect(r.x, r.y, r.w, r.h);
     c.lineCap = c.lineJoin = 'round';
-    c.strokeStyle = strasse;
-    for (const w of k.wege) {
-      c.lineWidth = BREITE[w.art] || .6;
-      c.beginPath();
-      pfad(w.pts);
-      c.stroke();
-    }
-    flaechen([k.haus], rot);
+    flaechen(k.gruen, st.gruen);
+    flaechen(k.wasser, st.wasser);
+    for (const b of k.baeche) linie(b, st.wasser, 2);
+    flaechen(k.haeuser, st.haus);
+    const wege = [...k.wege].sort((a, b) => (WEGE[a.art]?.[0] || 0) - (WEGE[b.art]?.[0] || 0));
+    for (const w of wege) if (NEBEN.includes(w.art)) linie(w.pts, st.weg, breite(w.art));
+    if (st.rand) for (const w of wege) if (!NEBEN.includes(w.art)) linie(w.pts, st.rand, breite(w.art) + 1);
+    for (const w of wege) if (!NEBEN.includes(w.art)) linie(w.pts, st.strasse, breite(w.art));
+    for (const g of k.gleise) { c.setLineDash([3, 1.5]); linie(g, st.gleis, .9); }
+    c.setLineDash([]);
+    flaechen([k.haus], st.herz);
     const ecken = k.haus[0].slice(0, -1);
     const mitte = xy([0, 1].map((i) => ecken.reduce((a, p) => a + p[i], 0) / ecken.length));
-    const x = mitte[0], y = mitte[1] - 9, r = 11;
+    const x = mitte[0], y = mitte[1] - 13, g = 9;
+    beschriften(c, k, st, xy, r, breite, [x, y]);
     c.beginPath();
-    c.moveTo(x, y + r);
-    c.bezierCurveTo(x - r * 1.9, y - r * .25, x - r * .75, y - r * 1.45, x, y - r * .45);
-    c.bezierCurveTo(x + r * .75, y - r * 1.45, x + r * 1.9, y - r * .25, x, y + r);
+    c.moveTo(x, y + g);
+    c.bezierCurveTo(x - g * 1.9, y - g * .25, x - g * .75, y - g * 1.45, x, y - g * .45);
+    c.bezierCurveTo(x + g * .75, y - g * 1.45, x + g * 1.9, y - g * .25, x, y + g);
     c.closePath();
-    c.strokeStyle = bg;
-    c.lineWidth = 3.5;
+    c.strokeStyle = st.halo;
+    c.lineWidth = 3;
     c.stroke();
-    c.fillStyle = rot;
+    c.fillStyle = st.herz;
     c.fill();
     c.restore();
+    c.strokeStyle = st.zart;
+    c.lineWidth = .8;
+    c.strokeRect(r.x, r.y, r.w, r.h);
 
-    const zeile = (text, yy, familie, groesse, fett, sperr) => {
-      c.fillStyle = schrift;
+    const zeile = (text, yy, familie, groesse, gewicht, sperr, farbe) => {
+      c.fillStyle = farbe;
       c.textBaseline = 'alphabetic';
-      const breite = () => [...text].reduce((a, ch) => a + c.measureText(ch).width, 0) + sperr * groesse * (text.length - 1);
-      const setzen = () => { c.font = `${fett ? 700 : 400} ${groesse}px "${familie}"`; };
+      const lang = () => [...text].reduce((a, ch) => a + c.measureText(ch).width, 0) + sperr * groesse * (text.length - 1);
+      const setzen = () => { c.font = `${gewicht} ${groesse}px "${familie}"`; };
       setzen();
-      while (breite() > fw && groesse > 6) { groesse *= .95; setzen(); }
+      while (lang() > r.w && groesse > 6) { groesse *= .95; setzen(); }
       if (!sperr) { c.textAlign = 'center'; c.fillText(text, W / 2, yy); return; }
       c.textAlign = 'left';
-      let xx = W / 2 - breite() / 2;
+      let xx = W / 2 - lang() / 2;
       for (const ch of text) { c.fillText(ch, xx, yy); xx += c.measureText(ch).width + sperr * groesse; }
     };
-    zeile('ZUHAUSE', H - 98, SCHRIFT, 46, false, .28);
-    zeile(z.felder.namen || 'Eure Namen', H - 66, ZIER, 27, true, 0);
-    zeile([(z.felder.zeile || '').trim(), k.ort].filter(Boolean).join('  ·  ').toUpperCase(), H - 44, SCHRIFT, 9.5, false, .22);
-    zeile(`${k.lat.toFixed(4)}° N  ·  ${k.lon.toFixed(4)}° E`, H - 28, SCHRIFT, 8, false, .2);
-    zeile('Kartendaten © OpenStreetMap-Mitwirkende', H - 10, SCHRIFT, 5, false, 0);
+    const u = r.y + r.h;
+    zeile(((o.titel || '').trim() || 'Zuhause').toUpperCase(), u + 52, SCHRIFT, 42, 700, .12, st.titel);
+    zeile((o.namen || '').trim() || 'Eure Namen', u + 82, ZIER, 25, 600, 0, st.titel);
+    c.fillStyle = st.zart;
+    c.fillRect(W / 2 - 24, u + 93, 48, 1);
+    zeile([(o.zeile || '').trim(), k.ort].filter(Boolean).join('  ·  ').toUpperCase(), u + 109, SCHRIFT, 9.5, 400, .25, st.zart);
+    zeile(`${k.lat.toFixed(4)}° N  ·  ${k.lon.toFixed(4)}° E`, u + 124, SCHRIFT, 7.5, 400, .2, st.titel);
+    zeile('Kartendaten © OpenStreetMap-Mitwirkende', H - 9, SCHRIFT, 5, 400, 0, st.zart);
   }
+
+  function lupe() {
+    const d = document.createElement('dialog');
+    d.className = 'hk-lupe';
+    const img = new Image();
+    img.src = rahmen.firstChild.toDataURL('image/png');
+    img.alt = 'Vergrößerte Vorschau';
+    const zu = document.createElement('button');
+    zu.type = 'button';
+    zu.textContent = 'Schließen';
+    zu.onclick = () => d.close();
+    d.append(zu, img);
+    d.onclose = () => d.remove();
+    document.body.append(d);
+    d.showModal();
+  }
+
+  window.hkPoster = { laden, zeichnen, fonts: () => Promise.all([
+    document.fonts.load(`400 20px "${SCHRIFT}"`), document.fonts.load(`700 20px "${SCHRIFT}"`), document.fonts.load(`600 20px "${ZIER}"`)]) };
 
   document.addEventListener('input', (e) => {
     const k = e.target.closest?.('.hk-konf [data-k]')?.dataset.k;
@@ -229,20 +367,22 @@
   });
 
   document.addEventListener('click', async (e) => {
+    if (e.target.closest?.('.hk-vorschau canvas')) return lupe();
     if (!e.target.closest?.('.hk-knopf') || z.laedt) return;
     z.laedt = true;
     z.karte = null;
     z.status = 'Deine Karte wird gezeichnet …';
     abgleichen();
     try {
-      await Promise.all([document.fonts.load(`400 20px "${SCHRIFT}"`), document.fonts.load(`700 20px "${ZIER}"`)]);
-      z.karte = await laden();
+      await window.hkPoster.fonts();
+      z.karte = await laden(z.felder);
       z.status = '';
     } catch (err) {
       z.status = err instanceof TypeError ? 'Keine Verbindung zum Kartendienst. Bitte noch einmal versuchen.' : err.message;
     }
     z.laedt = false;
     abgleichen();
+    if (z.karte) rahmen?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 
   // Vor dem Theme abfangen: bei eigener Adresse die Zuhause-Variante in den Warenkorb legen
