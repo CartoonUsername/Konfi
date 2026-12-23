@@ -137,144 +137,6 @@
    "vorschau": "ehrenfeld_koln_papier_rahmen_70x100_vorschau.jpg"
   }
  },
- "Nippes, Köln|50x70": {
-  "titel": "Nippes",
-  "untertitel": "Köln",
-  "stil": "salbei",
-  "format": "50x70",
-  "layout": "rahmen",
-  "mitte": [
-   50.98875830000001,
-   6.945252099999999
-  ],
-  "radius_m": 4277.443417654633,
-  "strassennamen_gesetzt": 339,
-  "fakten": {
-   "flaeche_km2": 31.49,
-   "strassen": 434,
-   "strassen_km": 238.4,
-   "laengste_strasse": "Industriestraße",
-   "laengste_strasse_km": 9.37,
-   "gruen_prozent": 26.8,
-   "wasser_prozent": 6.2,
-   "strassen_mit_bekanntem_namensgeber": 130
-  },
-  "geschichten": [
-   {
-    "strasse": "Düsseldorfer Straße",
-    "text": "benannt nach Düsseldorf, Landeshauptstadt Nordrhein-Westfalens, Deutschland",
-    "mensch": false
-   },
-   {
-    "strasse": "Neusser Straße",
-    "text": "benannt nach Neuss, Großstadt am Rhein in Nordrhein-Westfalen",
-    "mensch": false
-   },
-   {
-    "strasse": "Amsterdamer Straße",
-    "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
-    "mensch": false
-   }
-  ],
-  "pins": [],
-  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
-  "dateien": {
-   "pdf": "nippes_koln_salbei_rahmen_50x70.pdf",
-   "vorschau": "nippes_koln_salbei_rahmen_50x70_vorschau.jpg"
-  }
- },
- "Nippes, Köln|30x40": {
-  "titel": "Nippes",
-  "untertitel": "Köln",
-  "stil": "salbei",
-  "format": "30x40",
-  "layout": "rahmen",
-  "mitte": [
-   50.98875830000001,
-   6.945252099999999
-  ],
-  "radius_m": 4618.840023010472,
-  "strassennamen_gesetzt": 188,
-  "fakten": {
-   "flaeche_km2": 31.49,
-   "strassen": 434,
-   "strassen_km": 238.4,
-   "laengste_strasse": "Industriestraße",
-   "laengste_strasse_km": 9.37,
-   "gruen_prozent": 26.8,
-   "wasser_prozent": 6.2,
-   "strassen_mit_bekanntem_namensgeber": 130
-  },
-  "geschichten": [
-   {
-    "strasse": "Düsseldorfer Straße",
-    "text": "benannt nach Düsseldorf, Landeshauptstadt Nordrhein-Westfalens, Deutschland",
-    "mensch": false
-   },
-   {
-    "strasse": "Neusser Straße",
-    "text": "benannt nach Neuss, Großstadt am Rhein in Nordrhein-Westfalen",
-    "mensch": false
-   },
-   {
-    "strasse": "Amsterdamer Straße",
-    "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
-    "mensch": false
-   }
-  ],
-  "pins": [],
-  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
-  "dateien": {
-   "pdf": "nippes_koln_salbei_rahmen_30x40.pdf",
-   "vorschau": "nippes_koln_salbei_rahmen_30x40_vorschau.jpg"
-  }
- },
- "Nippes, Köln|70x100": {
-  "titel": "Nippes",
-  "untertitel": "Köln",
-  "stil": "salbei",
-  "format": "70x100",
-  "layout": "rahmen",
-  "mitte": [
-   50.98875830000001,
-   6.945252099999999
-  ],
-  "radius_m": 4220.194779329961,
-  "strassennamen_gesetzt": 339,
-  "fakten": {
-   "flaeche_km2": 31.49,
-   "strassen": 434,
-   "strassen_km": 238.4,
-   "laengste_strasse": "Industriestraße",
-   "laengste_strasse_km": 9.37,
-   "gruen_prozent": 26.8,
-   "wasser_prozent": 6.2,
-   "strassen_mit_bekanntem_namensgeber": 130
-  },
-  "geschichten": [
-   {
-    "strasse": "Düsseldorfer Straße",
-    "text": "benannt nach Düsseldorf, Landeshauptstadt Nordrhein-Westfalens, Deutschland",
-    "mensch": false
-   },
-   {
-    "strasse": "Neusser Straße",
-    "text": "benannt nach Neuss, Großstadt am Rhein in Nordrhein-Westfalen",
-    "mensch": false
-   },
-   {
-    "strasse": "Amsterdamer Straße",
-    "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
-    "mensch": false
-   }
-  ],
-  "pins": [],
-  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
-  "dateien": {
-   "pdf": "nippes_koln_salbei_rahmen_70x100.pdf",
-   "vorschau": "nippes_koln_salbei_rahmen_70x100_vorschau.jpg"
-  }
- },
  "Kreuzberg, Berlin|50x70": {
   "titel": "Kreuzberg",
   "untertitel": "Berlin",
@@ -1275,6 +1137,144 @@
   "dateien": {
    "pdf": "sudvorstadt_leipzig_terracotta_rahmen_70x100.pdf",
    "vorschau": "sudvorstadt_leipzig_terracotta_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Nippes, Nippes, Köln|50x70": {
+  "titel": "Nippes",
+  "untertitel": "Köln",
+  "stil": "salbei",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   50.963671000000005,
+   6.954954900000001
+  ],
+  "radius_m": 1212.6659227317914,
+  "strassennamen_gesetzt": 217,
+  "fakten": {
+   "flaeche_km2": 2.97,
+   "strassen": 109,
+   "strassen_km": 42.1,
+   "laengste_strasse": "Kempener Straße",
+   "laengste_strasse_km": 2.9,
+   "gruen_prozent": 21.4,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 23
+  },
+  "geschichten": [
+   {
+    "strasse": "Konrad-Adenauer-Ufer",
+    "text": "Konrad Adenauer (1876–1967), deutscher Politiker (Zentrum",
+    "mensch": true
+   },
+   {
+    "strasse": "Elsa-Brändström-Straße",
+    "text": "Elsa Brändström (1888–1948), schwedische Philanthropin",
+    "mensch": true
+   },
+   {
+    "strasse": "Amsterdamer Straße",
+    "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
+    "mensch": false
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "nippes_koln_salbei_rahmen_50x70.pdf",
+   "vorschau": "nippes_koln_salbei_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Nippes, Nippes, Köln|30x40": {
+  "titel": "Nippes",
+  "untertitel": "Köln",
+  "stil": "salbei",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   50.963671000000005,
+   6.954954900000001
+  ],
+  "radius_m": 1309.4527154553618,
+  "strassennamen_gesetzt": 154,
+  "fakten": {
+   "flaeche_km2": 2.97,
+   "strassen": 109,
+   "strassen_km": 42.1,
+   "laengste_strasse": "Kempener Straße",
+   "laengste_strasse_km": 2.9,
+   "gruen_prozent": 21.4,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 23
+  },
+  "geschichten": [
+   {
+    "strasse": "Konrad-Adenauer-Ufer",
+    "text": "Konrad Adenauer (1876–1967), deutscher Politiker (Zentrum",
+    "mensch": true
+   },
+   {
+    "strasse": "Amsterdamer Straße",
+    "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
+    "mensch": false
+   },
+   {
+    "strasse": "Neusser Straße",
+    "text": "benannt nach Neuss, Großstadt am Rhein in Nordrhein-Westfalen",
+    "mensch": false
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "nippes_koln_salbei_rahmen_30x40.pdf",
+   "vorschau": "nippes_koln_salbei_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Nippes, Nippes, Köln|70x100": {
+  "titel": "Nippes",
+  "untertitel": "Köln",
+  "stil": "salbei",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   50.963671000000005,
+   6.954954900000001
+  ],
+  "radius_m": 1175.4313177796744,
+  "strassennamen_gesetzt": 214,
+  "fakten": {
+   "flaeche_km2": 2.97,
+   "strassen": 109,
+   "strassen_km": 42.1,
+   "laengste_strasse": "Kempener Straße",
+   "laengste_strasse_km": 2.9,
+   "gruen_prozent": 21.4,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 23
+  },
+  "geschichten": [
+   {
+    "strasse": "Konrad-Adenauer-Ufer",
+    "text": "Konrad Adenauer (1876–1967), deutscher Politiker (Zentrum",
+    "mensch": true
+   },
+   {
+    "strasse": "Elsa-Brändström-Straße",
+    "text": "Elsa Brändström (1888–1948), schwedische Philanthropin",
+    "mensch": true
+   },
+   {
+    "strasse": "Amsterdamer Straße",
+    "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
+    "mensch": false
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "nippes_koln_salbei_rahmen_70x100.pdf",
+   "vorschau": "nippes_koln_salbei_rahmen_70x100_vorschau.jpg"
   }
  }
 }

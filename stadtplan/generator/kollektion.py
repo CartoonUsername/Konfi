@@ -14,7 +14,7 @@ import karte  # noqa: E402
 import lokal  # noqa: E402
 
 ZIEL = os.path.join(HIER, "..", "katalog")
-VIERTEL = [("Ehrenfeld, Köln", "papier"), ("Nippes, Köln", "salbei"), ("Kreuzberg, Berlin", "nacht"),
+VIERTEL = [("Ehrenfeld, Köln", "papier"), ("Nippes, Nippes, Köln", "salbei"), ("Kreuzberg, Berlin", "nacht"),
            ("Prenzlauer Berg, Berlin", "tinte"), ("Eppendorf, Hamburg", "salbei"), ("Winterhude, Hamburg", "blaupause"),
            ("Haidhausen, München", "terracotta"), ("Schwabing, München", "papier"), ("Plagwitz, Leipzig", "tinte"),
            ("Südvorstadt, Leipzig", "terracotta")]

@@ -59,9 +59,10 @@ def _kurz(text, n=62):
         return text
     cut = text[:n]
     i = cut.rfind(",")
-    if i > 20:
-        return cut[:i]
-    return cut.rsplit(" ", 1)[0] + "…"
+    cut = cut[:i] if i > 20 else cut.rsplit(" ", 1)[0] + "…"
+    if cut.count("(") > cut.count(")"):  # keine offene Klammer stehen lassen
+        cut = cut[:cut.rfind("(")].rstrip(" ,;")
+    return cut
 
 
 def geschichte(qid):
