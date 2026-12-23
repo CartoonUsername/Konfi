@@ -237,7 +237,10 @@ def rendern(a):
         vorn = gebaeudetyp.eingangswand(f["Wall"], strassen)
         if typ in ("wohnhaus", "gastro", "laden", "oeffentlich"):
             for w in f["Wall"]:
-                bunt.fenster(w, rahmen_l, glas_l, tuer_l, 1.0, w is vorn)
+                if w is vorn and typ in ("gastro", "laden"):
+                    ladenfront(w, typ)
+                else:
+                    bunt.fenster(w, rahmen_l, glas_l, tuer_l, 1.0, w is vorn)
         elif typ in ("markt", "halle", "neben", "kirche"):
             breit = {"markt": 7.0, "halle": 3.5, "neben": 2.4, "kirche": 2.0}[typ]
             tor(vorn, breit, glas_l if typ == "markt" else tuer_l)
@@ -260,6 +263,40 @@ def rendern(a):
         liste.append([[tuple(u * a_ + nv * ebene + Vector((0, 0, z_))) for a_, z_ in
                        ((mid - breit / 2, z0), (mid + breit / 2, z0), (mid + breit / 2, z0 + hoch), (mid - breit / 2, z0 + hoch))]])
 
+    markisen = {"gastro": echt.material("mg", "#A8382C", 0.8), "laden": echt.material("ml", "#2F5C73", 0.8)}
+
+    def ladenfront(w, typ):
+        """Restaurant und Laden: Schaufenster und Markise unten, Fenster nur darüber."""
+        p = [Vector(q) for q in w[0]]
+        nv = sum(((a_.cross(b_)) for a_, b_ in zip(p, p[1:] + p[:1])), Vector())
+        if nv.length < 1e-6:
+            return
+        nv.normalize()
+        u = Vector((-nv.y, nv.x, 0)).normalized()
+        us = [q.dot(u) for q in p]
+        lang, mid, z0 = max(us) - min(us), (max(us) + min(us)) / 2, min(q.z for q in p)
+        oben = [[], [], []]
+        bunt.fenster(w, oben[0], oben[1], oben[2], 1.0, False)
+        for liste, teile in ((rahmen_l, oben[0]), (glas_l, oben[1])):
+            liste += [t_ for t_ in teile if min(q[2] for q in t_[0]) > z0 + 3.0]
+        if lang < 3 or max(q.z for q in p) - z0 < 2.8:
+            return
+        ebene = p[0].dot(nv)
+
+        def ecke(a_, z_, vor):
+            return tuple(u * a_ + nv * (ebene + vor) + Vector((0, 0, z0 + z_)))
+
+        def flaeche(liste, a0, a1, h0, h1, vor):
+            liste.append([[ecke(a0, h0, vor), ecke(a1, h0, vor), ecke(a1, h1, vor), ecke(a0, h1, vor)]])
+
+        halb = lang * 0.42
+        flaeche(rahmen_l, mid - halb - .12, mid + halb + .12, 0, 2.5, .06)
+        flaeche(glas_l, mid - halb, mid - .7, .35, 2.35, .1)
+        flaeche(glas_l, mid + .7, mid + halb, .35, 2.35, .1)
+        flaeche(tuer_l, mid - .55, mid + .55, 0, 2.3, .11)
+        netz("markise", [[[ecke(mid - halb - .3, 3.0, .08), ecke(mid + halb + .3, 3.0, .08),
+                           ecke(mid + halb + .3, 2.45, 1.4), ecke(mid - halb - .3, 2.45, 1.4)]]], markisen[typ])
+
     def wand_fuer(typ):
         if typ in ("markt", "halle", "neben"):
             return z.choice(glatt)
@@ -271,7 +308,7 @@ def rendern(a):
         typ, namen = gebaeudetyp.bestimmen(grund, funk, orte)
         haus(i, f, wand_fuer(typ), echt.material(f"dk{i}", dachfarbe(grund, rgb, r), 0.85), typ, grund)
         if namen:
-            schilder += [(grund.representative_point(), max(q[2] for rs in f["Roof"] for q in rs[0]), nm, grund.area) for nm in namen]
+            schilder += [(grund.representative_point(), max(q[2] for rs in f["Roof"] for q in rs[0]), nm, grund.area, typ) for nm in namen]
         if typ != "dach":
             trauf += [rs[0] for rs in f["Roof"]]
     fuss, f = held
@@ -358,14 +395,14 @@ def rendern(a):
     szene.render.resolution_x = szene.render.resolution_y = pixel
     bpy.context.view_layer.update()
     einmal = {}  # jeder Name nur einmal, am größten Gebäude; höchstens acht, die nächsten zuerst
-    for p, h_, name, flaeche in schilder:
+    for p, h_, name, flaeche, typ_ in schilder:
         if name not in einmal or flaeche > einmal[name][3]:
-            einmal[name] = (p, h_, name, flaeche)
+            einmal[name] = (p, h_, name, flaeche, typ_)
     marken = []
-    for p, hoehe_, name, _ in sorted(einmal.values(), key=lambda e: e[0].distance(mitte))[:8]:
+    for p, hoehe_, name, _, typ_ in sorted(einmal.values(), key=lambda e: e[0].distance(mitte))[:8]:
         name = gebaeudetyp.kurz(name)
         q = world_to_camera_view(szene, ko, Vector((p.x, p.y, hoehe_ + 1.5)))
-        marken.append((q.x * pixel, (1 - q.y) * pixel, name))
+        marken.append((q.x * pixel, (1 - q.y) * pixel, name, typ_))
     return v.x * pixel, (1 - v.y) * pixel, pixel, marken
 
 
@@ -413,20 +450,37 @@ def poster(a, haus):
 
     blatt = ebene(grund)
     blatt.alpha_composite(modell, (mx, my))
+    punkt = {"gastro": "#A8382C", "laden": "#2F5C73", "markt": "#2F5C73"}
+    art = {"#A8382C": "Restaurant & Café", "#2F5C73": "Geschäft", "#77716A": "Sonstiges"}
+
     def namen(c):
-        belegt = []
+        belegt, benutzt = [], set()
         c.select_font_face("Montserrat")
-        for sx, sy, name in sorted(marken, key=lambda m_: m_[1]):
+        for sx, sy, name, typ_ in sorted(marken, key=lambda m_: m_[1]):
             px_, py_ = (mx + (sx - links) * mb / voll) / n, (my + (sy - oben) * mb / voll) / n
-            c.set_font_size(5.2)
+            c.set_font_size(3.2)
             w_ = c.text_extents(name)[2] + 8
-            while any(abs(px_ - bx) < (w_ + bw) / 2 and abs(py_ - by) < 9 for bx, by, bw in belegt):
-                py_ -= 9
+            while any(abs(px_ - bx) < (w_ + bw) / 2 and abs(py_ - by) < 6 for bx, by, bw in belegt):
+                py_ -= 6
             belegt.append((px_, py_, w_))
-            c.set_source_rgba(*farbe("#FBF8F1"), 0.93)
-            c.rectangle(px_ - w_ / 2, py_ - 6, w_, 8.4)
+            f_ = punkt.get(typ_, "#77716A")
+            benutzt.add(f_)
+            c.set_source_rgba(*farbe("#FBF8F1"), 0.9)
+            c.rectangle(px_ - w_ / 2, py_ - 3.8, w_, 5.4)
             c.fill()
-            text(c, name, px_, py_, "Montserrat", 5.2, ink, True)
+            c.set_source_rgb(*farbe(f_))
+            c.arc(px_ - w_ / 2 + 2.8, py_ - 1.1, 1.1, 0, 6.3)
+            c.fill()
+            text(c, name, px_ + 1.8, py_, "Montserrat", 3.2, ink, True)
+        liste = [f_ for f_ in art if f_ in benutzt]
+        for i, f_ in enumerate(liste):  # Legende
+            lx = 250 + (i - (len(liste) - 1) / 2) * 62
+            c.set_source_rgb(*farbe(f_))
+            c.set_font_size(4.2)
+            halb = c.text_extents(art[f_])[2] / 2
+            c.arc(lx - halb - 3, 668.5, 1.4, 0, 6.3)
+            c.fill()
+            text(c, art[f_], lx + 1, 670, "Montserrat", 4.2, ink)
 
     blatt.alpha_composite(ebene(namen))
     blatt.alpha_composite(ebene(zeiger))

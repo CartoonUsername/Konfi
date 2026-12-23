@@ -93,4 +93,6 @@ def eingangswand(waende, strassen):
         linie = LineString([q[:2] for q in p] + [p[0][:2]])
         lang = max(Point(a[:2]).distance(Point(b[:2])) for a in p for b in p)
         return lang / (6 + linie.centroid.distance(strassen)) if not strassen.is_empty else lang
-    return max(waende, key=wertung)
+    boden = min(q[2] for w in waende for q in w[0])  # nur Wände, die am Boden stehen
+    unten = [w for w in waende if min(q[2] for q in w[0]) < boden + 0.6 and max(q[2] for q in w[0]) > boden + 2.5]
+    return max(unten or waende, key=wertung)
