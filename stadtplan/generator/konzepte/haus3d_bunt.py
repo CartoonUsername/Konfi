@@ -83,9 +83,8 @@ def hausfarben(fuss, p, f, o, wb):
     return (farbe_von(i[o[i] > 0.5], "#A9A6A8", True), farbe_von(i[o[i] < 0.3], "#F1E6D2", False))
 
 
-def wege(lat, lon, x, y, datei=None):
+def wege(lat, lon, x, y, datei=None, d=0.004):
     """Alle Straßen, Wege, Gleise, Mauern und Parkplätze aus OpenStreetMap rund um den Punkt."""
-    d = 0.004
     out = {k: [] for k in ("gehweg", "fahrbahn", "pfad", "mitte", "gleis", "mauer", "hecke", "parken")}
 
     for o in osmium.FileProcessor(datei or os.path.join(echt.PBF, "Koeln.osm.pbf")).with_locations():

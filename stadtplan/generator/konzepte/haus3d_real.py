@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Kiez als Architekturmodell (Niedersachsen): Flächen und Dachfarben aus dem Luftbild (DOP20), Straßen aus OpenStreetMap, Hausformen aus LoD2,
-Bäume aus den Höhendaten. Wandfarben stehen in keinem Datensatz: die wählt der Kunde.
+Bäume aus den Höhendaten. Wandfarben stehen in keinem Datensatz: alles Klinker, außer der Kunde nennt andere.
+Die Karte füllt das Blatt; ein größeres Format zeigt mehr von der Stadt.
   python3 haus3d_real.py --lat .. --lon .. --zeile "STRASSE · ORT" --cache /pfad --out /pfad/poster [--vorschau]
   eigenes Haus: --wand "#9A5544" --klinker  bzw.  --wand "#EDE6D6"   (optional --dach "#5A4A48")"""
 import argparse
@@ -15,7 +16,7 @@ import numpy as np
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
-from shapely.geometry import Point
+from shapely.geometry import Point, box
 from shapely.ops import unary_union
 
 import haus3d_bunt as bunt
@@ -24,8 +25,31 @@ import haus3d_echt as echt
 from basis import cairo, farbe, text
 from haus3d_nds import LOD, laden, raster, stac
 
+FORMATE = {"A4": (210, 297), "A3": (297, 420), "A2": (420, 594)}  # mm
+METER_JE_MM = 0.7  # fester Maßstab: daraus folgt, wie viel Stadt aufs Blatt passt
+FUSS = 92  # Höhe des Titelfelds in Seiteneinheiten (kurze Seite = 500)
+
 KLINKER = ["#B06A55", "#A25C4B", "#BC7A5E", "#96645A"]
-PUTZ = ["#EFE7D6", "#E4D9C2", "#F6F1E6", "#D8CFBE"]
+WEISS = "#F1ECE0"
+
+
+def seite(a):
+    """Blattmaße: Millimeter, Seiteneinheiten und sichtbares Bodenrechteck in Metern."""
+    w, h = FORMATE[a.format]
+    if a.quer:
+        w, h = h, w
+    u, v = 500 * w / min(w, h), 500 * h / min(w, h)
+    breite = w * METER_JE_MM
+    schirm = breite * (v - FUSS) / u
+    tiefe = schirm / math.sin(math.radians(a.hoehe))
+    return dict(u=u, v=v, breite=breite, schirm=schirm, tiefe=tiefe, r=math.hypot(breite / 2, tiefe / 2) + 8,
+                skala=297 / min(w, h))  # Schrift auf jedem Format gleich groß in mm
+
+
+def sichtbar(px, py, dreh, s, rand_b=12, rand_t=30):
+    d = math.radians(dreh)
+    return (abs(px * math.cos(d) + py * math.sin(d)) < s["breite"] / 2 + rand_b
+            and abs(-px * math.sin(d) + py * math.cos(d)) < s["tiefe"] / 2 + rand_t)
 
 
 def linear(h):
@@ -97,7 +121,7 @@ def modellboden(rgb, pflanze, strassen, r, groesse=3072):
     def punkte(ring):
         return [((px + r) / (2 * r) * groesse, (r - py) / (2 * r) * groesse) for px, py in ring.coords]
 
-    kreis = Point(0, 0).buffer(r, 90)
+    kreis = box(-r, -r, r, r)
     for name, c in (("parken", "#C2BEB8"), ("gehweg", "#EEE9DD"), ("fahrbahn", "#A9A6A6"), ("mitte", "#F6F4EE"), ("pfad", "#E2D2AE")):
         g = strassen[name].intersection(kreis)
         for teil in getattr(g, "geoms", [g]):
@@ -153,7 +177,10 @@ def krone(mat, seed):
 
 def daten(a):
     """Alles neu vom Amt holen (jeweils neueste Befliegung); Kacheln werden zwischengespeichert."""
-    bbox = (a.lon - .0025, a.lat - .0016, a.lon + .0025, a.lat + .0016)
+    s = seite(a)
+    r = math.ceil(s["r"])
+    dlat, dlon = (r + 40) / 111320, (r + 40) / (111320 * math.cos(math.radians(a.lat)))
+    bbox = (a.lon - dlon, a.lat - dlat, a.lon + dlon, a.lat + dlat)
     x, y = echt.UTM.transform(a.lon, a.lat)
 
     def kacheln(x, y, r):
@@ -162,13 +189,7 @@ def daten(a):
                 yield laden(LOD.format(e, n), os.path.join(a.cache, f"lod2_{e}_{n}.gml"))
 
     echt.kacheln = kacheln
-    alle = list(echt.gebaeude(x, y, a.radius + 130))
-    r = a.radius
-    for _ in range(4):  # die Scheibe wächst, bis die angeschnittenen Häuser ganz darauf stehen
-        drin = [h for h in alle if h[0].distance(Point(0, 0)) < r - 3]
-        aussen = max(math.hypot(*c) + 2 for h in drin for g in getattr(h[0], "geoms", [h[0]]) for c in g.exterior.coords)
-        r = min(max(r, aussen), a.radius + 70)
-    drin = [h for h in alle if h[0].centroid.distance(Point(0, 0)) < r - 3]
+    drin = [h for h in echt.gebaeude(x, y, r + 30) if sichtbar(h[0].centroid.x, h[0].centroid.y, a.dreh, s)]
     zwischen = os.path.join(a.cache, f"ausschnitt_{x:.0f}_{y:.0f}_{r:.0f}.npz")
     if not os.path.exists(zwischen):
         kach = stac("dop", "DOP", bbox)
@@ -179,19 +200,20 @@ def daten(a):
             h[art] = raster(urls, [1], x, y, r, 0.2)[0]
         np.savez_compressed(zwischen, dop=np.nan_to_num(dop), h=np.nan_to_num(h["dom"] - h["dgm"]))
     d = np.load(zwischen)
-    return drin, r, d["dop"], d["h"]
+    osm = laden("https://api.openstreetmap.org/api/0.6/map?bbox=" + ",".join(f"{v:.5f}" for v in bbox),
+                os.path.join(a.cache, f"osm_{x:.0f}_{y:.0f}_{r:.0f}.osm"))
+    return drin, r, d["dop"], d["h"], osm, dlon
 
 
 def rendern(a):
-    drin, r, dop, hoehen = daten(a)
+    s_ = seite(a)
+    drin, r, dop, hoehen, osm, dlon = daten(a)
     z = random.Random(7)
     n = hoehen.shape[0]
     rgb = np.moveaxis(dop[:3], 0, -1).astype(np.uint8)
     pflanze = (dop[3] - dop[0]) / (dop[3] + dop[0] + 1e-6) > 0.18
     x, y = echt.UTM.transform(a.lon, a.lat)
-    osm = laden("https://api.openstreetmap.org/api/0.6/map?bbox=" + ",".join(
-        f"{v:.5f}" for v in (a.lon - .0025, a.lat - .0016, a.lon + .0025, a.lat + .0016)), os.path.join(a.cache, "ausschnitt.osm"))
-    wege = bunt.wege(a.lat, a.lon, x, y, datei=osm)
+    wege = bunt.wege(a.lat, a.lon, x, y, datei=osm, d=dlon)
     bild = modellboden(rgb, pflanze, wege, r)
     strassen = unary_union([wege["fahrbahn"], wege["parken"]])
     funk = gebaeudetyp.funktionen([os.path.join(a.cache, f) for f in os.listdir(a.cache) if f.startswith("lod2_") and f.endswith(".gml")], x, y)
@@ -212,14 +234,19 @@ def rendern(a):
         u = Vector((-nv.y, nv.x, 0)).normalized()
         return (co.dot(u), co.z)
 
-    ring = [(r * math.cos(t), r * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 241)[:-1]]
-    uv_setzen(netz("boden", [[[(px, py, 0) for px, py in ring]]], luft), boden_uv)
-    netz("erde", [[[(*p, 0), (*q, 0), (*q, -3.5), (*p, -3.5)]] for p, q in zip(ring, ring[1:] + ring[:1])], echt.material("erde", "#8A6F55"))
+    uv_setzen(netz("boden", [[[(-r, -r, 0), (r, -r, 0), (r, r, 0), (-r, r, 0)]]], luft), boden_uv)
 
     weiss, glas, tuer = echt.material("weiss", "#F4F2EC"), echt.material("glas", "#2F3D49", 0.08), echt.material("tuer", "#4A3A32")
     leiste = echt.material("leiste", "#D9D5CC")
     mauern = [mauer(c, f"k{i}") for i, c in enumerate(KLINKER)]
-    putze = [echt.material(f"p{i}", c, 0.95) for i, c in enumerate(PUTZ)]
+    putz = echt.material("putz", WEISS, 0.95)
+    adr = gebaeudetyp.adressen(osm, x, y)
+    weisse = []
+    for name in filter(None, (t.strip().lower() for t in a.weiss.split(","))):
+        if name in adr:
+            weisse.append(adr[name])
+        else:
+            print("Adresse nicht in der Karte:", name, flush=True)
     rahmen_l, glas_l, tuer_l, trauf = [], [], [], []
 
     glatt = [echt.material(f"g{i}", c, 0.9) for i, c in enumerate(["#D9D4CB", "#CBC6BE", "#E3DED4"])]
@@ -302,11 +329,12 @@ def rendern(a):
             return z.choice(glatt)
         if typ == "kirche":
             return mauern[0]
-        return z.choice(mauern) if z.random() < 0.75 else z.choice(putze)
+        return z.choice(mauern)
 
     for i, (grund, f) in enumerate(haeuser):
         typ, namen = gebaeudetyp.bestimmen(grund, funk, orte)
-        haus(i, f, wand_fuer(typ), echt.material(f"dk{i}", dachfarbe(grund, rgb, r), 0.85), typ, grund)
+        wand = putz if any(grund.buffer(1).contains(p) for p in weisse) else wand_fuer(typ)
+        haus(i, f, wand, echt.material(f"dk{i}", dachfarbe(grund, rgb, r), 0.85), typ, grund)
         if namen:
             schilder += [(grund.representative_point(), max(q[2] for rs in f["Roof"] for q in rs[0]), nm, grund.area, typ) for nm in namen]
         if typ != "dach":
@@ -330,12 +358,14 @@ def rendern(a):
     reihenfolge = np.argsort(-hoehen[ii, jj])
     frei = [h[0].buffer(1.2) for h in haeuser + [held]]
     stamm = echt.material("stamm", "#5B4636")
-    kronen, gesetzt = {}, []
+    kronen, gesetzt, gitter = {}, [], {}
+    staemme = []
     for k in reihenfolge:
         px, py, pz = -r + (jj[k] + .5) * s, r - (ii[k] + .5) * s, float(hoehen[ii[k], jj[k]])
-        if math.hypot(px, py) > r - 3 or any(math.dist((px, py), q) < 3.0 for q in gesetzt) or any(g.contains(Point(px, py)) for g in frei):
+        if not sichtbar(px, py, a.dreh, s_, 4, 12) or any(math.dist((px, py), q) < 3.0 for di in (-1, 0, 1) for dj in (-1, 0, 1) for q in gitter.get((int(px // 3) + di, int(py // 3) + dj), ())) or any(g.contains(Point(px, py)) for g in frei):
             continue
         gesetzt.append((px, py))
+        gitter.setdefault((int(px // 3), int(py // 3)), []).append((px, py))
         stueck = rgb[max(ii[k] - 6, 0):ii[k] + 7, max(jj[k] - 6, 0):jj[k] + 7].reshape(-1, 3)
         c = np.array(z.choice([(112, 138, 84), (128, 150, 90), (96, 126, 82), (142, 156, 96), (104, 132, 92)]))
         key = tuple((c // 22).astype(int))
@@ -347,8 +377,9 @@ def rendern(a):
         o = bpy.data.objects.new("baum", z.choice(kronen[key]))
         o.location, o.scale, o.rotation_euler = (px, py, hoch), (rad, rad, hz), (0, 0, z.uniform(0, 6.3))
         bpy.context.collection.objects.link(o)
-        netz("stamm", [[[(px - .3, py, 0), (px + .3, py, 0), (px + .3, py, hoch), (px - .3, py, hoch)]],
-                       [[(px, py - .3, 0), (px, py + .3, 0), (px, py + .3, hoch), (px, py - .3, hoch)]]], stamm)
+        staemme += [[[(px - .3, py, 0), (px + .3, py, 0), (px + .3, py, hoch), (px - .3, py, hoch)]],
+                    [[(px, py - .3, 0), (px, py + .3, 0), (px, py + .3, hoch), (px, py - .3, hoch)]]]
+    netz("staemme", staemme, stamm)
     print(f"{len(haeuser) + 1} Gebäude, {len(gesetzt)} Bäume", flush=True)
 
     szene = bpy.context.scene
@@ -377,128 +408,112 @@ def rendern(a):
     szene.render.film_transparent = True
     szene.view_settings.view_transform = "Standard"
 
-    def bild_von(ziel, breite, pixel, endung):
-        ko.location = ziel + richtung * 2000
-        kam.ortho_scale = breite
-        szene.render.resolution_x = szene.render.resolution_y = pixel
-        szene.render.filepath = os.path.abspath(a.out + endung)
-        bpy.ops.render.render(write_still=True)
-        bpy.context.view_layer.update()
-
-    pixel = 1100 if a.vorschau else a.pixel
-    bild_von(Vector((0, 0, 0)), 2 * r * 1.04, pixel, "_modell.png")
-    spitze = max(q[2] for rs in f["Roof"] for q in rs[0])
-    v = world_to_camera_view(szene, ko, Vector((mitte.x, mitte.y, spitze)))
-    l, u, re_, ob = fuss.bounds
-    bild_von(Vector((mitte.x, mitte.y, spitze * 0.45)), max(math.hypot(re_ - l, ob - u), spitze) * 1.7, pixel // 3, "_lupe.png")
-    ko.location, kam.ortho_scale = richtung * 2000, 2 * r * 1.04
-    szene.render.resolution_x = szene.render.resolution_y = pixel
+    pw = 1100 if a.vorschau else a.pixel
+    ph = round(pw * s_["schirm"] / s_["breite"])
+    kam.sensor_fit, kam.ortho_scale = "HORIZONTAL", s_["breite"]
+    ko.location = richtung * 2000
+    szene.render.resolution_x, szene.render.resolution_y = pw, ph
+    szene.render.filepath = os.path.abspath(a.out + "_modell.png")
+    bpy.ops.render.render(write_still=True)
     bpy.context.view_layer.update()
-    einmal = {}  # jeder Name nur einmal, am größten Gebäude; höchstens acht, die nächsten zuerst
+
+    def bild(p, h_):
+        q = world_to_camera_view(szene, ko, Vector((p.x, p.y, h_)))
+        return q.x, 1 - q.y
+
+    hoch = lambda f_: max(q[2] for rs in f_["Roof"] for q in rs[0])
+    einmal = {}  # jeder Name nur einmal, am größten Gebäude; die nächsten zuerst
     for p, h_, name, flaeche, typ_ in schilder:
         if name not in einmal or flaeche > einmal[name][3]:
             einmal[name] = (p, h_, name, flaeche, typ_)
     marken = []
-    for p, hoehe_, name, _, typ_ in sorted(einmal.values(), key=lambda e: e[0].distance(mitte))[:8]:
-        name = gebaeudetyp.kurz(name)
-        q = world_to_camera_view(szene, ko, Vector((p.x, p.y, hoehe_ + 1.5)))
-        marken.append((q.x * pixel, (1 - q.y) * pixel, name, typ_))
-    return v.x * pixel, (1 - v.y) * pixel, pixel, marken
+    for p, h_, name, _, typ_ in sorted(einmal.values(), key=lambda e: e[0].distance(mitte)):
+        bx, by = bild(p, h_ + 1.5)
+        if 0.05 < bx < 0.95 and 0.04 < by < 0.96 and len(marken) < 16:
+            marken.append((bx, by, gebaeudetyp.kurz(name), typ_))
+    eigen = a.name if a.name is not None else " · ".join(namen)
+    return bild(mitte, hoch(f) + 2), gebaeudetyp.kurz(eigen), typ, marken
 
 
 def poster(a, haus):
-    hx0, hy0, pixel, marken = haus
+    (hx, hy), eigen, eigentyp, marken = haus
+    s = seite(a)
     modell = Image.open(a.out + "_modell.png").convert("RGBA")
-    links, oben = modell.getbbox()[:2]
-    modell = modell.crop(modell.getbbox())
-    voll = modell.width
-    b = round(pixel * 1.08)
-    n = b / 500
-    mb = round(470 * n)
-    modell = modell.resize((mb, round(modell.height * mb / voll)), Image.LANCZOS)
-    mx, my = (b - mb) // 2, round(565 * n) - modell.height
-    hx, hy = (mx + (hx0 - links) * mb / voll) / n, (my + (hy0 - oben) * mb / voll) / n
-    lx, ly, lr = 250, 140, 82
-    ink, rot = farbe("#2E2521"), farbe("#B02E1E")
+    pw = modell.width
+    n = pw / s["u"]
+    ph = round(s["v"] * n)
+    karte_h = modell.height
+    u, v, k = s["u"], s["v"], s["skala"]
+    ink, rot, papier = farbe("#2E2521"), farbe("#B02E1E"), farbe("#EDE6DA")
+    punkt = {"gastro": "#A8382C", "laden": "#2F5C73", "markt": "#2F5C73"}
+    art = {"#A8382C": "Restaurant & Café", "#2F5C73": "Geschäft", "#77716A": "Sonstiges"}
 
-    def ebene(zeichne, unten=None):
-        s = cairo.ImageSurface(cairo.FORMAT_ARGB32, b, round(b * 1.4))
-        c = cairo.Context(s)
+    def ebene(zeichne):
+        fl = cairo.ImageSurface(cairo.FORMAT_ARGB32, pw, ph)
+        c = cairo.Context(fl)
         c.scale(n, n)
         zeichne(c)
-        s.write_to_png(a.out + "_e.png")
+        fl.write_to_png(a.out + "_e.png")
         e = Image.open(a.out + "_e.png").convert("RGBA")
         os.remove(a.out + "_e.png")
         return e
 
-    def grund(c):
-        c.set_source_rgb(*farbe("#EDE6DA"))
-        c.paint()
-        text(c, a.titel, 250, 618, "Cormorant Garamond", 44, ink, True, 2)
-        text(c, a.zeile, 250, 647, "Montserrat", 10, rot, True, 3)
-        text(c, "Gebäude, Höhen, Luftbild: © GeoBasis-DE / LGLN (CC BY 4.0), verändert · Karte: © OpenStreetMap-Mitwirkende", 250, 684, "Montserrat", 5, ink)
-
-    def zeiger(c):
-        c.set_source_rgb(*rot)
-        c.set_line_width(1.2)
-        c.move_to(lx, ly + lr)
-        c.line_to(hx, hy)
-        c.stroke()
-        c.arc(hx, hy, 2.4, 0, 2 * math.pi)
-        c.fill()
-        text(c, a.marke, 250, 40, "Montserrat", 11, rot, True, 2.5)
-
-    blatt = ebene(grund)
-    blatt.alpha_composite(modell, (mx, my))
-    punkt = {"gastro": "#A8382C", "laden": "#2F5C73", "markt": "#2F5C73"}
-    art = {"#A8382C": "Restaurant & Café", "#2F5C73": "Geschäft", "#77716A": "Sonstiges"}
-
-    def namen(c):
+    def oben(c):
         belegt, benutzt = [], set()
         c.select_font_face("Montserrat")
-        for sx, sy, name, typ_ in sorted(marken, key=lambda m_: m_[1]):
-            px_, py_ = (mx + (sx - links) * mb / voll) / n, (my + (sy - oben) * mb / voll) / n
-            c.set_font_size(3.2)
-            w_ = c.text_extents(name)[2] + 8
-            while any(abs(px_ - bx) < (w_ + bw) / 2 and abs(py_ - by) < 6 for bx, by, bw in belegt):
-                py_ -= 6
-            belegt.append((px_, py_, w_))
+        ex, ey = hx * u, hy * karte_h / n
+        if eigen:  # Schild des eigenen Hauses: groß und rot
+            c.set_font_size(8 * k)
+            w_ = c.text_extents(eigen)[2] * 1.12 + 14 * k
+            ty = ey - 20 * k
+            c.set_source_rgb(*rot)
+            c.set_line_width(1.1 * k)
+            c.move_to(ex, ty)
+            c.line_to(ex, ey)
+            c.stroke()
+            c.rectangle(ex - w_ / 2, ty - 10 * k, w_, 14 * k)
+            c.fill()
+            text(c, eigen, ex, ty, "Montserrat", 8 * k, farbe("#FFFFFF"), True)
+            belegt.append((ex, ty, w_, 14 * k))
+        for bx, by, name, typ_ in sorted(marken, key=lambda m_: m_[1]):
+            if name == eigen:
+                continue
+            px_, py_ = bx * u, by * karte_h / n
+            c.set_font_size(3.4 * k)
+            w_ = c.text_extents(name)[2] + 9 * k
+            while any(abs(px_ - x_) < (w_ + bw) / 2 and abs(py_ - y_) < (6 * k + bh) / 2 for x_, y_, bw, bh in belegt):
+                py_ -= 6 * k
+            belegt.append((px_, py_, w_, 6 * k))
             f_ = punkt.get(typ_, "#77716A")
             benutzt.add(f_)
-            c.set_source_rgba(*farbe("#FBF8F1"), 0.9)
-            c.rectangle(px_ - w_ / 2, py_ - 3.8, w_, 5.4)
+            c.set_source_rgba(*farbe("#FBF8F1"), 0.92)
+            c.rectangle(px_ - w_ / 2, py_ - 4 * k, w_, 5.7 * k)
             c.fill()
             c.set_source_rgb(*farbe(f_))
-            c.arc(px_ - w_ / 2 + 2.8, py_ - 1.1, 1.1, 0, 6.3)
+            c.arc(px_ - w_ / 2 + 3 * k, py_ - 1.2 * k, 1.2 * k, 0, 6.3)
             c.fill()
-            text(c, name, px_ + 1.8, py_, "Montserrat", 3.2, ink, True)
+            text(c, name, px_ + 2 * k, py_, "Montserrat", 3.4 * k, ink, True)
+        unten = v - FUSS
+        c.set_source_rgb(*papier)
+        c.rectangle(0, unten, u, FUSS)
+        c.fill()
+        text(c, a.titel, u / 2, unten + 42, "Cormorant Garamond", 36, ink, True, 1.5)
+        text(c, a.zeile, u / 2, unten + 61, "Montserrat", 8.5, rot, True, 3)
         liste = [f_ for f_ in art if f_ in benutzt]
-        for i, f_ in enumerate(liste):  # Legende
-            lx = 250 + (i - (len(liste) - 1) / 2) * 62
-            c.set_source_rgb(*farbe(f_))
-            c.set_font_size(4.2)
+        for i, f_ in enumerate(liste):
+            lx = u / 2 + (i - (len(liste) - 1) / 2) * 68
+            c.set_font_size(4.6)
             halb = c.text_extents(art[f_])[2] / 2
-            c.arc(lx - halb - 3, 668.5, 1.4, 0, 6.3)
+            c.set_source_rgb(*farbe(f_))
+            c.arc(lx - halb - 3, unten + 72.4, 1.5, 0, 6.3)
             c.fill()
-            text(c, art[f_], lx + 1, 670, "Montserrat", 4.2, ink)
+            text(c, art[f_], lx + 1, unten + 74, "Montserrat", 4.6, ink)
+        text(c, "Gebäude, Höhen, Luftbild: © GeoBasis-DE / LGLN (CC BY 4.0), verändert · Karte: © OpenStreetMap-Mitwirkende",
+             u / 2, v - 7, "Montserrat", 4.4, ink)
 
-    blatt.alpha_composite(ebene(namen))
-    blatt.alpha_composite(ebene(zeiger))
-    # Lupe: derselbe Ausschnitt der Szene, rund zugeschnitten
-    d = round(2 * lr * n)
-    rund = Image.new("RGBA", (d, d), "#EDE6DA")
-    rund.alpha_composite(Image.open(a.out + "_lupe.png").convert("RGBA").resize((d, d), Image.LANCZOS))
-    maske = Image.new("L", (d * 4, d * 4), 0)
-    ImageDraw.Draw(maske).ellipse((0, 0, d * 4 - 1, d * 4 - 1), fill=255)
-    blatt.paste(rund, (round((lx - lr) * n), round((ly - lr) * n)), maske.resize((d, d), Image.LANCZOS))
-
-    def rand(c):
-        c.set_source_rgb(*rot)
-        c.set_line_width(2.2)
-        c.arc(lx, ly, lr, 0, 2 * math.pi)
-        c.stroke()
-
-    blatt.alpha_composite(ebene(rand))
+    blatt = Image.new("RGBA", (pw, ph), "#EDE6DA")
+    blatt.alpha_composite(modell, (0, 0))
+    blatt.alpha_composite(ebene(oben))
     blatt.convert("RGB").save(a.out + ".jpg", quality=93)
 
 
@@ -506,21 +521,24 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--lat", type=float, required=True)
     p.add_argument("--lon", type=float, required=True)
-    p.add_argument("--radius", type=float, default=58)
+    p.add_argument("--format", choices=list(FORMATE), default="A3")
+    p.add_argument("--quer", action="store_true", help="Querformat")
     p.add_argument("--dreh", type=float, default=35)
-    p.add_argument("--hoehe", type=float, default=40)
-    p.add_argument("--pixel", type=int, default=3000)
+    p.add_argument("--hoehe", type=float, default=48)
+    p.add_argument("--pixel", type=int, default=2480, help="Bildbreite")
     p.add_argument("--proben", type=int, default=48)
     p.add_argument("--vorschau", action="store_true", help="schnell und klein, für den Kunden beim Bestellen")
     p.add_argument("--wand", default="#9A5544")
     p.add_argument("--klinker", action="store_true")
     p.add_argument("--dach", help="nur wenn das Luftbild nicht passt")
-    p.add_argument("--marke", default="HIER WOHNEN WIR")
-    p.add_argument("--titel", default="Unser Zuhause")
+    p.add_argument("--name", help="Schild am eigenen Haus (sonst der Name aus der Karte)")
+    p.add_argument("--weiss", default="", help='weiße Häuser, z. B. "Kirchstraße 3,Hauptstraße 5"')
+    p.add_argument("--titel", help="sonst: Mitten in <Ort>")
     p.add_argument("--zeile", required=True)
     p.add_argument("--cache", required=True)
     p.add_argument("--out", required=True)
     args = p.parse_args()
+    args.titel = args.titel or "Mitten in " + args.zeile.split("·")[-1].strip().title()
     os.makedirs(args.cache, exist_ok=True)
     os.environ.setdefault("CURL_CA_BUNDLE", "/root/.ccr/ca-bundle.crt" if os.path.exists("/root/.ccr/ca-bundle.crt") else "")
     start = time.time()

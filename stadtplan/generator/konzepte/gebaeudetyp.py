@@ -96,3 +96,21 @@ def eingangswand(waende, strassen):
     boden = min(q[2] for w in waende for q in w[0])  # nur Wände, die am Boden stehen
     unten = [w for w in waende if min(q[2] for q in w[0]) < boden + 0.6 and max(q[2] for q in w[0]) > boden + 2.5]
     return max(unten or waende, key=wertung)
+
+
+def adressen(datei, x, y):
+    """{"straße hausnummer": Punkt relativ zur Mitte} aus OpenStreetMap."""
+    out = {}
+    for o in osmium.FileProcessor(datei).with_locations():
+        t = o.tags
+        if "addr:street" not in t or "addr:housenumber" not in t:
+            continue
+        if o.is_node():
+            q = [(o.location.lat, o.location.lon)]
+        elif o.is_way():
+            q = [(n.location.lat, n.location.lon) for n in o.nodes]
+        else:
+            continue
+        a, b = echt.UTM.transform(sum(p[1] for p in q) / len(q), sum(p[0] for p in q) / len(q))
+        out[f"{t['addr:street']} {t['addr:housenumber']}".lower()] = Point(a - x, b - y)
+    return out
