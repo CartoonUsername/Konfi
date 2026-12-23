@@ -69,7 +69,7 @@
       zeichnen(gross, z.beispiel, { farbe: c.dataset.mini, groesse: '30 x 40' }, 1000);
       c.width = c.height = 200;
       // Kartenmitte: Kartenfeld beginnt bei 6 % und ist 88 % der Blattbreite breit
-      c.getContext('2d').drawImage(gross, 390, 334, 220, 220, 0, 0, 200, 200);
+      c.getContext('2d').drawImage(gross, 270, 220, 460, 460, 0, 0, 200, 200);
     }
   }
 
