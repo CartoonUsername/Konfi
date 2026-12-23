@@ -83,10 +83,14 @@
   .hk-vorschau[data-ansicht="wand"] canvas { width: calc(var(--breit, 30) / 260 * 100cqw); box-shadow: 0 6px 16px #0004; }
   .hk-vorschau[data-ansicht="wand"] .hk-sofa { display: block; width: 77cqw; }
   .hk-vorschau p { margin: 0; font-size: .8rem; text-align: center; }
+  .hk-vorschau[data-ansicht="wand"] .hk-buehne { width: min(100%, 86vh); }
   @media (max-width: 749px) {
-    .hk-vorschau { top: 64px; z-index: 3; padding: 8px; gap: 6px; }
-    .hk-buehne { height: 38vh; }
-    .hk-vorschau[data-ansicht="wand"] .hk-buehne { width: auto; height: 38vh; }
+    .hk-vorschau { top: 62px; z-index: 3; padding: 6px; gap: 4px; border-radius: 12px; }
+    .hk-ansichten button { min-height: 30px; padding: 3px 10px; }
+    .hk-vorschau p { display: none; }
+    .hk-buehne { height: 27vh; }
+    .hk-vorschau[data-ansicht="wand"] .hk-buehne { width: min(100%, 33vh); height: auto; }
+    .hk-konf input[type=text] { scroll-margin-top: calc(27vh + 140px); }
   }
   .hk-lupe { width: 96vw; height: 92vh; max-width: none; max-height: none; padding: 0; border: 0; overflow: auto; }
   .hk-lupe img { display: block; width: 1600px; max-width: none; }
