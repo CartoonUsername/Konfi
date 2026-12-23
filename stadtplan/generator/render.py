@@ -23,7 +23,13 @@ def col(h):
     return (r, g, b, a)
 
 
+_FO = cairo.FontOptions()
+_FO.set_hint_metrics(cairo.HINT_METRICS_OFF)  # sonst werden Buchstabenbreiten bei kleinen Größen gerundet
+_FO.set_hint_style(cairo.HINT_STYLE_NONE)
+
+
 def setfont(ctx, fam, size, bold=False, italic=False):
+    ctx.set_font_options(_FO)
     ctx.select_font_face(fam, cairo.FONT_SLANT_ITALIC if italic else cairo.FONT_SLANT_NORMAL,
                          cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
     ctx.set_font_size(size)
@@ -341,7 +347,7 @@ def labels_platzieren(st, cfg, plan):
                     if any(abs(a - u) < w * 1.35 for u in used):
                         continue
                     win = substring(p, a, a + w)
-                    if win.geom_type != "LineString" or win.length < w * 0.97:
+                    if win.geom_type != "LineString" or win.length < w * 0.999:
                         continue
                     c0, c1 = win.coords[0], win.coords[-1]
                     if math.hypot(c1[0] - c0[0], c1[1] - c0[1]) < 0.95 * w:
@@ -369,7 +375,7 @@ def _glyphs_on_path(ctx, st, lab):
     setfont(ctx, st["label_font"], fs, st["label_bold"])
     total = tw(ctx, name, track)
     L = line.length
-    d = (L - total) / 2
+    d = max((L - total) / 2, 0.0)  # nie negativ: sonst setzt shapely den ersten Buchstaben ans Wortende
     band = substring(line, max(d - fs * 0.35, 0), min(d + total + fs * 0.35, L))
     ctx.new_path()
     _line_path(ctx, band)
