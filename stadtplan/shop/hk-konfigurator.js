@@ -23,7 +23,7 @@
   const BENANNT = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'living_street', 'pedestrian'];
   const RADIUS = 400;
   // Zustand lebt ausserhalb des DOM: beim Groessenwechsel baut das Theme die Produktdetails neu auf.
-  const z = { modus: 'bild', farbe: 'Weiß', felder: {}, karte: null, status: '', laedt: false, marke: '' };
+  const z = { modus: 'bild', farbe: 'Salbei', felder: {}, karte: null, status: '', laedt: false, marke: '' };
   let rahmen = null;
 
   const box = () => document.querySelector('.hk-konf');
@@ -169,7 +169,7 @@
 
   // Strassennamen entlang der Strasse, ohne Ueberlappung
   function beschriften(c, k, st, xy, rand, breite, herz) {
-    const fs = 4.6, belegt = [{ x: herz[0], y: herz[1], r: 16 }], namen = new Map();
+    const fs = 5, belegt = [{ x: herz[0], y: herz[1], r: 16 }], namen = new Map();
     for (const w of k.wege) {
       if (!w.name || !BENANNT.includes(w.art)) continue;
       if (!namen.has(w.name)) namen.set(w.name, []);
@@ -270,7 +270,7 @@
     };
     const breite = (art) => {
       const [m, min] = WEGE[art] || [2, .6];
-      return Math.max(m * s * (st.rand ? .85 : .42), min * (st.rand ? 1 : .55));
+      return Math.max(m * s * (st.rand ? .85 : .6), min * (st.rand ? 1 : .8));
     };
     c.save();
     c.beginPath();
@@ -292,7 +292,7 @@
     flaechen([k.haus], st.herz);
     const ecken = k.haus[0].slice(0, -1);
     const mitte = xy([0, 1].map((i) => ecken.reduce((a, p) => a + p[i], 0) / ecken.length));
-    const x = mitte[0], y = mitte[1] - 13, g = 9;
+    const x = mitte[0], y = mitte[1] - 10, g = 9;
     beschriften(c, k, st, xy, r, breite, [x, y]);
     c.beginPath();
     c.moveTo(x, y + g);
@@ -375,7 +375,12 @@
     abgleichen();
     try {
       await window.hkPoster.fonts();
-      z.karte = await laden(z.felder);
+      // Die Kartendienste sind kostenlos und setzen gelegentlich aus: einmal still wiederholen
+      z.karte = await laden(z.felder).catch(async (err) => {
+        if (!(err instanceof TypeError)) throw err;
+        await new Promise((r) => setTimeout(r, 2500));
+        return laden(z.felder);
+      });
       z.status = '';
     } catch (err) {
       z.status = err instanceof TypeError ? 'Keine Verbindung zum Kartendienst. Bitte noch einmal versuchen.' : err.message;
