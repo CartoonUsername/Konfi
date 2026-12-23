@@ -1,0 +1,91 @@
+{%- comment -%}
+  Konfigurator auf der Produktseite: 2D-Vorschau mit eigener Adresse.
+  "Wie abgebildet" legt den Artikel selbst in den Warenkorb (Gelato druckt automatisch),
+  "Mit meiner Adresse" legt die passende Zuhause-Variante hinein (Druckdatei aus zuhause.py).
+  Farben, Strichbreiten und Layout muessen zu generator/zuhause.py passen.
+{%- endcomment -%}
+{%- liquid
+  assign p = closest.product
+  assign f = 'BuyButtons-ProductForm-' | append: section.id
+  assign zu = all_products['zuhause-poster']
+  assign ist_zuhause = false
+  if p.handle == 'zuhause-poster'
+    assign ist_zuhause = true
+  endif
+  assign zeigen = false
+  if ist_zuhause or p.tags contains 'Stadtplan-Poster' or p.tags contains 'Schriftkarte'
+    assign zeigen = true
+  endif
+-%}
+{%- if zeigen and zu.variants.size > 0 -%}
+<div class="hk-konf" data-form="{{ f }}" data-zuhause="{{ ist_zuhause }}" {{ block.shopify_attributes }}>
+  <script type="application/json" class="hk-konf-varianten">[{% for v in zu.variants %}{"id":{{ v.id }},"farbe":{{ v.option1 | json }},"groesse":{{ v.option2 | json }},"preis":{{ v.price }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+  <script type="application/json" class="hk-konf-eigene">[{% for v in p.variants %}{"id":{{ v.id }},"titel":{{ v.title | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+
+  {%- unless ist_zuhause -%}
+    <fieldset class="hk-wahl">
+      <legend>Dein Poster</legend>
+      <label><input type="radio" name="hk-modus" value="bild" checked> Wie abgebildet</label>
+      <label><input type="radio" name="hk-modus" value="eigen"> Mit meiner Adresse</label>
+    </fieldset>
+  {%- endunless -%}
+
+  <div class="hk-eigen" {% unless ist_zuhause %}hidden{% endunless %}>
+    {%- unless ist_zuhause -%}
+      <fieldset class="hk-wahl">
+        <legend>Farbe</legend>
+        <label><input type="radio" name="hk-farbe" value="Weiß" checked> Weiß</label>
+        <label><input type="radio" name="hk-farbe" value="Schwarz"> Schwarz</label>
+        <label><input type="radio" name="hk-farbe" value="Salbei"> Salbei</label>
+        <label><input type="radio" name="hk-farbe" value="Häuser"> Häuser</label>
+      </fieldset>
+    {%- endunless -%}
+    <label>Straße und Hausnummer *<input type="text" data-k="adresse" name="properties[Adresse]" form="{{ f }}" maxlength="80" autocomplete="street-address" {% if ist_zuhause %}required{% else %}disabled{% endif %}></label>
+    <label>PLZ und Ort *<input type="text" data-k="ort" name="properties[PLZ Ort]" form="{{ f }}" maxlength="60" placeholder="z. B. 20251 Hamburg" {% if ist_zuhause %}required{% else %}disabled{% endif %}></label>
+    <label>Namen *<input type="text" data-k="namen" name="properties[Namen]" form="{{ f }}" maxlength="28" placeholder="z. B. Anna &amp; Jonas" {% if ist_zuhause %}required{% else %}disabled{% endif %}></label>
+    <label>Datum oder Zeile darunter<input type="text" data-k="zeile" name="properties[Zeile]" form="{{ f }}" maxlength="40" placeholder="z. B. Seit dem 14. Juni 2024" {% unless ist_zuhause %}disabled{% endunless %}></label>
+    <button type="button" class="hk-knopf">Vorschau anzeigen</button>
+    <p class="hk-status" role="status"></p>
+    <canvas class="hk-bild" width="1000" height="1400" role="img" aria-label="Vorschau deines Posters" hidden></canvas>
+    <p>* Pflichtfeld. Bitte prüfe Adresse und Schreibweise. Für die Vorschau wird nur die Adresse an die Kartendienste von OpenStreetMap übermittelt.</p>
+  </div>
+</div>
+
+<style>
+  .hk-konf, .hk-eigen { display: grid; gap: 12px; width: 100%; }
+  .hk-eigen[hidden] { display: none; }
+  .hk-konf label { display: grid; gap: 4px; font-size: .9rem; }
+  .hk-konf input[type=text] { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 16px; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; }
+  .hk-wahl { display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0; }
+  .hk-wahl legend { font-size: .9rem; margin-bottom: 6px; }
+  .hk-konf .hk-wahl label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid #0003; border-radius: 999px; cursor: pointer; }
+  .hk-konf .hk-wahl label:has(:checked) { border-color: currentColor; box-shadow: 0 0 0 1px currentColor; }
+  .hk-knopf { min-height: 48px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  .hk-knopf:disabled { opacity: .5; cursor: wait; }
+  .hk-bild { width: 100%; height: auto; box-shadow: 0 8px 30px #0002; }
+  .hk-konf p { font-size: .8rem; margin: 0; }
+  .hk-status:empty { display: none; }
+  /* Express-Kauf wuerde die Pflichtfelder und den Variantenwechsel ueberspringen */
+  .shopify-section:has(.hk-konf .hk-eigen:not([hidden])) .shopify-payment-button,
+  .shopify-section:has(.hk-konf .hk-eigen:not([hidden])) shopify-accelerated-checkout { display: none !important; }
+</style>
+
+{%- comment -%} Schriften von Shopify, damit keine Verbindung zu Google entsteht. {%- endcomment -%}
+<style>
+  {{ block.settings.schrift | font_face: font_display: 'swap' }}
+  {{ block.settings.zierschrift | font_face: font_display: 'swap' }}
+</style>
+<script src="{{ 'hk-konfigurator.js' | asset_url }}" defer
+  data-schrift="{{ block.settings.schrift.family }}" data-zier="{{ block.settings.zierschrift.family }}"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Konfigurator",
+  "settings": [
+    { "type": "font_picker", "id": "schrift", "label": "Schrift auf dem Poster", "default": "montserrat_n4" },
+    { "type": "font_picker", "id": "zierschrift", "label": "Schrift der Namen", "default": "cormorant_n7" }
+  ],
+  "presets": [{ "name": "Konfigurator" }]
+}
+{% endschema %}
