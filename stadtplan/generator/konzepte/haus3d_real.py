@@ -160,12 +160,12 @@ def daten(a):
                 yield laden(LOD.format(e, n), os.path.join(a.cache, f"lod2_{e}_{n}.gml"))
 
     echt.kacheln = kacheln
-    alle = list(echt.gebaeude(x, y, a.radius + 90))
+    alle = list(echt.gebaeude(x, y, a.radius + 130))
     r = a.radius
     for _ in range(4):  # die Scheibe wächst, bis die angeschnittenen Häuser ganz darauf stehen
         drin = [h for h in alle if h[0].distance(Point(0, 0)) < r - 3]
         aussen = max(math.hypot(*c) + 2 for h in drin for g in getattr(h[0], "geoms", [h[0]]) for c in g.exterior.coords)
-        r = min(max(r, aussen), a.radius + 30)
+        r = min(max(r, aussen), a.radius + 70)
     drin = [h for h in alle if h[0].centroid.distance(Point(0, 0)) < r - 3]
     zwischen = os.path.join(a.cache, f"ausschnitt_{x:.0f}_{y:.0f}_{r:.0f}.npz")
     if not os.path.exists(zwischen):
@@ -300,7 +300,7 @@ def rendern(a):
         bpy.context.view_layer.update()
 
     pixel = 1100 if a.vorschau else a.pixel
-    bild_von(Vector((0, 0, 0)), 2 * r * 1.16, pixel, "_modell.png")
+    bild_von(Vector((0, 0, 0)), 2 * r * 1.04, pixel, "_modell.png")
     spitze = max(q[2] for rs in f["Roof"] for q in rs[0])
     v = world_to_camera_view(szene, ko, Vector((mitte.x, mitte.y, spitze)))
     l, u, re_, ob = fuss.bounds
