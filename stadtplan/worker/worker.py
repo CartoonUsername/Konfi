@@ -11,8 +11,8 @@ from xml.sax.saxutils import escape
 HIER = Path(__file__).resolve().parent
 MARKETING = Path(os.environ.get("MARKETING", HIER.parent / "marketing"))
 ZIEL = Path(os.environ.get("ZIEL", HIER / "www"))
-SHOP = os.environ.get("SHOP", "https://heimkarte.de").rstrip("/")
-FEED = os.environ.get("FEED", "https://pins.heimkarte.de").rstrip("/")
+SHOP = os.environ.get("SHOP", "https://mellivo.de").rstrip("/")
+FEED = os.environ.get("FEED", "https://pins.mellivo.de").rstrip("/")
 START = dt.date.fromisoformat(os.environ.get("START", "2026-12-28"))
 PRO_TAG = int(os.environ.get("PRO_TAG", "3"))
 UHR = (11, 17, 19)  # UTC
@@ -46,7 +46,7 @@ def baue(jetzt):
             f"<description>{escape(p['text'])}</description>"
             f"<enclosure url=\"{bild}\" length=\"{quelle.stat().st_size}\" type=\"image/jpeg\"/></item>")
     xml = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
-           f"<title>Heimkarte</title><link>{SHOP}</link>"
+           f"<title>Mellivo</title><link>{SHOP}</link>"
            f"<description>Poster aus deinem Viertel</description>{''.join(teile)}</channel></rss>")
     (ZIEL / "feed.neu").write_text(xml, encoding="utf-8")
     (ZIEL / "feed.neu").replace(ZIEL / "feed.xml")

@@ -10,7 +10,7 @@ services:
     restart: unless-stopped
   web:
     image: caddy:2-alpine
-    command: caddy file-server --domain pins.heimkarte.de --root /www
+    command: caddy file-server --domain pins.mellivo.de --root /www
     ports: ["80:80", "443:443"]
     volumes:
       - www:/www:ro

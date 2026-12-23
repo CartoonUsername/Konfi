@@ -74,11 +74,11 @@ def video(ziel, tafeln, dauer=2.6):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--start", default="2026-12-28")
-    a.add_argument("--domain", default="https://pwq8ar-q0.myshopify.com")
+    a.add_argument("--domain", default="https://mellivo.de")
     a.add_argument("--ref", default="claude/polsia-anfrage-wbpscs", help="Git-Stand, aus dem Pinterest die Dateien laedt")
     o = a.parse_args()
     basis = f"https://raw.githubusercontent.com/CartoonUsername/Konfi/{o.ref}/stadtplan/marketing/medien/"
-    produkte = json.loads((HIER / "produkte.json").read_text())
+    produkte = [p for p in json.loads((HIER / "produkte.json").read_text()) if not p["name"].endswith("_muster")]
     MEDIEN.mkdir(exist_ok=True)
     zeilen = []
     for tag, p in enumerate(produkte):
@@ -93,7 +93,7 @@ def main():
         video(v, [karte(hoch, nah, p["frage"], ort, "Ausschnitt aus der Druckdatei", True),
                   karte(hoch, flach, p["idee"], ort, muster, False),
                   karte(hoch, raum1, "So sieht es an der Wand aus", ort, ki, True),
-                  karte(hoch, flach, "Jetzt bei Heimkarte", "Link am Pin", muster, False)])
+                  karte(hoch, flach, "Jetzt bei Mellivo", "Link am Pin", muster, False)])
         pin1 = MEDIEN / f"{k}_raum.jpg"
         pin2 = MEDIEN / f"{k}_druck.jpg"
         if not pin1.exists():
@@ -105,7 +105,7 @@ def main():
         # Uhrzeiten in UTC, entspricht 12:10, 18:10 und 20:40 Uhr im deutschen Winter
         for datei, zeit, titel in ((v, "11:10:00", p["frage"]), (pin1, "17:10:00", p["kopf"]), (pin2, "19:40:00", p["idee"])):
             zeilen.append({"Title": f"{titel} | {ort}"[:100], "Media URL": basis + datei.name,
-                           "Pinterest board": "Heimkarte", "Thumbnail": "0:01" if datei == v else "",
+                           "Pinterest board": "Mellivo", "Thumbnail": "0:01" if datei == v else "",
                            "Description": p["text"][:500], "Link": link,
                            "Publish date": f"{datum}T{zeit}", "Keywords": p["keywords"]})
     with open(HIER / "pinterest.csv", "w", newline="", encoding="utf-8") as f:
