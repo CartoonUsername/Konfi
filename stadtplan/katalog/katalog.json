@@ -10,7 +10,7 @@
    6.91126105
   ],
   "radius_m": 1728.4695749887128,
-  "strassennamen_gesetzt": 204,
+  "strassennamen_gesetzt": 186,
   "fakten": {
    "flaeche_km2": 3.68,
    "strassen": 97,
@@ -56,7 +56,7 @@
    6.91126105
   ],
   "radius_m": 1728.4695749887128,
-  "strassennamen_gesetzt": 153,
+  "strassennamen_gesetzt": 97,
   "fakten": {
    "flaeche_km2": 3.68,
    "strassen": 97,
@@ -148,7 +148,7 @@
    6.954954900000001
   ],
   "radius_m": 1212.6659227317914,
-  "strassennamen_gesetzt": 219,
+  "strassennamen_gesetzt": 204,
   "fakten": {
    "flaeche_km2": 2.97,
    "strassen": 109,
@@ -194,7 +194,7 @@
    6.954954900000001
   ],
   "radius_m": 1309.4527154553618,
-  "strassennamen_gesetzt": 167,
+  "strassennamen_gesetzt": 111,
   "fakten": {
    "flaeche_km2": 2.97,
    "strassen": 109,
@@ -286,7 +286,7 @@
    13.410579349999999
   ],
   "radius_m": 3214.6446902039465,
-  "strassennamen_gesetzt": 353,
+  "strassennamen_gesetzt": 306,
   "fakten": {
    "flaeche_km2": 10.35,
    "strassen": 209,
@@ -332,7 +332,7 @@
    13.410579349999999
   ],
   "radius_m": 3214.6446902039465,
-  "strassennamen_gesetzt": 246,
+  "strassennamen_gesetzt": 135,
   "fakten": {
    "flaeche_km2": 10.35,
    "strassen": 209,
@@ -424,7 +424,7 @@
    13.434476649999999
   ],
   "radius_m": 2853.592831729781,
-  "strassennamen_gesetzt": 380,
+  "strassennamen_gesetzt": 337,
   "fakten": {
    "flaeche_km2": 10.98,
    "strassen": 224,
@@ -470,7 +470,7 @@
    13.434476649999999
   ],
   "radius_m": 2853.592831729781,
-  "strassennamen_gesetzt": 279,
+  "strassennamen_gesetzt": 158,
   "fakten": {
    "flaeche_km2": 10.98,
    "strassen": 224,
@@ -562,7 +562,7 @@
    9.98253655
   ],
   "radius_m": 1166.066273688987,
-  "strassennamen_gesetzt": 183,
+  "strassennamen_gesetzt": 176,
   "fakten": {
    "flaeche_km2": 2.65,
    "strassen": 75,
@@ -592,7 +592,7 @@
    9.98253655
   ],
   "radius_m": 1259.133797578205,
-  "strassennamen_gesetzt": 168,
+  "strassennamen_gesetzt": 135,
   "fakten": {
    "flaeche_km2": 2.65,
    "strassen": 75,
@@ -652,7 +652,7 @@
    10.01416455
   ],
   "radius_m": 2123.713799835194,
-  "strassennamen_gesetzt": 324,
+  "strassennamen_gesetzt": 293,
   "fakten": {
    "flaeche_km2": 7.52,
    "strassen": 141,
@@ -698,7 +698,7 @@
    10.01416455
   ],
   "radius_m": 2293.2142727154705,
-  "strassennamen_gesetzt": 265,
+  "strassennamen_gesetzt": 169,
   "fakten": {
    "flaeche_km2": 7.52,
    "strassen": 141,
@@ -790,7 +790,7 @@
    11.6011221
   ],
   "radius_m": 800,
-  "strassennamen_gesetzt": 130,
+  "strassennamen_gesetzt": 126,
   "fakten": {},
   "geschichten": [
    {
@@ -827,7 +827,7 @@
    11.6011221
   ],
   "radius_m": 800,
-  "strassennamen_gesetzt": 102,
+  "strassennamen_gesetzt": 81,
   "fakten": {},
   "geschichten": [
    {
@@ -901,7 +901,7 @@
    11.5899503
   ],
   "radius_m": 800,
-  "strassennamen_gesetzt": 146,
+  "strassennamen_gesetzt": 145,
   "fakten": {},
   "geschichten": [
    {
@@ -938,7 +938,7 @@
    11.5899503
   ],
   "radius_m": 800,
-  "strassennamen_gesetzt": 122,
+  "strassennamen_gesetzt": 85,
   "fakten": {},
   "geschichten": [
    {
@@ -1012,7 +1012,7 @@
    12.33418485
   ],
   "radius_m": 1163.4901201890225,
-  "strassennamen_gesetzt": 144,
+  "strassennamen_gesetzt": 137,
   "fakten": {
    "flaeche_km2": 1.75,
    "strassen": 42,
@@ -1058,7 +1058,7 @@
    12.33418485
   ],
   "radius_m": 1163.4901201890225,
-  "strassennamen_gesetzt": 121,
+  "strassennamen_gesetzt": 90,
   "fakten": {
    "flaeche_km2": 1.75,
    "strassen": 42,
@@ -1150,7 +1150,7 @@
    12.3714634
   ],
   "radius_m": 1364.0393855902275,
-  "strassennamen_gesetzt": 124,
+  "strassennamen_gesetzt": 119,
   "fakten": {
    "flaeche_km2": 2.38,
    "strassen": 35,
@@ -1196,7 +1196,7 @@
    12.3714634
   ],
   "radius_m": 1364.0393855902275,
-  "strassennamen_gesetzt": 103,
+  "strassennamen_gesetzt": 77,
   "fakten": {
    "flaeche_km2": 2.38,
    "strassen": 35,
