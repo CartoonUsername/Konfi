@@ -16,8 +16,10 @@ from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 from shapely.geometry import Point
+from shapely.ops import unary_union
 
 import haus3d_bunt as bunt
+import gebaeudetyp
 import haus3d_echt as echt
 from basis import cairo, farbe, text
 from haus3d_nds import LOD, laden, raster, stac
@@ -189,7 +191,12 @@ def rendern(a):
     x, y = echt.UTM.transform(a.lon, a.lat)
     osm = laden("https://api.openstreetmap.org/api/0.6/map?bbox=" + ",".join(
         f"{v:.5f}" for v in (a.lon - .0025, a.lat - .0016, a.lon + .0025, a.lat + .0016)), os.path.join(a.cache, "ausschnitt.osm"))
-    bild = modellboden(rgb, pflanze, bunt.wege(a.lat, a.lon, x, y, datei=osm), r)
+    wege = bunt.wege(a.lat, a.lon, x, y, datei=osm)
+    bild = modellboden(rgb, pflanze, wege, r)
+    strassen = unary_union([wege["fahrbahn"], wege["parken"]])
+    funk = gebaeudetyp.funktionen([os.path.join(a.cache, f) for f in os.listdir(a.cache) if f.startswith("lod2_") and f.endswith(".gml")], x, y)
+    orte = gebaeudetyp.orte(osm, x, y)
+    schilder = []
     datei = os.path.abspath(a.out + "_boden.png")
     bild.save(datei)
 
@@ -215,21 +222,63 @@ def rendern(a):
     putze = [echt.material(f"p{i}", c, 0.95) for i, c in enumerate(PUTZ)]
     rahmen_l, glas_l, tuer_l, trauf = [], [], [], []
 
-    def haus(i, f, wand_mat, dach_mat):
-        uv_setzen(netz(f"w{i}", f["Wall"], wand_mat), wand_uv)
-        dach = netz(f"d{i}", f["Roof"], dach_mat or luft)
-        if dach_mat is None:
-            uv_setzen(dach, boden_uv)
-        tw = bunt.laengste(f["Wall"])
-        for w in f["Wall"]:
-            bunt.fenster(w, rahmen_l, glas_l, tuer_l, 1.0, w is tw)
+    glatt = [echt.material(f"g{i}", c, 0.9) for i, c in enumerate(["#D9D4CB", "#CBC6BE", "#E3DED4"])]
+    pfosten = echt.material("pfosten", "#9B9893", 0.6)
 
-    for i, (_, f) in enumerate(haeuser):
-        haus(i, f, z.choice(mauern) if z.random() < 0.75 else z.choice(putze), echt.material(f"dk{i}", dachfarbe(_, rgb, r), 0.85))
-        trauf += [rs[0] for rs in f["Roof"]]
+    def haus(i, f, wand_mat, dach_mat, typ, fuss):
+        dach = netz(f"d{i}", f["Roof"], dach_mat)
+        if typ == "dach":  # Überdachung: nur Dach auf Stützen
+            unten = min(q[2] for rs in f["Roof"] for q in rs[0])
+            for px, py in list(fuss.minimum_rotated_rectangle.buffer(-0.5, join_style=2).exterior.coords)[:-1]:
+                netz("stuetze", [[[(px - .2, py, 0), (px + .2, py, 0), (px + .2, py, unten), (px - .2, py, unten)]],
+                                 [[(px, py - .2, 0), (px, py + .2, 0), (px, py + .2, unten), (px, py - .2, unten)]]], pfosten)
+            return
+        uv_setzen(netz(f"w{i}", f["Wall"], wand_mat), wand_uv)
+        vorn = gebaeudetyp.eingangswand(f["Wall"], strassen)
+        if typ in ("wohnhaus", "gastro", "laden", "oeffentlich"):
+            for w in f["Wall"]:
+                bunt.fenster(w, rahmen_l, glas_l, tuer_l, 1.0, w is vorn)
+        elif typ in ("markt", "halle", "neben", "kirche"):
+            breit = {"markt": 7.0, "halle": 3.5, "neben": 2.4, "kirche": 2.0}[typ]
+            tor(vorn, breit, glas_l if typ == "markt" else tuer_l)
+
+    def tor(w, breit, liste):
+        """Ein Eingang bzw. Tor mittig in der Wand."""
+        p = [Vector(q) for q in w[0]]
+        nv = sum(((a.cross(b)) for a, b in zip(p, p[1:] + p[:1])), Vector())
+        if nv.length < 1e-6:
+            return
+        nv.normalize()
+        u = Vector((-nv.y, nv.x, 0)).normalized()
+        us = [q.dot(u) for q in p]
+        lang, mid, z0 = max(us) - min(us), (max(us) + min(us)) / 2, min(q.z for q in p)
+        hoch = min(2.8, max(q.z for q in p) - z0 - 0.2)
+        breit = min(breit, lang * 0.7)
+        if hoch < 1.5 or breit < 1:
+            return
+        ebene = p[0].dot(nv) + 0.08
+        liste.append([[tuple(u * a_ + nv * ebene + Vector((0, 0, z_))) for a_, z_ in
+                       ((mid - breit / 2, z0), (mid + breit / 2, z0), (mid + breit / 2, z0 + hoch), (mid - breit / 2, z0 + hoch))]])
+
+    def wand_fuer(typ):
+        if typ in ("markt", "halle", "neben"):
+            return z.choice(glatt)
+        if typ == "kirche":
+            return mauern[0]
+        return z.choice(mauern) if z.random() < 0.75 else z.choice(putze)
+
+    for i, (grund, f) in enumerate(haeuser):
+        typ, namen = gebaeudetyp.bestimmen(grund, funk, orte)
+        haus(i, f, wand_fuer(typ), echt.material(f"dk{i}", dachfarbe(grund, rgb, r), 0.85), typ, grund)
+        if namen:
+            schilder += [(grund.representative_point(), max(q[2] for rs in f["Roof"] for q in rs[0]), nm, grund.area) for nm in namen]
+        if typ != "dach":
+            trauf += [rs[0] for rs in f["Roof"]]
     fuss, f = held
     wand_held = mauer(a.wand, "kh") if a.klinker else echt.material("ph", a.wand, 0.95)
-    haus("held", f, wand_held, echt.material("dh", a.dach or dachfarbe(fuss, rgb, r), 0.8))
+    typ, namen = gebaeudetyp.bestimmen(fuss, funk, orte)
+    haus("held", f, wand_held, echt.material("dh", a.dach or dachfarbe(fuss, rgb, r), 0.8), typ, fuss)
+    print("eigenes Gebäude:", typ, namen, flush=True)
     trauf += [rs[0] for rs in f["Roof"]]
     bunt.kanten("trauf", trauf, 0.11, leiste)
     netz("rahmen", rahmen_l, weiss)
@@ -305,11 +354,23 @@ def rendern(a):
     v = world_to_camera_view(szene, ko, Vector((mitte.x, mitte.y, spitze)))
     l, u, re_, ob = fuss.bounds
     bild_von(Vector((mitte.x, mitte.y, spitze * 0.45)), max(math.hypot(re_ - l, ob - u), spitze) * 1.7, pixel // 3, "_lupe.png")
-    return v.x * pixel, (1 - v.y) * pixel, pixel
+    ko.location, kam.ortho_scale = richtung * 2000, 2 * r * 1.04
+    szene.render.resolution_x = szene.render.resolution_y = pixel
+    bpy.context.view_layer.update()
+    einmal = {}  # jeder Name nur einmal, am größten Gebäude; höchstens acht, die nächsten zuerst
+    for p, h_, name, flaeche in schilder:
+        if name not in einmal or flaeche > einmal[name][3]:
+            einmal[name] = (p, h_, name, flaeche)
+    marken = []
+    for p, hoehe_, name, _ in sorted(einmal.values(), key=lambda e: e[0].distance(mitte))[:8]:
+        name = gebaeudetyp.kurz(name)
+        q = world_to_camera_view(szene, ko, Vector((p.x, p.y, hoehe_ + 1.5)))
+        marken.append((q.x * pixel, (1 - q.y) * pixel, name))
+    return v.x * pixel, (1 - v.y) * pixel, pixel, marken
 
 
 def poster(a, haus):
-    hx0, hy0, pixel = haus
+    hx0, hy0, pixel, marken = haus
     modell = Image.open(a.out + "_modell.png").convert("RGBA")
     links, oben = modell.getbbox()[:2]
     modell = modell.crop(modell.getbbox())
@@ -352,6 +413,22 @@ def poster(a, haus):
 
     blatt = ebene(grund)
     blatt.alpha_composite(modell, (mx, my))
+    def namen(c):
+        belegt = []
+        c.select_font_face("Montserrat")
+        for sx, sy, name in sorted(marken, key=lambda m_: m_[1]):
+            px_, py_ = (mx + (sx - links) * mb / voll) / n, (my + (sy - oben) * mb / voll) / n
+            c.set_font_size(5.2)
+            w_ = c.text_extents(name)[2] + 8
+            while any(abs(px_ - bx) < (w_ + bw) / 2 and abs(py_ - by) < 9 for bx, by, bw in belegt):
+                py_ -= 9
+            belegt.append((px_, py_, w_))
+            c.set_source_rgba(*farbe("#FBF8F1"), 0.93)
+            c.rectangle(px_ - w_ / 2, py_ - 6, w_, 8.4)
+            c.fill()
+            text(c, name, px_, py_, "Montserrat", 5.2, ink, True)
+
+    blatt.alpha_composite(ebene(namen))
     blatt.alpha_composite(ebene(zeiger))
     # Lupe: derselbe Ausschnitt der Szene, rund zugeschnitten
     d = round(2 * lr * n)
