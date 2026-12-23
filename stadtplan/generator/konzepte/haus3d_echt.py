@@ -228,7 +228,7 @@ def poster(a, haus):
     u = b / 500
     mb = round(462 * u)
     modell = modell.resize((mb, round(modell.height * mb / modell.width)), Image.LANCZOS)
-    mx, my = (b - mb) // 2, max(0, round(280 * u) - modell.height // 2)
+    mx, my = (b - mb) // 2, max(0, round(getattr(a, 'mitte', 280) * u) - modell.height // 2)
     hx, hy = (mx + (haus[0] - links) * mb / voll) / u, (my + (haus[1] - oben) * mb / voll) / u
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, b, h)
     c = cairo.Context(s)
@@ -238,7 +238,7 @@ def poster(a, haus):
     ink, rot = farbe("#2E2521"), farbe("#B02E1E")
     text(c, a.titel, 250, 608, "Cormorant Garamond", 46, ink, True, 2)
     text(c, a.zeile, 250, 638, "Montserrat", 10, rot, True, 3)
-    text(c, "Gebäude: © Geobasis NRW (dl-de/zero-2-0) · Karte: © OpenStreetMap-Mitwirkende", 250, 684, "Montserrat", 5, ink)
+    text(c, getattr(a, "quelle", "Gebäude: © Geobasis NRW (dl-de/zero-2-0) · Karte: © OpenStreetMap-Mitwirkende"), 250, 684, "Montserrat", 5, ink)
     s.write_to_png(a.out + ".png")
     blatt = Image.open(a.out + ".png").convert("RGBA")
     blatt.alpha_composite(modell, (mx, my))
