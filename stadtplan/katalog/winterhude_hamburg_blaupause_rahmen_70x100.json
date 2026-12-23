@@ -1,0 +1,42 @@
+{
+ "titel": "Winterhude",
+ "untertitel": "Hamburg",
+ "stil": "blaupause",
+ "format": "70x100",
+ "layout": "rahmen",
+ "mitte": [
+  53.59271304999999,
+  10.01416455
+ ],
+ "radius_m": 2058.5056968565204,
+ "strassennamen_gesetzt": 304,
+ "fakten": {
+  "flaeche_km2": 7.52,
+  "strassen": 141,
+  "strassen_km": 74.0,
+  "laengste_strasse": "Jahnring",
+  "laengste_strasse_km": 2.99,
+  "gruen_prozent": 31.3,
+  "wasser_prozent": 6.0,
+  "strassen_mit_bekanntem_namensgeber": 7
+ },
+ "geschichten": [
+  {
+   "strasse": "Otto-Wels-Straße",
+   "text": "Otto Wels (1873–1939), deutscher Politiker (SPD), MdR",
+   "mensch": true
+  },
+  {
+   "strasse": "Traute-Lafrenz-Straße",
+   "text": "Traute Lafrenz (1919–2023), deutsche Widerstandskämpferin gegen den Nationalsozialismus",
+   "mensch": true
+  },
+  {
+   "strasse": "Andreas-Knack-Ring",
+   "text": "Andreas Knack (1886–1956), deutscher Krankenhausdirektor und Abgeordneter der…",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

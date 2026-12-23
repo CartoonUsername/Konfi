@@ -1,0 +1,42 @@
+{
+ "titel": "Ehrenfeld",
+ "untertitel": "Köln",
+ "stil": "papier",
+ "format": "30x40",
+ "layout": "rahmen",
+ "mitte": [
+  50.950330349999994,
+  6.91126105
+ ],
+ "radius_m": 1728.4695749887128,
+ "strassennamen_gesetzt": 139,
+ "fakten": {
+  "flaeche_km2": 3.68,
+  "strassen": 97,
+  "strassen_km": 44.4,
+  "laengste_strasse": "Subbelrather Straße",
+  "laengste_strasse_km": 3.01,
+  "gruen_prozent": 2.9,
+  "wasser_prozent": 0.0,
+  "strassen_mit_bekanntem_namensgeber": 18
+ },
+ "geschichten": [
+  {
+   "strasse": "Wilhelm-Mauser-Straße",
+   "text": "Wilhelm Mauser (1834–1882), deutscher Waffenkonstrukteur und Fabrikant",
+   "mensch": true
+  },
+  {
+   "strasse": "Oskar-Jäger-Straße",
+   "text": "Oskar Jäger (1830–1910), deutscher Historiker und Pädagoge",
+   "mensch": true
+  },
+  {
+   "strasse": "Moltkestraße",
+   "text": "Helmuth von Moltke (1800–1891), preußischer Generalfeldmarschall und Chef des Generalstabs",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

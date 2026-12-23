@@ -1,0 +1,26 @@
+{
+ "titel": "Eppendorf",
+ "untertitel": "Hamburg",
+ "stil": "salbei",
+ "format": "70x100",
+ "layout": "rahmen",
+ "mitte": [
+  53.593258250000005,
+  9.98253655
+ ],
+ "radius_m": 1130.26249934775,
+ "strassennamen_gesetzt": 180,
+ "fakten": {
+  "flaeche_km2": 2.65,
+  "strassen": 75,
+  "strassen_km": 31.0,
+  "laengste_strasse": "Tarpenbekstraße",
+  "laengste_strasse_km": 2.88,
+  "gruen_prozent": 12.5,
+  "wasser_prozent": 3.4,
+  "strassen_mit_bekanntem_namensgeber": 0
+ },
+ "geschichten": [],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

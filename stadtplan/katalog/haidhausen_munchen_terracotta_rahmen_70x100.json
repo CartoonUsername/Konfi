@@ -1,0 +1,33 @@
+{
+ "titel": "Haidhausen",
+ "untertitel": "München",
+ "stil": "terracotta",
+ "format": "70x100",
+ "layout": "rahmen",
+ "mitte": [
+  48.1326627,
+  11.6011221
+ ],
+ "radius_m": 800,
+ "strassennamen_gesetzt": 129,
+ "fakten": {},
+ "geschichten": [
+  {
+   "strasse": "Einsteinstraße",
+   "text": "Albert Einstein (1879–1955), theoretischer Physiker",
+   "mensch": true
+  },
+  {
+   "strasse": "Prinzregentenstraße",
+   "text": "Luitpold von Bayern (1821–1912), Prinzregent von Bayern (1821/1886–1912)",
+   "mensch": true
+  },
+  {
+   "strasse": "Grillparzerstraße",
+   "text": "Franz Grillparzer (1791–1872), österreichischer Dramatiker",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

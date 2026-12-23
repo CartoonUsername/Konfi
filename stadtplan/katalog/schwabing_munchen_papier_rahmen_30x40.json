@@ -1,0 +1,33 @@
+{
+ "titel": "Schwabing",
+ "untertitel": "München",
+ "stil": "papier",
+ "format": "30x40",
+ "layout": "rahmen",
+ "mitte": [
+  48.168926,
+  11.5899503
+ ],
+ "radius_m": 800,
+ "strassennamen_gesetzt": 120,
+ "fakten": {},
+ "geschichten": [
+  {
+   "strasse": "Ungererstraße",
+   "text": "August Ungerer (1860–1921), Besitzer des Ungererbades in München",
+   "mensch": true
+  },
+  {
+   "strasse": "Leopoldstraße",
+   "text": "Leopold von Bayern (1846–1930), deutscher Generalfeldmarschall, Prinz von Bayern",
+   "mensch": true
+  },
+  {
+   "strasse": "Parzivalstraße",
+   "text": "Wolfram von Eschenbach (1170–1220), deutscher Dichter und Minnesänger",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

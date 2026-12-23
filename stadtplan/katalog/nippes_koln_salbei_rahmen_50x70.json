@@ -1,0 +1,42 @@
+{
+ "titel": "Nippes",
+ "untertitel": "Köln",
+ "stil": "salbei",
+ "format": "50x70",
+ "layout": "rahmen",
+ "mitte": [
+  50.98875830000001,
+  6.945252099999999
+ ],
+ "radius_m": 4277.443417654633,
+ "strassennamen_gesetzt": 339,
+ "fakten": {
+  "flaeche_km2": 31.49,
+  "strassen": 434,
+  "strassen_km": 238.4,
+  "laengste_strasse": "Industriestraße",
+  "laengste_strasse_km": 9.37,
+  "gruen_prozent": 26.8,
+  "wasser_prozent": 6.2,
+  "strassen_mit_bekanntem_namensgeber": 130
+ },
+ "geschichten": [
+  {
+   "strasse": "Düsseldorfer Straße",
+   "text": "benannt nach Düsseldorf, Landeshauptstadt Nordrhein-Westfalens, Deutschland",
+   "mensch": false
+  },
+  {
+   "strasse": "Neusser Straße",
+   "text": "benannt nach Neuss, Großstadt am Rhein in Nordrhein-Westfalen",
+   "mensch": false
+  },
+  {
+   "strasse": "Amsterdamer Straße",
+   "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
+   "mensch": false
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

@@ -1,0 +1,42 @@
+{
+ "titel": "Südvorstadt",
+ "untertitel": "Leipzig",
+ "stil": "terracotta",
+ "format": "30x40",
+ "layout": "rahmen",
+ "mitte": [
+  51.32111335,
+  12.3714634
+ ],
+ "radius_m": 1364.0393855902275,
+ "strassennamen_gesetzt": 100,
+ "fakten": {
+  "flaeche_km2": 2.38,
+  "strassen": 35,
+  "strassen_km": 29.5,
+  "laengste_strasse": "Kurt-Eisner-Straße",
+  "laengste_strasse_km": 3.12,
+  "gruen_prozent": 28.0,
+  "wasser_prozent": 1.2,
+  "strassen_mit_bekanntem_namensgeber": 29
+ },
+ "geschichten": [
+  {
+   "strasse": "Karl-Liebknecht-Straße",
+   "text": "Karl Liebknecht (1871–1919), deutscher Politiker (SPD, KPD), MdR",
+   "mensch": true
+  },
+  {
+   "strasse": "Richard-Lehmann-Straße",
+   "text": "Richard Lehmann (1900–1945), Widerstandskämpfer gegen den Nationalsozialismus",
+   "mensch": true
+  },
+  {
+   "strasse": "Kurt-Eisner-Straße",
+   "text": "Kurt Eisner (1867–1919), deutscher Politiker, Journalist und Schriftsteller",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

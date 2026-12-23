@@ -1,0 +1,42 @@
+{
+ "titel": "Kreuzberg",
+ "untertitel": "Berlin",
+ "stil": "nacht",
+ "format": "30x40",
+ "layout": "rahmen",
+ "mitte": [
+  52.49608694999999,
+  13.410579349999999
+ ],
+ "radius_m": 3214.6446902039465,
+ "strassennamen_gesetzt": 221,
+ "fakten": {
+  "flaeche_km2": 10.35,
+  "strassen": 209,
+  "strassen_km": 114.5,
+  "laengste_strasse": "Urbanstraße",
+  "laengste_strasse_km": 3.76,
+  "gruen_prozent": 17.6,
+  "wasser_prozent": 2.0,
+  "strassen_mit_bekanntem_namensgeber": 206
+ },
+ "geschichten": [
+  {
+   "strasse": "Karl-Marx-Allee",
+   "text": "Karl Marx (1818–1883), deutscher Philosoph, Ökonom und Journalist",
+   "mensch": true
+  },
+  {
+   "strasse": "Friedrichstraße",
+   "text": "Friedrich I. (1657–1713), König in Preußen und Kurfürst von Brandenburg",
+   "mensch": true
+  },
+  {
+   "strasse": "Boelckestraße",
+   "text": "Oswald Boelcke (1891–1916), deutscher Jagdflieger im Ersten Weltkrieg",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}
