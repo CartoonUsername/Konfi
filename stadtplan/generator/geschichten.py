@@ -54,15 +54,15 @@ def _jahr(claims):
 
 
 def _kurz(text, n=62):
-    text = re.sub(r"\s*\(\d{3,4}\s*[–-]\s*\d{3,4}\)\s*$", "", text.split(";")[0].strip())  # doppelte Lebensdaten raus
-    if len(text) <= n:
-        return text
-    cut = text[:n]
-    i = cut.rfind(",")
-    cut = cut[:i] if i > 20 else cut.rsplit(" ", 1)[0] + "…"
-    if cut.count("(") > cut.count(")"):  # keine offene Klammer stehen lassen
-        cut = cut[:cut.rfind("(")].rstrip(" ,;")
-    return cut
+    text = re.split(r";(?![^()]*\))", text)[0].strip()  # am ersten Semikolon außerhalb von Klammern trennen
+    text = re.sub(r"\s*\(\d{3,4}\s*[–-]\s*\d{3,4}\)\s*$", "", text)  # doppelte Lebensdaten raus
+    if len(text) > n:
+        cut = text[:n]
+        i = cut.rfind(",")
+        text = cut[:i] if i > 20 else cut.rsplit(" ", 1)[0] + "…"
+    if text.count("(") > text.count(")"):  # keine offene Klammer stehen lassen
+        text = text[:text.rfind("(")].rstrip(" ,;")
+    return text
 
 
 def geschichte(qid):
