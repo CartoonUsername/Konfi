@@ -23,52 +23,98 @@
   const BENANNT = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'living_street', 'pedestrian'];
   const RADIUS = 400;
   // Zustand lebt ausserhalb des DOM: beim Groessenwechsel baut das Theme die Produktdetails neu auf.
-  const z = { modus: 'bild', farbe: 'Salbei', felder: {}, karte: null, status: '', laedt: false, marke: '' };
-  let rahmen = null;
+  const z = { modus: 'eigen', farbe: 'Salbei', ansicht: 'poster', felder: {}, karte: null, beispiel: null,
+    status: '', laedt: false, gesucht: '', marke: '', kacheln: '' };
+  const PFLICHT_MUSTER = [/\s\d+\s*[a-zA-Z]?$/, /^\d{5}\s+\S.+$/];
+  let rahmen = null, zeitgeber = 0;
 
   const box = () => document.querySelector('.hk-konf');
+  const abschnitt = (b) => b.closest('.shopify-section');
   const istZuhause = (b) => b.dataset.zuhause === 'true';
   const formular = (b) => document.getElementById(b.dataset.form);
   const lesen = (b, klasse) => JSON.parse(b.querySelector(klasse).textContent);
+  const euro = (cent) => (cent / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 
+  // Welche Zuhause-Variante (Farbe und Groesse) gerade eingestellt ist
   function auswahl(b) {
     const id = Number(formular(b)?.querySelector('[name="id"]')?.value);
     const alle = lesen(b, '.hk-konf-varianten');
     if (istZuhause(b)) return alle.find((v) => v.id === id) || alle[0];
-    const titel = (lesen(b, '.hk-konf-eigene').find((v) => v.id === id) || {}).titel;
+    const eigene = lesen(b, '.hk-konf-eigene');
+    const titel = (eigene.find((v) => v.id === id) || eigene[0]).titel;
     return alle.find((v) => v.farbe === z.farbe && v.groesse === titel);
   }
 
-  // Grosse Vorschau an die Stelle der Produktfotos haengen
-  function vorschau(b, eigen) {
-    const spalte = b.closest('.shopify-section')?.querySelector('.product-information__media');
+  // Die Kacheln bedienen die (ausgeblendete) Variantenauswahl des Themes, damit Preis und Warenkorb stimmen
+  function themaWaehlen(b, wert) {
+    const feld = [...abschnitt(b).querySelectorAll('variant-picker input[type="radio"]')].find((i) => i.value === wert);
+    if (feld && !feld.checked) feld.click();
+  }
+
+  function kacheln(b, v) {
+    const alle = lesen(b, '.hk-konf-varianten');
+    const marke = `${v.farbe}|${v.groesse}|${Boolean(z.beispiel)}`;
+    const farben = b.querySelector('.hk-farben'), groessen = b.querySelector('.hk-groessen');
+    if (marke === z.kacheln && farben.children.length) return;
+    z.kacheln = marke;
+    const knopf = (art, wert, an, inhalt) => `<button type="button" class="hk-kachel" data-${art}="${wert}" aria-pressed="${an}">${inhalt}</button>`;
+    farben.innerHTML = Object.keys(STILE).map((f) => knopf('farbe', f, f === v.farbe,
+      `<canvas data-mini="${f}"></canvas><span>${f}</span>`)).join('');
+    groessen.innerHTML = alle.filter((a) => a.farbe === v.farbe).map((a) => knopf('groesse', a.groesse, a.groesse === v.groesse,
+      `<strong>${a.groesse}</strong><span>${euro(a.preis)}</span>`)).join('');
+    if (z.beispiel) for (const c of farben.querySelectorAll('canvas')) {
+      zeichnen(c, z.beispiel, { farbe: c.dataset.mini, groesse: '30 x 40', namen: 'Anna & Jonas' }, 200);
+    }
+  }
+
+  function bauen() {
+    const el = document.createElement('div');
+    el.className = 'hk-vorschau';
+    el.innerHTML = '<div class="hk-ansichten" role="group" aria-label="Ansicht">' +
+      '<button type="button" data-ansicht="poster">Poster</button><button type="button" data-ansicht="wand">An der Wand</button>' +
+      '<button type="button" data-lupe>Vergrößern</button></div>' +
+      '<div class="hk-buehne"><canvas role="img" aria-label="Vorschau deines Posters"></canvas>' +
+      '<svg class="hk-sofa" viewBox="0 0 200 85" aria-hidden="true"><rect x="12" y="8" width="176" height="46" rx="12"/>' +
+      '<rect x="0" y="30" width="24" height="44" rx="9"/><rect x="176" y="30" width="24" height="44" rx="9"/>' +
+      '<rect x="20" y="42" width="160" height="30" rx="7"/><rect x="22" y="72" width="6" height="13"/><rect x="172" y="72" width="6" height="13"/></svg>' +
+      '</div><p></p>';
+    return el;
+  }
+
+  function vorschau(b, eigen, v) {
+    const spalte = abschnitt(b)?.querySelector('.product-information__media');
     if (!spalte) return;
-    const an = eigen && Boolean(z.karte);
-    spalte.classList.toggle('hk-zeigt', an);
-    if (!an) { rahmen?.remove(); return; }
-    const v = auswahl(b);
-    if (!v) return;
-    if (!rahmen) {
-      rahmen = document.createElement('div');
-      rahmen.className = 'hk-vorschau';
-      rahmen.innerHTML = '<canvas role="img" aria-label="Vorschau deines Posters" tabindex="0"></canvas><p>Antippen zum Vergrößern</p>';
-    }
-    if (rahmen.parentElement !== spalte) spalte.append(rahmen);
-    const marke = [v.farbe, v.groesse, z.felder.titel, z.felder.namen, z.felder.zeile, z.karte.nr].join('|');
-    if (marke !== z.marke) {
-      z.marke = marke;
-      zeichnen(rahmen.firstChild, z.karte, { ...z.felder, farbe: v.farbe, groesse: v.groesse }, 1800);
-    }
+    spalte.classList.toggle('hk-zeigt', eigen);
+    if (!eigen) { rahmen?.remove(); return; }
+    rahmen ||= bauen();
+    // Am Handy bleibt die Vorschau beim Eintippen oben kleben, am Rechner steht sie links anstelle der Fotos
+    const schmal = window.matchMedia('(max-width: 749px)').matches;
+    const ziel = schmal ? b : spalte;
+    if (rahmen.parentElement !== ziel) ziel.prepend(rahmen);
+    if (rahmen.dataset.ansicht !== z.ansicht) rahmen.dataset.ansicht = z.ansicht;
+    for (const k of rahmen.querySelectorAll('[data-ansicht]')) if (k.tagName === 'BUTTON') k.setAttribute('aria-pressed', k.dataset.ansicht === z.ansicht);
+    const karte = z.karte || z.beispiel;
+    if (!karte) return;
+    const f = z.felder;
+    const marke = [v.farbe, v.groesse, f.titel, f.namen, f.zeile, karte.nr].join('|');
+    if (marke === z.marke) return;
+    z.marke = marke;
+    const [breit, hoch] = v.groesse.match(/\d+/g).map(Number);
+    rahmen.style.setProperty('--breit', breit);
+    rahmen.style.setProperty('--hoch', hoch);
+    rahmen.querySelector('p').textContent = z.karte ? `Deine Karte · ${v.groesse}` : `Beispiel · ${v.groesse} · mit deiner Adresse wird es eure Karte`;
+    zeichnen(rahmen.querySelector('canvas'), karte, { ...f, namen: f.namen || 'Anna & Jonas', farbe: v.farbe, groesse: v.groesse }, 1600);
   }
 
   function abgleichen() {
     const b = box();
     if (!b) return;
     const eigen = istZuhause(b) || z.modus === 'eigen';
+    const v = auswahl(b);
+    if (!v) return;
     const bereich = b.querySelector('.hk-eigen');
     if (bereich.hidden === eigen) bereich.hidden = !eigen;
-    for (const r of b.querySelectorAll('[name="hk-modus"]')) r.checked = r.value === z.modus;
-    for (const r of b.querySelectorAll('[name="hk-farbe"]')) r.checked = r.value === z.farbe;
+    for (const k of b.querySelectorAll('[data-modus]')) k.setAttribute('aria-pressed', k.dataset.modus === z.modus);
     for (const i of b.querySelectorAll('[data-k]')) {
       i.disabled = !eigen;
       i.required = eigen && !['zeile', 'titel'].includes(i.dataset.k);
@@ -76,8 +122,37 @@
     }
     const status = b.querySelector('.hk-status');
     if (status.textContent !== z.status) status.textContent = z.status;
-    b.querySelector('.hk-knopf').disabled = z.laedt;
-    vorschau(b, eigen);
+    kacheln(b, v);
+    vorschau(b, eigen, v);
+  }
+
+  // Sobald Strasse mit Nummer und PLZ mit Ort vollstaendig sind, die Karte holen
+  async function karteHolen() {
+    clearTimeout(zeitgeber);
+    const strasse = (z.felder.adresse || '').trim(), ort = (z.felder.ort || '').trim();
+    const schluessel = `${strasse}|${ort}`.toLowerCase();
+    if (z.laedt || schluessel === z.gesucht || !PFLICHT_MUSTER[0].test(strasse) || !PFLICHT_MUSTER[1].test(ort)) return;
+    z.gesucht = schluessel;
+    z.laedt = true;
+    z.karte = null;
+    z.status = 'Deine Karte wird gezeichnet …';
+    abgleichen();
+    try {
+      // Die Kartendienste sind kostenlos und setzen gelegentlich aus: einmal still wiederholen
+      z.karte = await laden(z.felder).catch(async (err) => {
+        if (!(err instanceof TypeError)) throw err;
+        await new Promise((r) => setTimeout(r, 2500));
+        return laden(z.felder);
+      });
+      z.status = '';
+    } catch (err) {
+      if (err instanceof TypeError) z.gesucht = '';
+      z.status = err instanceof TypeError ? 'Keine Verbindung zum Kartendienst. Tippe kurz ins Adressfeld, dann versuchen wir es erneut.' : err.message;
+    }
+    z.laedt = false;
+    abgleichen();
+    // Wurde waehrend des Ladens weitergetippt, gleich die neue Adresse holen
+    karteHolen();
   }
 
   async function suchen(felder) {
@@ -335,7 +410,7 @@
     const d = document.createElement('dialog');
     d.className = 'hk-lupe';
     const img = new Image();
-    img.src = rahmen.firstChild.toDataURL('image/png');
+    img.src = rahmen.querySelector('canvas').toDataURL('image/png');
     img.alt = 'Vergrößerte Vorschau';
     const zu = document.createElement('button');
     zu.type = 'button';
@@ -354,40 +429,40 @@
     const k = e.target.closest?.('.hk-konf [data-k]')?.dataset.k;
     if (!k) return;
     z.felder[k] = e.target.value;
-    // andere Adresse: alte Karte nicht stehen lassen
-    if (k === 'adresse' || k === 'ort') z.karte = null;
+    if (k === 'adresse' || k === 'ort') {
+      z.karte = null;
+      z.status = '';
+      clearTimeout(zeitgeber);
+      zeitgeber = setTimeout(karteHolen, 1500);
+    }
     abgleichen();
   });
 
   document.addEventListener('change', (e) => {
-    if (!e.target.closest?.('.hk-konf')) return;
-    if (e.target.name === 'hk-modus') z.modus = e.target.value;
-    if (e.target.name === 'hk-farbe') z.farbe = e.target.value;
-    abgleichen();
+    if (e.target.closest?.('.hk-konf [data-k]')) karteHolen();
+    setTimeout(abgleichen);
   });
 
-  document.addEventListener('click', async (e) => {
-    if (e.target.closest?.('.hk-vorschau canvas')) return lupe();
-    if (!e.target.closest?.('.hk-knopf') || z.laedt) return;
-    z.laedt = true;
-    z.karte = null;
-    z.status = 'Deine Karte wird gezeichnet …';
+  // Enter in einem Feld soll die Karte zeigen, nicht schon in den Warenkorb legen
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || !e.target.closest?.('.hk-konf [data-k]')) return;
+    e.preventDefault();
+    karteHolen();
+  });
+
+  document.addEventListener('click', (e) => {
+    const k = e.target.closest?.('.hk-konf button, .hk-vorschau button, .hk-vorschau canvas');
+    const b = box();
+    if (!k || !b) return;
+    if (k.matches('[data-lupe], .hk-vorschau canvas')) return lupe();
+    const kachel = k.closest('button');
+    if (!kachel) return;
+    const d = kachel.dataset;
+    if (d.modus) z.modus = d.modus;
+    if (d.ansicht) z.ansicht = d.ansicht;
+    if (d.farbe) { if (istZuhause(b)) themaWaehlen(b, d.farbe); else z.farbe = d.farbe; }
+    if (d.groesse) themaWaehlen(b, d.groesse);
     abgleichen();
-    try {
-      await window.hkPoster.fonts();
-      // Die Kartendienste sind kostenlos und setzen gelegentlich aus: einmal still wiederholen
-      z.karte = await laden(z.felder).catch(async (err) => {
-        if (!(err instanceof TypeError)) throw err;
-        await new Promise((r) => setTimeout(r, 2500));
-        return laden(z.felder);
-      });
-      z.status = '';
-    } catch (err) {
-      z.status = err instanceof TypeError ? 'Keine Verbindung zum Kartendienst. Bitte noch einmal versuchen.' : err.message;
-    }
-    z.laedt = false;
-    abgleichen();
-    if (z.karte) rahmen?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 
   // Vor dem Theme abfangen: bei eigener Adresse die Zuhause-Variante in den Warenkorb legen
@@ -402,6 +477,14 @@
     setTimeout(() => { feld.value = vorher; });
   }, true);
 
+  if (skript?.dataset.beispiel) {
+    Promise.all([fetch(skript.dataset.beispiel).then((r) => r.json()), window.hkPoster.fonts()]).then(([karte]) => {
+      z.beispiel = karte;
+      z.marke = z.kacheln = '';
+      abgleichen();
+    }).catch(() => {});
+  }
+  window.matchMedia('(max-width: 749px)').addEventListener('change', abgleichen);
   setInterval(abgleichen, 400);
   abgleichen();
 })();
