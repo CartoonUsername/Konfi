@@ -1,0 +1,21 @@
+services:
+  worker:
+    image: python:3.12-alpine
+    command: python /repo/stadtplan/worker/worker.py
+    environment:
+      ZIEL: /www
+    volumes:
+      - ../..:/repo:ro
+      - www:/www
+    restart: unless-stopped
+  web:
+    image: caddy:2-alpine
+    command: caddy file-server --domain pins.heimkarte.de --root /www
+    ports: ["80:80", "443:443"]
+    volumes:
+      - www:/www:ro
+      - caddy:/data
+    restart: unless-stopped
+volumes:
+  www:
+  caddy:
