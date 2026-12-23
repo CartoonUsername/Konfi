@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 HIER = Path(__file__).resolve().parent
-ROT, CREME, TINTE = (158, 74, 51, 255), (245, 239, 227, 255), (43, 34, 30, 255)
+ROT, CREME, TINTE = (35, 70, 200, 255), (255, 255, 255, 255), (17, 20, 24, 255)
 S = 4  # vierfach zeichnen und verkleinern, damit die Kanten glatt werden
 
 def kachel(n):
@@ -33,6 +33,6 @@ def schriftzug(farbe):
     ImageDraw.Draw(im).text((214 - links, (170 - (unten - oben)) / 2 - oben), "Mellivo", font=f, fill=farbe)
     return im
 
-schriftzug(TINTE).save(HIER / "mellivo-logo.png")
-schriftzug(CREME).save(HIER / "mellivo-logo-hell.png")
-kachel(512).save(HIER / "mellivo-favicon.png")
+schriftzug(TINTE).save(HIER / "mellivo-logo-blau.png")
+schriftzug(CREME).save(HIER / "mellivo-logo-weiss.png")
+kachel(512).save(HIER / "mellivo-favicon-blau.png")
