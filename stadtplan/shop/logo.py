@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 HIER = Path(__file__).resolve().parent
-ROT, CREME, TINTE = (35, 70, 200, 255), (255, 255, 255, 255), (17, 20, 24, 255)
+ROT, CREME, TINTE = (22, 22, 22, 255), (255, 255, 255, 255), (22, 22, 22, 255)
 S = 4  # vierfach zeichnen und verkleinern, damit die Kanten glatt werden
 
 def kachel(n):
