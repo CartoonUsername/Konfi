@@ -385,25 +385,33 @@ def _glyphs_on_path(ctx, st, lab):
     ctx.set_line_width(fs * 1.18)
     ctx.set_source_rgba(*col(st["halo"]))
     ctx.stroke()
+    zeichen = []
     for ch in name:
         adv = ctx.text_extents(ch)[4]
         mid = d + adv / 2
         p = line.interpolate(mid)
         p1, p2 = line.interpolate(max(mid - adv * 0.6, 0)), line.interpolate(min(mid + adv * 0.6, L))
-        ang = math.atan2(p2.y - p1.y, p2.x - p1.x)
-        ctx.save()
-        ctx.translate(p.x, p.y)
-        ctx.rotate(ang)
-        ctx.move_to(-adv / 2, fs * 0.34)
-        ctx.text_path(ch)
-        ctx.set_line_join(cairo.LINE_JOIN_ROUND)
-        ctx.set_line_width(fs * 0.3)
-        ctx.set_source_rgba(*col(st["halo"]))
-        ctx.stroke_preserve()
-        ctx.set_source_rgba(*col(st["label"]))
-        ctx.fill()
-        ctx.restore()
+        zeichen.append((ch, p, math.atan2(p2.y - p1.y, p2.x - p1.x), adv))
         d += adv + track
+    ctx.set_fill_rule(cairo.FILL_RULE_WINDING)  # sonst Löcher in Buchstaben mit überlappenden Konturen
+    # erst alle Ränder, dann alle Buchstaben, sonst übermalt ein Rand den vorigen Buchstaben
+    for rand in (True, False):
+        for ch, p, ang, adv in zeichen:
+            ctx.save()
+            ctx.translate(p.x, p.y)
+            ctx.rotate(ang)
+            ctx.new_path()
+            ctx.move_to(-adv / 2, fs * 0.34)
+            ctx.text_path(ch)
+            if rand:
+                ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+                ctx.set_line_width(fs * 0.3)
+                ctx.set_source_rgba(*col(st["halo"]))
+                ctx.stroke()
+            else:
+                ctx.set_source_rgba(*col(st["label"]))
+                ctx.fill()
+            ctx.restore()
 
 
 def _pin(ctx, st, x, y, n, r):
