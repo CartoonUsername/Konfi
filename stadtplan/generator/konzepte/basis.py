@@ -52,8 +52,10 @@ def ausgeben(zeichne, name, fmt, vorschau=True):
     hv = 500 * hmm / wmm
     basis = os.path.join(ZIEL, f"{name}_{fmt}")
     pt = 72 / 25.4
-    pdf = cairo.PDFSurface(basis + ".pdf", wmm * pt, hmm * pt)
+    rand = R.BESCHNITT
+    pdf = cairo.PDFSurface(basis + ".pdf", (wmm + 2 * rand) * pt, (hmm + 2 * rand) * pt)
     c = cairo.Context(pdf)
+    c.translate(rand * pt, rand * pt)
     c.scale(wmm * pt / 500, wmm * pt / 500)
     zeichne(c, hv)
     pdf.finish()

@@ -13,6 +13,7 @@ from shapely.strtree import STRtree
 from stile import HW_GROUP, HW_MIN, HW_ORDER, HW_REAL, LABEL_HW, STILE
 
 PT = 72.0 / 25.4
+BESCHNITT = 4.0  # mm je Seite in der Druck-PDF (Vorgabe Gelato)
 _M = cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 10, 10))
 
 
@@ -210,7 +211,7 @@ def _line_path(ctx, ln):
 
 
 def _strassenbreite(hw, s, st, W):
-    return max(HW_REAL[hw] * s * st["wmul"], HW_MIN[hw] * (W / 500.0))
+    return max(HW_REAL[hw] * s * st["wmul"], HW_MIN[hw] * (W / 500.0), 0.15)  # dünner druckt nicht sicher
 
 
 def vorbereiten(cfg, daten):
@@ -267,7 +268,7 @@ def vorbereiten(cfg, daten):
 def labels_platzieren(st, cfg, plan):
     W = cfg["W"]
     fr = plan["fr"]
-    fs = max(2.0, 0.0054 * W)
+    fs = max(2.6, 0.0054 * W)  # nicht kleiner als etwa 7 pt
     ins = fs * 1.2
     if fr["kind"] == "circle":
         inner = Point(fr["x"] + fr["w"] / 2, fr["y"] + fr["h"] / 2).buffer(fr["w"] / 2 - ins, 64)
@@ -321,7 +322,7 @@ def labels_platzieren(st, cfg, plan):
         merged = linemerge(MultiLineString(lines)) if len(lines) > 1 else lines[0]
         for faktor in (1.0, 0.86, 0.74):
             fsz = fs * (1.18 if major else 1.0) * faktor
-            if fsz < 1.7 * W / 500:
+            if fsz < max(2.1, 1.7 * W / 500):  # etwa 6 pt
                 break
             setfont(_M, st["label_font"], fsz, st["label_bold"])
             track = 0.07 * fsz
@@ -438,7 +439,8 @@ def zeichnen(ctx, cfg, plan):
     if fr["kind"] == "circle":
         ctx.arc(fr["x"] + fr["w"] / 2, fr["y"] + fr["h"] / 2, fr["w"] / 2, 0, 2 * math.pi)
     else:
-        ctx.rectangle(fr["x"], fr["y"], fr["w"], fr["h"])
+        rand = BESCHNITT if cfg["layout"] == "vollflaeche" else 0
+        ctx.rectangle(fr["x"] - rand, fr["y"] - rand, fr["w"] + 2 * rand, fr["h"] + 2 * rand)
     ctx.clip()
     ctx.set_source_rgba(*col(st["land"]))
     ctx.paint()
@@ -567,10 +569,11 @@ def zeichnen(ctx, cfg, plan):
 
 def ausgeben(cfg, plan, basis, px_per_mm=2.4, png_dpi=None):
     W, H = cfg["W"], cfg["H"]
-    pdf = cairo.PDFSurface(basis + ".pdf", W * PT, H * PT)
+    pdf = cairo.PDFSurface(basis + ".pdf", (W + 2 * BESCHNITT) * PT, (H + 2 * BESCHNITT) * PT)
     pdf.set_metadata(cairo.PDF_METADATA_TITLE, cfg["titel"])
     c = cairo.Context(pdf)
     c.scale(PT, PT)
+    c.translate(BESCHNITT, BESCHNITT)
     zeichnen(c, cfg, plan)
     pdf.show_page()
     pdf.finish()

@@ -71,7 +71,7 @@ def zeichner(daten, titel, stadt, stil="papier", held=None, breite_m=1250):
         belegt = set()
 
         def setzen(name, rg, zug, faktor):
-            fs = (11.5, 8.8, 6.3, 4.6)[rg] * faktor
+            fs = max((11.5, 8.8, 6.3, 4.6)[rg] * faktor, 3.6)  # bei 30x40 etwa 6 pt
             pts = [(x0 + w / 2 + x * sc, y0 + h / 2 - y * sc) for x, y in zug]
             if pts[-1][0] < pts[0][0]:
                 pts = pts[::-1]
