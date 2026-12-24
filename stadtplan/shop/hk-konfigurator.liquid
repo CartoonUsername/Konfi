@@ -1,6 +1,6 @@
 {%- comment -%}
   Konfigurator auf der Produktseite: 2D-Vorschau mit eigener Adresse.
-  Vorschau und Kacheln aendern sich sofort, vor der Adresse mit assets/hk-beispiel.json.
+  Vorschau und Kacheln aendern sich sofort, vor der Adresse mit assets/hk-beispiel*.json.
   "Wie abgebildet" legt den Artikel selbst in den Warenkorb (Gelato druckt automatisch),
   "Mit meiner Adresse" legt die passende Zuhause-Variante hinein (Druckdatei aus zuhause.py).
   Farben, Strichbreiten und Layout muessen zu generator/zuhause.py passen.
@@ -36,6 +36,12 @@
       <button type="button" class="hk-kachel" data-motivwahl="Stadtplan"><strong>Stadtplan</strong><span>Karte mit deinem Haus</span></button>
       <button type="button" class="hk-kachel" data-motivwahl="Schriftkarte"><strong>Schriftkarte</strong><span>nur aus Straßennamen</span></button>
     </div>
+    <span class="hk-kopf">Ausschnitt</span>
+    <div class="hk-reihe" role="group" aria-label="Ausschnitt">
+      <button type="button" class="hk-kachel" data-ausschnitt="Nah"><strong>Nah</strong><span>dein Haus groß</span></button>
+      <button type="button" class="hk-kachel" data-ausschnitt="Mittel"><strong>Mittel</strong><span>dein Viertel</span></button>
+      <button type="button" class="hk-kachel" data-ausschnitt="Weit"><strong>Weit</strong><span>mehr vom Ort</span></button>
+    </div>
     <span class="hk-kopf">Farbe</span>
     <div class="hk-reihe hk-farben" role="group" aria-label="Farbe"></div>
   </div>
@@ -50,6 +56,9 @@
     <label>Namen *<input type="text" data-k="namen" name="properties[Namen]" form="{{ f }}" maxlength="28" placeholder="z. B. Anna &amp; Jonas" ><small class="hk-zaehler"></small></label>
     <label>Datum oder Zeile darunter<input type="text" data-k="zeile" name="properties[Zeile]" form="{{ f }}" maxlength="40" placeholder="z. B. Seit dem 14. Juni 2024" ><small class="hk-zaehler"></small></label>
     <p class="hk-status" role="status"></p>
+    <button type="button" class="hk-link" data-hauswahl hidden>Falsches Haus markiert? Tippe dein Haus an</button>
+    <input type="hidden" class="hk-weite" name="properties[Ausschnitt]" form="{{ f }}" disabled>
+    <input type="hidden" class="hk-haus" name="properties[_Haus]" form="{{ f }}" disabled>
     <input type="hidden" class="hk-motiv" name="properties[Motiv]" value="Stadtplan" form="{{ f }}" disabled>
     <div class="hk-trotzdem" hidden>
       <label><input type="checkbox"> Die Adresse stimmt, trotzdem bestellen. Wir prüfen die Karte vor dem Druck.</label>
@@ -80,6 +89,8 @@
   .hk-zaehler:empty, .hk-trotzdem[hidden] { display: none; }
   .hk-trotzdem label { display: flex; gap: 10px; align-items: flex-start; font-size: .85rem; }
   .hk-trotzdem input { width: 20px; height: 20px; flex: none; }
+  .hk-link { justify-self: start; min-height: 44px; padding: 0; font: inherit; font-size: .9rem; color: inherit; text-decoration: underline; background: none; border: 0; cursor: pointer; }
+  .hk-link[hidden] { display: none; }
   .hk-status:empty { display: none; }
   .hk-status { padding: 10px 12px; border-radius: 8px; background: #0000000d; }
 
@@ -113,6 +124,7 @@
   .hk-lupe::backdrop { background: #000a; }
   .hk-lupe img { display: block; margin: 0 auto; width: auto; height: auto; max-width: 96%; max-height: calc(94vh - 76px); object-fit: contain; cursor: zoom-in; box-shadow: 0 12px 40px #0004; }
   .hk-lupe.hk-nah img { width: 1600px; height: auto; max-width: none; max-height: none; cursor: zoom-out; }
+  .hk-lupe.hk-waehlen img { cursor: crosshair; }
   .hk-lupe button { position: sticky; top: 12px; left: 12px; display: block; min-height: 44px; margin: 12px; padding: 8px 18px; border-radius: 999px; border: 1px solid #222; background: #fff; color: #111; z-index: 1; }
   /* Express-Kauf wuerde die Pflichtfelder und den Variantenwechsel ueberspringen */
   .shopify-section:has(.hk-konf .hk-eigen:not([hidden])) .shopify-payment-button,
@@ -128,7 +140,7 @@
   {{ block.settings.zierschrift | font_face: font_display: 'swap' }}
 </style>
 <script src="{{ 'hk-konfigurator.js' | asset_url }}" defer
-  data-wort="{{ block.settings.wortschrift.family }}" data-wand="{{ 'hk-wand.jpg' | asset_url }}" data-beispiel="{{ 'hk-beispiel.json' | asset_url }}" data-schrift="{{ block.settings.schrift.family }}" data-zier="{{ block.settings.zierschrift.family }}"></script>
+  data-wort="{{ block.settings.wortschrift.family }}" data-wand="{{ 'hk-wand.jpg' | asset_url }}" data-beispiel="{% if product.tags contains 'Berlin' %}{{ 'hk-beispiel-berlin.json' | asset_url }}{% elsif product.tags contains 'Köln' %}{{ 'hk-beispiel-koeln.json' | asset_url }}{% elsif product.tags contains 'München' %}{{ 'hk-beispiel-muenchen.json' | asset_url }}{% elsif product.tags contains 'Leipzig' %}{{ 'hk-beispiel-leipzig.json' | asset_url }}{% else %}{{ 'hk-beispiel.json' | asset_url }}{% endif %}" data-schrift="{{ block.settings.schrift.family }}" data-zier="{{ block.settings.zierschrift.family }}"></script>
 {%- endif -%}
 
 {% schema %}

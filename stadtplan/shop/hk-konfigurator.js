@@ -22,11 +22,13 @@
     path: [1.5, .5], track: [2.5, .7], steps: [1.6, .5] };
   const NEBEN = ['cycleway', 'footway', 'path', 'track', 'steps'];
   const BENANNT = ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'living_street', 'pedestrian'];
-  const RADIUS = 400;
+  // Kartenausschnitt: halbe Breite des Kartenfelds in Metern
+  const RADIEN = { Nah: 250, Mittel: 400, Weit: 600 };
+  const radius = (o) => RADIEN[o.ausschnitt] || RADIEN.Mittel;
   // Zustand lebt ausserhalb des DOM: beim Groessenwechsel baut das Theme die Produktdetails neu auf.
   const z = { modus: 'eigen', farbe: 'Salbei', ansicht: 'poster', felder: {}, karte: null, beispiel: null,
     status: '', laedt: false, gesucht: '', marke: '', kacheln: '',
-    unbekannt: false, trotzdem: false, motiv: null };
+    unbekannt: false, trotzdem: false, motiv: null, haus: '' };
   try { z.felder = JSON.parse(sessionStorage.getItem('hk-felder')) || {}; } catch (e) { /* ohne Speicher */ }
   const PFLICHT_MUSTER = [/\s\d+\s*[a-zA-Z]?$/, /^\d{5}\s+\S.+$/];
   let rahmen = null, zeitgeber = 0;
@@ -108,7 +110,7 @@
     const karte = z.karte || z.beispiel;
     if (!karte) return;
     const f = z.felder;
-    const marke = [v.farbe, v.groesse, motiv(b), f.titel, f.namen, f.zeile, karte.nr, z.ansicht].join('|');
+    const marke = [v.farbe, v.groesse, motiv(b), f.ausschnitt, f.titel, f.namen, f.zeile, karte.nr, z.ansicht].join('|');
     if (marke === z.marke) return;
     z.marke = marke;
     const [breit, hoch] = v.groesse.match(/\d+/g).map(Number);
@@ -143,6 +145,15 @@
     const feld = b.querySelector('.hk-motiv');
     feld.value = art;
     feld.disabled = !eigen;
+    const ausschnitt = z.felder.ausschnitt || 'Mittel';
+    for (const k of b.querySelectorAll('[data-ausschnitt]')) k.setAttribute('aria-pressed', k.dataset.ausschnitt === ausschnitt);
+    const weite = b.querySelector('.hk-weite');
+    weite.value = ausschnitt;
+    weite.disabled = !eigen;
+    const haus = b.querySelector('.hk-haus');
+    haus.value = z.haus;
+    haus.disabled = !(eigen && z.haus && art === 'Stadtplan');
+    b.querySelector('[data-hauswahl]').hidden = !(eigen && z.karte && art === 'Stadtplan');
     const status = b.querySelector('.hk-status');
     if (status.textContent !== z.status) status.textContent = z.status;
     const trotzdem = b.querySelector('.hk-trotzdem');
@@ -170,6 +181,7 @@
     z.laedt = true;
     z.karte = null;
     z.unbekannt = z.trotzdem = false;
+    z.haus = '';
     z.status = 'Deine Karte wird gezeichnet …';
     abgleichen();
     try {
@@ -207,7 +219,7 @@
 
   async function laden(felder) {
     const { lat, lon, ort } = await suchen(felder);
-    const mLat = 111320, mLon = 111320 * Math.cos(lat * Math.PI / 180), halb = RADIUS * 1.4;
+    const mLat = 111320, mLon = 111320 * Math.cos(lat * Math.PI / 180), halb = RADIEN.Weit * 1.25;
     const bb = [lat - halb / mLat, lon - halb / mLon, lat + halb / mLat, lon + halb / mLon].map((v) => v.toFixed(5)).join(',');
     const teile = [
       `way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|pedestrian|service|cycleway|footway|path|track|steps)(_link)?$"](${bb});`,
@@ -355,7 +367,6 @@
     'Salbei': ['#E6EADB', '#2F3D2B', '#B5654A'] };
   const RANG = { motorway: 0, trunk: 0, primary: 0, secondary: 1, tertiary: 1, unclassified: 2, residential: 2,
     living_street: 2, pedestrian: 2, service: 3, footway: 3 };
-  const BREITE_M = 900;
 
   // Strassenstuecke zu moeglichst langen Zuegen verbinden (an Kreuzungen geradeaus weiter)
   function ketten(linien) {
@@ -403,11 +414,30 @@
     return best;
   }
 
+  const mitteVon = (ring) => [0, 1].map((i) => ring.slice(0, -1).reduce((a, p) => a + p[i], 0) / (ring.length - 1));
+  // Gebaeude, in dem der Punkt liegt, sonst das naechste im Umkreis von 30 m
+  function hausBei(k, pt) {
+    const drin = (ring) => ring.reduce((innen, a, i) => {
+      const b = ring[(i || ring.length) - 1];
+      return (a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0] ? !innen : innen;
+    }, false);
+    const treffer = k.haeuser.find((h) => drin(h[0]));
+    if (treffer) return treffer;
+    const weit = (h) => { const m = mitteVon(h[0]); return Math.hypot(m[0] - pt[0], m[1] - pt[1]); };
+    const nah = k.haeuser.reduce((best, h) => (weit(h) < weit(best) ? h : best));
+    return weit(nah) < 30 ? nah : null;
+  }
+
+  function hausSetzen(k, ring) {
+    k.haus = ring;
+    k.nr = Date.now();
+  }
+
   function zeichnenSchrift(c, k, o, H) {
     const [bg, tinte, akzent] = WORT_FARBEN[o.farbe] || WORT_FARBEN.Salbei;
     c.fillStyle = bg;
     c.fillRect(0, 0, 500, H);
-    const r = { x: 26, y: 26, w: 448, h: H - 176 }, s = r.w / BREITE_M;
+    const r = { x: 26, y: 26, w: 448, h: H - 176 }, s = r.w / (2.1 * radius(o));
     const xy = (p) => [r.x + r.w / 2 + p[0] * s, r.y + r.h / 2 - p[1] * s];
     const held = eigeneStrasse(k, o.adresse);
     const gruppen = new Map();
@@ -546,7 +576,8 @@
     if (o.motiv === 'Schriftkarte') return zeichnenSchrift(c, k, o, H);
     c.fillStyle = st.bg;
     c.fillRect(0, 0, W, H);
-    const r = { x: 30, y: 30, w: 440, h: H - 184 }, s = r.w / (2 * RADIUS);
+    const r = { x: 30, y: 30, w: 440, h: H - 184 }, s = r.w / (2 * radius(o));
+    bild.hkGeo = { r, s, H };
     const xy = (p) => [r.x + r.w / 2 + p[0] * s, r.y + r.h / 2 - p[1] * s];
     const pfad = (pts) => pts.forEach((p, i) => (i ? c.lineTo(...xy(p)) : c.moveTo(...xy(p))));
     const flaechen = (liste, farbe) => {
@@ -628,7 +659,7 @@
     zeile('Kartendaten © OpenStreetMap-Mitwirkende', H - 9, SCHRIFT, 5, 400, 0, st.zart);
   }
 
-  function lupe() {
+  function lupe(waehlen) {
     const d = document.createElement('dialog');
     d.className = 'hk-lupe';
     const img = new Image();
@@ -636,19 +667,34 @@
     img.alt = 'Vergrößerte Vorschau';
     img.onclick = (e) => {
       const x = e.offsetX / img.clientWidth, y = e.offsetY / img.clientHeight;
+      if (waehlen) {
+        const { r, s: m, H } = rahmen.querySelector('canvas').hkGeo;
+        const haus = hausBei(z.karte, [(x * 500 - r.x - r.w / 2) / m, (r.y + r.h / 2 - y * H) / m]);
+        if (!haus) return;
+        hausSetzen(z.karte, haus);
+        const mitte = mitteVon(haus[0]);
+        z.haus = `${(z.karte.lat + mitte[1] / 111320).toFixed(6)},${(z.karte.lon + mitte[0] / (111320 * Math.cos(z.karte.lat * Math.PI / 180))).toFixed(6)}`;
+        d.close();
+        abgleichen();
+        return;
+      }
       if (d.classList.toggle('hk-nah')) d.scrollTo(x * img.clientWidth - d.clientWidth / 2, y * img.clientHeight - d.clientHeight / 2);
     };
     const zu = document.createElement('button');
     zu.type = 'button';
-    zu.textContent = 'Schließen ✕';
+    zu.textContent = waehlen ? 'Tippe auf dein Haus · Abbrechen ✕' : 'Schließen ✕';
     zu.onclick = () => d.close();
     d.append(zu, img);
     d.onclose = () => d.remove();
     document.body.append(d);
     d.showModal();
+    if (waehlen) {
+      d.classList.add('hk-nah', 'hk-waehlen');
+      img.decode().then(() => d.scrollTo((img.clientWidth - d.clientWidth) / 2, img.clientHeight * .4 - d.clientHeight / 2));
+    }
   }
 
-  window.hkPoster = { laden, zeichnen, fonts: () => Promise.all([
+  window.hkPoster = { laden, zeichnen, hausBei, hausSetzen, fonts: () => Promise.all([
     document.fonts.load(`400 20px "${SCHRIFT}"`), document.fonts.load(`700 20px "${SCHRIFT}"`), document.fonts.load(`600 20px "${ZIER}"`),
     document.fonts.load(`400 20px "${WORT}"`), document.fonts.load(`700 20px "${WORT}"`)]) };
 
@@ -661,6 +707,7 @@
       z.karte = null;
       z.status = '';
       z.unbekannt = z.trotzdem = false;
+      z.haus = '';
       clearTimeout(zeitgeber);
       zeitgeber = setTimeout(karteHolen, 1500);
     }
@@ -684,12 +731,18 @@
     const k = e.target.closest?.('.hk-konf button, .hk-vorschau button, .hk-vorschau canvas');
     const b = box();
     if (!k || !b) return;
+    if (k.closest('.hk-lupe')) return;
     if (k.matches('[data-lupe], .hk-vorschau canvas')) return lupe();
     const kachel = k.closest('button');
     if (!kachel) return;
     const d = kachel.dataset;
     if (d.modus) z.modus = d.modus;
     if (d.motivwahl) z.motiv = d.motivwahl;
+    if (d.ausschnitt) {
+      z.felder.ausschnitt = d.ausschnitt;
+      try { sessionStorage.setItem('hk-felder', JSON.stringify(z.felder)); } catch (err) { /* ohne Speicher */ }
+    }
+    if ('hauswahl' in d) { z.ansicht = 'poster'; abgleichen(); return lupe(true); }
     if (d.ansicht) z.ansicht = d.ansicht;
     if (d.farbe) { if (istZuhause(b)) themaWaehlen(b, d.farbe); else z.farbe = d.farbe; }
     if (d.groesse) themaWaehlen(b, d.groesse);
