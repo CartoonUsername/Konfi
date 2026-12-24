@@ -1,0 +1,42 @@
+{
+ "titel": "Linden-Nord",
+ "untertitel": "Hannover",
+ "stil": "tinte",
+ "format": "70x100",
+ "layout": "rahmen",
+ "mitte": [
+  52.374180349999996,
+  9.706987900000001
+ ],
+ "radius_m": 754.2984757115041,
+ "strassennamen_gesetzt": 130,
+ "fakten": {
+  "flaeche_km2": 0.96,
+  "strassen": 57,
+  "strassen_km": 16.6,
+  "laengste_strasse": "Limmerstraße",
+  "laengste_strasse_km": 1.47,
+  "gruen_prozent": 17.3,
+  "wasser_prozent": 4.4,
+  "strassen_mit_bekanntem_namensgeber": 48
+ },
+ "geschichten": [
+  {
+   "strasse": "Almstadtweg",
+   "text": "Erna Almstadt (1894–1990), deutsche Arbeiterin und KPD-Mitglied",
+   "mensch": true
+  },
+  {
+   "strasse": "Wittekindstraße",
+   "text": "Widekind I. (1100–1136), Graf von Schwalenberg und Stammvater der Fürsten von Waldeck",
+   "mensch": true
+  },
+  {
+   "strasse": "Wilhelm-Bluhm-Straße",
+   "text": "Wilhelm Bluhm (1898–1942), deutscher Widerstandskämpfer der Sozialistischen Front im…",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

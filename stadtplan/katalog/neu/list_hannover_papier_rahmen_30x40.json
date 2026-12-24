@@ -1,0 +1,42 @@
+{
+ "titel": "List",
+ "untertitel": "Hannover",
+ "stil": "papier",
+ "format": "30x40",
+ "layout": "rahmen",
+ "mitte": [
+  52.394460550000005,
+  9.763446550000001
+ ],
+ "radius_m": 2143.119986815648,
+ "strassennamen_gesetzt": 97,
+ "fakten": {
+  "flaeche_km2": 4.95,
+  "strassen": 207,
+  "strassen_km": 62.9,
+  "laengste_strasse": "Podbielskistraße",
+  "laengste_strasse_km": 5.41,
+  "gruen_prozent": 24.0,
+  "wasser_prozent": 1.6,
+  "strassen_mit_bekanntem_namensgeber": 184
+ },
+ "geschichten": [
+  {
+   "strasse": "Podbielskistraße",
+   "text": "Victor von Podbielski (1844–1916), deutscher Militär, zuletzt Generalleutnant und Politiker, MdR",
+   "mensch": true
+  },
+  {
+   "strasse": "Walderseestraße",
+   "text": "Alfred von Waldersee (1832–1904), preußischer Generalfeldmarschall",
+   "mensch": true
+  },
+  {
+   "strasse": "Constantinstraße",
+   "text": "Angely Constantin (1854–1916), Gründer einer Zigarettenfabrik in Hannover",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

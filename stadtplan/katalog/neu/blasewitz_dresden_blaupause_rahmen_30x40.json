@@ -1,0 +1,42 @@
+{
+ "titel": "Blasewitz",
+ "untertitel": "Dresden",
+ "stil": "blaupause",
+ "format": "30x40",
+ "layout": "rahmen",
+ "mitte": [
+  51.04997209999999,
+  13.8027404
+ ],
+ "radius_m": 1804.410407860382,
+ "strassennamen_gesetzt": 118,
+ "fakten": {
+  "flaeche_km2": 2.81,
+  "strassen": 68,
+  "strassen_km": 26.1,
+  "laengste_strasse": "Goetheallee",
+  "laengste_strasse_km": 1.4,
+  "gruen_prozent": 28.0,
+  "wasser_prozent": 7.9,
+  "strassen_mit_bekanntem_namensgeber": 32
+ },
+ "geschichten": [
+  {
+   "strasse": "Käthe-Kollwitz-Ufer",
+   "text": "Käthe Kollwitz (1867–1945), deutsche Künstlerin",
+   "mensch": true
+  },
+  {
+   "strasse": "Fetscherstraße",
+   "text": "Rainer Fetscher (1895–1945), österreichisch-deutscher Mediziner",
+   "mensch": true
+  },
+  {
+   "strasse": "Schillerstraße",
+   "text": "Friedrich Schiller (1759–1805), deutscher Dichter, Philosoph und Historiker",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}
