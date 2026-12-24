@@ -125,6 +125,7 @@
   .hk-lupe img { display: block; margin: 0 auto; width: auto; height: auto; max-width: 96%; max-height: calc(94vh - 76px); object-fit: contain; cursor: zoom-in; box-shadow: 0 12px 40px #0004; }
   .hk-lupe.hk-nah img { width: 1600px; height: auto; max-width: none; max-height: none; cursor: zoom-out; }
   .hk-lupe.hk-waehlen img { cursor: crosshair; }
+  @media (max-width: 749px) { .hk-lupe.hk-nah.hk-waehlen img { width: 950px; } .hk-lupe button { max-width: calc(100% - 24px); } }
   .hk-lupe button { position: sticky; top: 12px; left: 12px; display: block; min-height: 44px; margin: 12px; padding: 8px 18px; border-radius: 999px; border: 1px solid #222; background: #fff; color: #111; z-index: 1; }
   /* Express-Kauf wuerde die Pflichtfelder und den Variantenwechsel ueberspringen */
   .shopify-section:has(.hk-konf .hk-eigen:not([hidden])) .shopify-payment-button,

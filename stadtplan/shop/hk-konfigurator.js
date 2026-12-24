@@ -670,7 +670,7 @@
       if (waehlen) {
         const { r, s: m, H } = rahmen.querySelector('canvas').hkGeo;
         const haus = hausBei(z.karte, [(x * 500 - r.x - r.w / 2) / m, (r.y + r.h / 2 - y * H) / m]);
-        if (!haus) return;
+        if (!haus) { zu.textContent = 'Dort steht kein Haus, tippe auf ein Gebäude · Abbrechen ✕'; return; }
         hausSetzen(z.karte, haus);
         const mitte = mitteVon(haus[0]);
         z.haus = `${(z.karte.lat + mitte[1] / 111320).toFixed(6)},${(z.karte.lon + mitte[0] / (111320 * Math.cos(z.karte.lat * Math.PI / 180))).toFixed(6)}`;
