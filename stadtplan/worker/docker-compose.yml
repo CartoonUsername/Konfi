@@ -8,6 +8,24 @@ services:
       - ../..:/repo:ro
       - www:/www
     restart: unless-stopped
+  # Adress-Poster-Bestellungen an Gelato, braucht die Datei .env (siehe README)
+  bestellungen:
+    image: mcr.microsoft.com/playwright:v1.63.0-noble
+    command: sh -c "[ -d /app/node_modules/playwright ] || npm install --prefix /app playwright@1.63.0; exec node /repo/stadtplan/worker/bestellungen.js"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_PATH: /app/node_modules
+      ZIEL: /www
+      STAND: /stand/bestellungen.json
+    volumes:
+      - ../..:/repo:ro
+      - www:/www
+      - stand:/stand
+      - app:/app
+    shm_size: 1gb
+    restart: unless-stopped
   web:
     image: caddy:2-alpine
     command: caddy file-server --domain pins.mellivo.de --root /www
@@ -19,3 +37,5 @@ services:
 volumes:
   www:
   caddy:
+  stand:
+  app:

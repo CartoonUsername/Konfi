@@ -15,3 +15,28 @@ Pinterest holt sie sich selbst ("Pins automatisch erstellen" per RSS-Feed).
 
 Neue Bilder holen: `git pull` im Ordner `Konfi` (oder als Cronjob).
 Videos sind nicht im Feed, nur Bilder.
+
+## Bestell-Worker (bestellungen.js)
+
+Holt alle 5 Minuten bezahlte Adress-Poster-Bestellungen, zeichnet die Druckdatei und legt sie bei Gelato an.
+Ohne `AUTO=1` nur als **Entwurf**, den du in Gelato bestätigst. Sperrt Shopify die Lieferadresse, steht im
+Entwurf "ADRESSE AENDERN" und deine eigene Anschrift. Druckdateien werden nach 30 Tagen gelöscht.
+
+1. Shopify: unter dev.shopify.com eine App anlegen, Scope `read_orders`, Zugriff auf geschützte Kundendaten
+   (Name, Adresse) anfragen, im Shop installieren, Client-ID und Client-Secret kopieren.
+2. Gelato: unter Developer > API Keys einen Schlüssel erzeugen.
+3. Auf dem VPS in `Konfi/stadtplan/worker` die Datei `.env` anlegen (nie ins Repo, nie in einen Chat):
+
+       SHOP=pwq8ar-q0.myshopify.com
+       CLIENT_ID=
+       CLIENT_SECRET=
+       GELATO_KEY=
+       EMAIL=
+       ERSATZ_STRASSE=
+       ERSATZ_PLZ=
+       ERSATZ_ORT=
+       AUTO=0
+
+4. `docker compose up -d`, dann `docker compose logs -f bestellungen`. Dort steht "Shopify: ok" und "Gelato: ok".
+
+Versandnummern gehen noch nicht automatisch an Shopify zurück.

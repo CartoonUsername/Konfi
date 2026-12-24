@@ -1,0 +1,196 @@
+#!/usr/bin/env node
+// Neue Zuhause-Poster-Bestellung in Shopify -> Druckdatei -> Auftrag bei Gelato. Laeuft alle 5 Minuten.
+// node bestellungen.js          Dauerbetrieb
+// node bestellungen.js --einmal ein Durchlauf
+// node bestellungen.js --check  prueft die Zugaenge, legt nichts an
+// Zugangsdaten stehen nur in der Datei .env auf dem Server, nie im Repo.
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { execFile } = require('child_process');
+
+const env = process.env;
+const SHOP_URL = env.SHOP_URL || `https://${env.SHOP}`; // z. B. SHOP=xxxx.myshopify.com
+const GELATO_URL = env.GELATO_URL || 'https://order.gelatoapis.com';
+const DATEI_URL = (env.DATEI_URL || 'https://pins.mellivo.de').replace(/\/$/, '');
+const WWW = path.join(env.ZIEL || path.join(__dirname, 'www'), 'druck');
+const STAND = env.STAND || path.join(__dirname, 'stand', 'bestellungen.json');
+const AUTO = env.AUTO === '1'; // 1 = Gelato druckt ohne Rueckfrage, sonst Entwurf zum Bestaetigen
+const TAGE = 30; // so lange bleiben Druckdateien abrufbar
+
+const PRODUKT = {
+  30: 'flat_300x400-mm-12x16-inch_200-gsm-80lb-uncoated_4-0_ver',
+  50: 'flat_500x700-mm-20x28-inch_200-gsm-80lb-uncoated_4-0_ver',
+  70: 'flat_700x1000-mm-28x40-inch_200-gsm-80lb-uncoated_4-0_ver',
+};
+
+const log = (...a) => console.log(new Date().toISOString().slice(0, 19), ...a);
+
+async function json(url, optionen) {
+  const r = await fetch(url, { ...optionen, signal: AbortSignal.timeout(60000) });
+  const text = await r.text();
+  if (!r.ok) throw new Error(`${new URL(url).host} antwortet ${r.status}: ${text.slice(0, 300)}`);
+  return JSON.parse(text);
+}
+
+let token = { wert: '', bis: 0 };
+async function shopify(query, variables) {
+  if (Date.now() > token.bis) {
+    const t = await json(`${SHOP_URL}/admin/oauth/access_token`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ grant_type: 'client_credentials', client_id: env.CLIENT_ID, client_secret: env.CLIENT_SECRET }),
+    });
+    token = { wert: t.access_token, bis: Date.now() + (t.expires_in - 600) * 1000 };
+  }
+  return json(`${SHOP_URL}/admin/api/${env.API_VERSION || '2026-10'}/graphql.json`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Shopify-Access-Token': token.wert },
+    body: JSON.stringify({ query, variables }),
+  });
+}
+
+const abfrage = (mitAdresse) => `query($q: String!, $nach: String) { orders(first: 50, after: $nach, query: $q, sortKey: CREATED_AT) {
+  pageInfo { hasNextPage endCursor }
+  nodes { id name test cancelledAt displayFinancialStatus
+    ${mitAdresse ? 'shippingAddress { firstName lastName address1 address2 zip city countryCodeV2 }' : ''}
+    lineItems(first: 50) { nodes { id currentQuantity variantTitle customAttributes { key value } } } } } }`;
+
+// Im Basic-Tarif kann Shopify die Lieferadresse sperren; dann ohne sie abfragen
+let adresseLesbar = true;
+async function bestellungen(q) {
+  const alle = [];
+  let nach = null;
+  for (;;) {
+    let a = await shopify(abfrage(adresseLesbar), { q, nach });
+    if (a.errors && adresseLesbar && /shippingAddress|ACCESS_DENIED|protected|not approved/i.test(JSON.stringify(a.errors))) {
+      adresseLesbar = false;
+      a = await shopify(abfrage(false), { q, nach });
+    }
+    if (!a.data?.orders) throw new Error('Shopify: ' + JSON.stringify(a.errors).slice(0, 300));
+    alle.push(...a.data.orders.nodes);
+    if (!a.data.orders.pageInfo.hasNextPage) return alle;
+    nach = a.data.orders.pageInfo.endCursor;
+  }
+}
+
+const eigenschaften = (p) => Object.fromEntries(p.customAttributes.map((a) => [a.key, a.value || '']));
+
+function zeichnen(p, datei) {
+  const e = eigenschaften(p);
+  const [farbe, groesse] = p.variantTitle.split(' / ');
+  const werte = {
+    adresse: e.Adresse, ort: e['PLZ Ort'], namen: e.Namen, zeile: e.Zeile, titel: e.Titel, motiv: e.Motiv,
+    ausschnitt: e.Ausschnitt, form: e.Form, symbol: e.Symbol, haus: e._Haus, farbe, groesse, out: datei,
+  };
+  const args = [path.join(__dirname, '..', 'generator', 'drucken.js')];
+  for (const [k, v] of Object.entries(werte)) if (v) args.push('--' + k, v);
+  return new Promise((ja, nein) => execFile(process.execPath, args, { timeout: 300000 },
+    (fehler, aus, err) => fehler ? nein(new Error(err.trim() || fehler.message)) : ja(aus)));
+}
+
+const gelato = (weg, daten) => json(GELATO_URL + weg, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', 'X-API-KEY': env.GELATO_KEY },
+  body: JSON.stringify(daten),
+});
+
+// Ohne lesbare Kundenadresse steht die eigene Adresse drin: ein versehentlich bestaetigter Entwurf geht dann an dich
+function empfaenger(o) {
+  const a = o.shippingAddress;
+  const email = env.EMAIL;
+  if (a?.address1 && a.zip && a.city) {
+    return { echt: true, adresse: {
+      firstName: a.firstName || '-', lastName: a.lastName || '-', addressLine1: a.address1, addressLine2: a.address2 || '',
+      city: a.city, postCode: a.zip, country: a.countryCodeV2, email,
+    } };
+  }
+  return { echt: false, adresse: {
+    firstName: 'ADRESSE AENDERN', lastName: `Shopify ${o.name}`, addressLine1: env.ERSATZ_STRASSE,
+    city: env.ERSATZ_ORT, postCode: env.ERSATZ_PLZ, country: 'DE', email,
+  } };
+}
+
+async function bearbeiten(o, posten) {
+  const referenz = 'mellivo-' + o.name.replace(/\W/g, '');
+  // Nie zweimal drucken: gibt es den Auftrag bei Gelato schon?
+  const da = await gelato('/v4/orders:search', { orderReferenceIds: [referenz], orderTypes: ['order', 'draft'] });
+  if (da.orders?.length) return { gelato: da.orders[0].id, hinweis: 'war schon bei Gelato' };
+
+  fs.mkdirSync(WWW, { recursive: true });
+  const items = [];
+  let pruefen = false;
+  for (const p of posten) {
+    const name = crypto.randomBytes(24).toString('hex') + '.jpg';
+    const ausgabe = await zeichnen(p, path.join(WWW, name));
+    if (ausgabe.includes('ACHTUNG') || '_Adresse prüfen' in eigenschaften(p)) pruefen = true;
+    const breite = Number(p.variantTitle.split(' / ')[1].match(/\d+/)[0]);
+    if (!PRODUKT[breite]) throw new Error('Unbekannte Groesse: ' + p.variantTitle);
+    items.push({
+      itemReferenceId: p.id.split('/').pop(), productUid: PRODUKT[breite], quantity: p.currentQuantity,
+      files: [{ type: 'default', url: `${DATEI_URL}/druck/${name}` }],
+    });
+  }
+  const { echt, adresse } = empfaenger(o);
+  const direkt = AUTO && echt && !pruefen;
+  const antwort = await gelato('/v4/orders', {
+    orderType: direkt ? 'order' : 'draft', orderReferenceId: referenz, customerReferenceId: referenz,
+    currency: 'EUR', items, shippingAddress: adresse,
+  });
+  const hinweis = direkt ? 'geht in den Druck'
+    : !echt ? 'ENTWURF: in Gelato die Kundenadresse aus Shopify eintragen und bestätigen'
+      : pruefen ? 'ENTWURF: Adresse auf der Karte prüfen, dann bestätigen' : 'ENTWURF: in Gelato bestätigen';
+  return { gelato: antwort.id, hinweis, dateien: items.map((i) => i.files[0].url) };
+}
+
+function aufraeumen() {
+  if (!fs.existsSync(WWW)) return;
+  for (const f of fs.readdirSync(WWW)) {
+    const weg = path.join(WWW, f);
+    if (Date.now() - fs.statSync(weg).mtimeMs > TAGE * 864e5) fs.unlinkSync(weg);
+  }
+}
+
+async function durchlauf() {
+  const stand = fs.existsSync(STAND) ? JSON.parse(fs.readFileSync(STAND)) : { seit: new Date().toISOString().slice(0, 10), fertig: {} };
+  const speichern = () => {
+    fs.mkdirSync(path.dirname(STAND), { recursive: true });
+    fs.writeFileSync(STAND + '.neu', JSON.stringify(stand, null, 1));
+    fs.renameSync(STAND + '.neu', STAND);
+  };
+  speichern();
+  for (const o of await bestellungen(`financial_status:paid AND created_at:>=${stand.seit}`)) {
+    if (stand.fertig[o.id] || o.cancelledAt || o.displayFinancialStatus !== 'PAID' || (o.test && env.TESTS !== '1')) continue;
+    const posten = o.lineItems.nodes.filter((p) => p.currentQuantity > 0 && eigenschaften(p).Adresse && eigenschaften(p)['PLZ Ort']);
+    if (!posten.length) continue;
+    try {
+      const ergebnis = await bearbeiten(o, posten);
+      stand.fertig[o.id] = { name: o.name, ...ergebnis };
+      speichern();
+      log(o.name, ergebnis.hinweis);
+    } catch (e) {
+      log(o.name, 'FEHLER, neuer Versuch folgt:', e.message);
+    }
+  }
+  aufraeumen();
+}
+
+async function pruefen() {
+  const fehlt = ['CLIENT_ID', 'CLIENT_SECRET', 'GELATO_KEY', 'EMAIL', 'ERSATZ_STRASSE', 'ERSATZ_PLZ', 'ERSATZ_ORT']
+    .concat(env.SHOP_URL ? [] : ['SHOP']).filter((n) => !env[n]);
+  if (fehlt.length) throw new Error('In .env fehlt: ' + fehlt.join(', '));
+  await bestellungen('financial_status:paid');
+  log('Shopify: ok, Lieferadresse', adresseLesbar ? 'lesbar' : 'gesperrt (du trägst sie in Gelato selbst ein)');
+  await gelato('/v4/orders:search', { limit: 1 });
+  log('Gelato: ok');
+}
+
+(async () => {
+  if (process.argv.includes('--check')) return pruefen();
+  await pruefen();
+  for (;;) {
+    await durchlauf().catch((e) => log('FEHLER:', e.message));
+    if (process.argv.includes('--einmal')) return;
+    await new Promise((r) => setTimeout(r, 5 * 60000));
+  }
+})().catch((e) => { log(e.message); process.exit(1); });
