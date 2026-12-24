@@ -107,10 +107,10 @@
   .hk-hinweis[hidden] { display: none; }
   .hk-hinweis.hk-laedt::before { content: ""; width: 26px; height: 26px; border: 3px solid #0002; border-top-color: #161616; border-radius: 50%; animation: hk-dreh .8s linear infinite; }
   @keyframes hk-dreh { to { transform: rotate(1turn); } }
-  /* Raumfoto: Bildbreite entspricht 365 cm, Sofalehne bei 63,7 % der Hoehe, Poster 25 cm darueber */
+  /* Raumfoto auf 160 % herangeholt: die Buehne zeigt 228 cm, Sofalehne bei 58cqw von oben, Poster 25 cm darueber */
   .hk-vorschau[data-ansicht="wand"] .hk-buehne { display: block; width: min(100%, 96vh); height: auto; aspect-ratio: 4 / 3; container-type: inline-size; border-radius: 12px; overflow: hidden; }
-  .hk-vorschau[data-ansicht="wand"] .hk-raum { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hk-vorschau[data-ansicht="wand"] canvas { position: absolute; left: 50%; bottom: 45.4%; transform: translateX(-50%); width: calc(var(--breit, 30) / 365 * 100cqw); box-shadow: 1px 2px 3px #0003, 6px 10px 22px #4a3f3040; filter: brightness(.97); }
+  .hk-vorschau[data-ansicht="wand"] .hk-raum { display: block; position: absolute; left: -30cqw; top: -18.4cqw; width: 160cqw; height: 120cqw; max-width: none; }
+  .hk-vorschau[data-ansicht="wand"] canvas { position: absolute; left: 50%; bottom: 27.96cqw; transform: translateX(-50%); width: calc(var(--breit, 30) / 228 * 100cqw); box-shadow: 1px 2px 3px #0003, 6px 10px 22px #4a3f3040; filter: brightness(.97); }
   .hk-vorschau p { margin: 0; font-size: .8rem; text-align: center; }
   @media (max-width: 749px) {
     .hk-vorschau { top: 62px; z-index: 3; padding: 6px; gap: 4px; border-radius: 12px; }
