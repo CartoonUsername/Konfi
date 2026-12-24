@@ -7,7 +7,7 @@
       <p class="hk-lead">{{ s.lead }}</p>
       <div class="hk-btns"><a class="hk-btn" href="{{ s.link1 }}">{{ s.button1 }}</a><a class="hk-btn hk-btn-2" href="{{ s.link2 }}">{{ s.button2 }}</a></div>
     </div>
-    <div class="hk-hero-img"><img src="{{ s.hero | image_url: width: 1600 }}" alt="Poster von Ehrenfeld im Wohnzimmer" fetchpriority="high"></div>
+    <div class="hk-hero-img">{{ s.hero | image_url: width: 2400 | image_tag: widths: "600,900,1200,1600,2000,2400", sizes: "100vw", fetchpriority: "high", alt: "Herzförmiges Poster mit Stadtplan über einer Kommode" }}</div>
   </div>
 
   <ul class="hk-trust">
@@ -18,7 +18,7 @@
     <h2>{{ s.cat_title }}</h2>
     <div class="hk-cats">
       {%- for b in section.blocks -%}{%- if b.type == 'category' -%}
-      <a class="hk-cat" href="{{ b.settings.link }}" {{ b.shopify_attributes }}><img src="{{ b.settings.image | image_url: width: 1000 }}" alt="{{ b.settings.title }}" loading="lazy"><span class="hk-cat-t">{{ b.settings.title }}</span><span>{{ b.settings.text }}</span></a>
+      <a class="hk-cat" href="{{ b.settings.link }}" {{ b.shopify_attributes }}>{{ b.settings.image | image_url: width: 1600 | image_tag: widths: "600,900,1200,1600", sizes: "(min-width: 750px) 600px, 100vw", loading: "lazy", alt: b.settings.title }}<span class="hk-cat-t">{{ b.settings.title }}</span><span>{{ b.settings.text }}</span></a>
       {%- endif -%}{%- endfor -%}
     </div>
   </div>
@@ -27,7 +27,7 @@
     <h2>{{ s.grid_title }}</h2>
     <div class="hk-grid">
       {%- for b in section.blocks -%}{%- if b.type == 'poster' -%}
-      <a class="hk-card" href="{{ b.settings.link }}" {{ b.shopify_attributes }}><img src="{{ b.settings.image | image_url: width: 800 }}" alt="{{ b.settings.title }}" loading="lazy"><strong>{{ b.settings.title }}</strong><span>{{ b.settings.text }}</span></a>
+      <a class="hk-card" href="{{ b.settings.link }}" {{ b.shopify_attributes }}>{{ b.settings.image | image_url: width: 1200 | image_tag: widths: "400,600,900,1200", sizes: "(min-width: 750px) 25vw, 50vw", loading: "lazy", alt: b.settings.title }}<strong>{{ b.settings.title }}</strong><span>{{ b.settings.text }}</span></a>
       {%- endif -%}{%- endfor -%}
     </div>
     <p class="hk-cities">{%- for b in section.blocks -%}{%- if b.type == 'city' -%}<a href="{{ b.settings.link }}" {{ b.shopify_attributes }}>{{ b.settings.title }}</a>{%- endif -%}{%- endfor -%}</p>
@@ -41,7 +41,7 @@
   </div></div>
 
   <div class="hk-story">
-    <img src="{{ s.story_image | image_url: width: 1200 }}" alt="Stadtplan-Poster über einem Schreibtisch" loading="lazy">
+    {{ s.story_image | image_url: width: 1200 | image_tag: widths: "600,900,1200", sizes: "(min-width: 750px) 50vw, 100vw", loading: "lazy", alt: "Nahaufnahme der Straßennamen auf einem Stadtplan-Poster" }}
     <div><h2>{{ s.story_title }}</h2><p>{{ s.story_text }}</p><a class="hk-btn" href="{{ s.story_link }}">{{ s.story_button }}</a></div>
   </div>
 
@@ -52,30 +52,32 @@
 </div>
 
 {% stylesheet %}
-.hk{grid-column:1/-1;width:100%;--a:#9E4A33;--s:#E9DECB;--i:#2B221E;--p:#F5EFE3;color:var(--i)}
+.hk{grid-column:1/-1;width:100%;--a:#161616;--s:#E9E7E2;--i:#161616;--p:#FFFFFF;color:var(--i)}
 .hk img{display:block;width:100%;height:100%;object-fit:cover}
 .hk h1,.hk h2{font-family:var(--font-heading--family);font-weight:600;color:var(--i);margin:0;line-height:1.05;text-wrap:balance}
 .hk h1{font-size:clamp(2.6rem,5.4vw,5rem)}
 .hk h2{font-size:clamp(2rem,3.4vw,3rem);text-align:center;margin-bottom:32px}
 .hk-wrap{max-width:1240px;margin:0 auto;padding:72px 24px}
-.hk-hero{display:grid;grid-template-columns:5fr 6fr;min-height:min(78vh,720px);background:var(--s)}
+.hk-hero{display:grid;grid-template-columns:1fr 1fr;background:var(--s)}
+.hk .hk-hero-text{align-items:center;text-align:center}.hk .hk-hero a.hk-btn{align-self:center}
+.hk-hero-img{position:relative;min-height:min(82vh,760px)}
 .hk-hero-text{display:flex;flex-direction:column;justify-content:center;gap:20px;padding:56px clamp(24px,6vw,96px)}
-.hk-hero-img{position:relative;min-height:420px}.hk-hero-img img{position:absolute;inset:0;object-position:60% 40%}
+.hk .hk-hero-img img{position:absolute;inset:0;object-position:50% 40%}
 .hk p{margin:0}
 .hk-kicker{text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;color:var(--a);font-weight:600}
 .hk-lead{font-size:1.1rem;line-height:1.6;max-width:34ch}
-.hk-btns{display:flex;flex-wrap:wrap;gap:12px}
-.hk a.hk-btn{display:inline-block;align-self:flex-start;background:var(--a);color:#F5EFE3;padding:14px 28px;border:1px solid var(--a);border-radius:2px;text-decoration:none;font-weight:600}
+.hk-btns{display:flex;flex-wrap:wrap;gap:12px}.hk .hk-hero-text .hk-btns{justify-content:center}
+.hk a.hk-btn{display:inline-block;align-self:flex-start;background:var(--a);color:#FFFFFF;padding:14px 28px;border:1px solid var(--a);border-radius:2px;text-decoration:none;font-weight:600}
 .hk a.hk-btn-2{background:transparent;color:var(--i);border-color:var(--i)}
 .hk a:focus-visible,.hk summary:focus-visible{outline:2px solid var(--a);outline-offset:3px}
 .hk-trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:24px;background:var(--i);color:var(--p);text-align:center}
 .hk-trust strong,.hk-trust span{display:block}.hk-trust span{font-size:.82rem;opacity:.8}
-.hk-cats{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.hk-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .hk a.hk-cat,.hk a.hk-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--i)}
 .hk-cat img{aspect-ratio:4/5;margin-bottom:8px}
 .hk-cat-t{font-family:var(--font-heading--family);font-size:1.9rem;font-weight:600}
 .hk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 16px}
-.hk-card img{aspect-ratio:3/4;margin-bottom:8px;transition:transform .25s}.hk-card:hover img{transform:translateY(-4px)}
+.hk-card img{aspect-ratio:4/5;margin-bottom:8px;transition:transform .25s}.hk-card:hover img{transform:translateY(-4px)}
 .hk-card span{font-size:.9rem}
 .hk p.hk-cities{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}
 .hk-cities a{border:1px solid var(--i);padding:10px 22px;border-radius:40px;text-decoration:none;color:var(--i)}
@@ -88,10 +90,10 @@
 .hk-story div{display:flex;flex-direction:column;justify-content:center;gap:24px;padding:48px clamp(24px,6vw,96px)}
 .hk .hk-story h2{color:var(--p);text-align:left;margin:0}.hk-story p{line-height:1.7}
 .hk-faq{max-width:780px}
-.hk-faq details{border-bottom:1px solid #c9bba6;padding:18px 0}.hk-faq summary{cursor:pointer;font-weight:600}.hk-faq details p{padding-top:12px;line-height:1.6}
+.hk-faq details{border-bottom:1px solid #D5DAE6;padding:18px 0}.hk-faq summary{cursor:pointer;font-weight:600}.hk-faq details p{padding-top:12px;line-height:1.6}
 @media (max-width:749px){
-.hk-hero,.hk-story{grid-template-columns:1fr}.hk-hero-img{order:-1;min-height:0;aspect-ratio:4/5}
-.hk-hero-text{padding:36px 20px}.hk-wrap{padding:48px 16px}
+.hk-hero,.hk-story{grid-template-columns:1fr}.hk-hero-img{order:0}
+.hk-hero-text{padding:36px 20px}.hk-hero-img{min-height:0;aspect-ratio:4/5}.hk-wrap{padding:48px 16px}
 .hk-trust{grid-template-columns:1fr 1fr}.hk-cats,.hk-how ol{grid-template-columns:1fr}.hk-grid{grid-template-columns:1fr 1fr;gap:24px 10px}
 }
 {% endstylesheet %}
