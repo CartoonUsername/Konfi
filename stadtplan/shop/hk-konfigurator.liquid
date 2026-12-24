@@ -130,12 +130,15 @@
   .hk-vorschau[data-ansicht="wand"] canvas { position: absolute; left: 50%; bottom: 27.96cqw; transform: translateX(-50%); width: calc(var(--breit, 30) / 228 * 100cqw); box-shadow: 1px 2px 3px #0003, 6px 10px 22px #4a3f3040; filter: brightness(.97); }
   .hk-vorschau p { margin: 0; font-size: .8rem; text-align: center; }
   @media (max-width: 749px) {
-    .hk-vorschau { top: 62px; z-index: 3; padding: 6px; gap: 4px; border-radius: 12px; }
-    .hk-ansichten button { min-height: 30px; padding: 3px 10px; }
+    /* Kompakt: Knoepfe neben dem Poster, damit beim Tippen mehr vom Formular sichtbar bleibt */
+    .hk-vorschau { top: 58px; z-index: 3; padding: 6px; gap: 4px; border-radius: 12px; }
+    .hk-ansichten button { min-height: 34px; padding: 3px 10px; }
     .hk-vorschau p { display: none; }
-    .hk-buehne { height: 27vh; }
-    .hk-vorschau[data-ansicht="wand"] .hk-buehne { width: min(100%, 36vh); height: auto; }
-    .hk-konf input[type=text] { scroll-margin-top: calc(27vh + 140px); }
+    .hk-buehne { height: 22vh; }
+    .hk-vorschau[data-ansicht]:not([data-ansicht="wand"]) .hk-ansichten { position: absolute; right: 6px; top: 6px; z-index: 1; flex-direction: column; }
+    .hk-vorschau[data-ansicht]:not([data-ansicht="wand"]) .hk-buehne { width: calc(100% - 196px); }
+    .hk-vorschau[data-ansicht="wand"] .hk-buehne { width: min(100%, 32vh); height: auto; }
+    .hk-konf input[type=text] { scroll-margin-top: calc(22vh + 100px); }
   }
   .hk-lupe { width: 96vw; height: 94vh; max-width: none; max-height: none; padding: 0; border: 0; overflow: auto; background: #e9e8e4; overscroll-behavior: contain; }
   .hk-lupe::backdrop { background: #000a; }
