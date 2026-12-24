@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Druckdatei aus demselben Zeichner wie die Vorschau im Shop (shop/hk-konfigurator.js).
 // node drucken.js --adresse "Straße 1" --ort "12345 Ort" --namen "A & B" [--zeile ..] [--titel ..]
-//   [--motiv Schriftkarte] [--ausschnitt Nah|Mittel|Weit] [--haus "52.1,7.2" aus der Bestellung: _Haus] [--farbe Salbei] [--groesse "50 x 70"] [--pixel 5906] --out datei.jpg   (Ausgabe nie ins Repo legen)
+//   [--motiv Schriftkarte] [--ausschnitt Nah|Mittel|Weit] [--form Rechteck|Herz|Haus|Kreis] [--symbol Herz|Stern|Nadel] [--haus "52.1,7.2" aus der Bestellung: _Haus] [--farbe Salbei] [--groesse "50 x 70"] [--pixel 5906] --out datei.jpg   (Ausgabe nie ins Repo legen)
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
-const o = { farbe: 'Salbei', groesse: '50 x 70', motiv: 'Stadtplan', ausschnitt: 'Mittel', haus: '', namen: '', zeile: '', titel: '' };
+const o = { farbe: 'Salbei', groesse: '50 x 70', motiv: 'Stadtplan', ausschnitt: 'Mittel', form: 'Rechteck', symbol: 'Herz', haus: '', namen: '', zeile: '', titel: '' };
 for (let i = 2; i < process.argv.length; i += 2) o[process.argv[i].slice(2)] = process.argv[i + 1];
 if (!o.adresse || !o.ort || !o.out) throw new Error('--adresse, --ort und --out sind nötig');
 const breite = Number(o.groesse.match(/\d+/)[0]);

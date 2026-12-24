@@ -25,6 +25,57 @@
   // Kartenausschnitt: halbe Breite des Kartenfelds in Metern
   const RADIEN = { Nah: 250, Mittel: 400, Weit: 600 };
   const radius = (o) => RADIEN[o.ausschnitt] || RADIEN.Mittel;
+  // Wahlfelder mit Standardwert; der Wert geht als Eigenschaft in die Bestellung
+  const WAHL = { ausschnitt: 'Mittel', form: 'Rechteck', symbol: 'Herz' };
+
+  // Umriss des Kartenfelds
+  function umriss(form, r) {
+    const p = new Path2D(), mx = r.x + r.w / 2, my = r.y + r.h / 2;
+    if (form === 'Kreis') p.arc(mx, my, Math.min(r.w, r.h) / 2, 0, 2 * Math.PI);
+    else if (form === 'Herz') {
+      const h = Math.min(r.h, r.w * .94), y = my - h / 2, w = r.w / 2;
+      p.moveTo(mx, y + h);
+      p.bezierCurveTo(mx - w * .3, y + h * .82, mx - w, y + h * .62, mx - w, y + h * .29);
+      p.bezierCurveTo(mx - w, y - h * .07, mx - w * .22, y - h * .08, mx, y + h * .2);
+      p.bezierCurveTo(mx + w * .22, y - h * .08, mx + w, y - h * .07, mx + w, y + h * .29);
+      p.bezierCurveTo(mx + w, y + h * .62, mx + w * .3, y + h * .82, mx, y + h);
+      p.closePath();
+    } else if (form === 'Haus') {
+      const dach = r.y + r.h * .3;
+      [[mx, r.y], [r.x + r.w * .72, r.y + r.h * .13], [r.x + r.w * .72, r.y + r.h * .04], [r.x + r.w * .84, r.y + r.h * .04],
+        [r.x + r.w * .84, r.y + r.h * .2], [r.x + r.w, dach], [r.x + r.w * .9, dach], [r.x + r.w * .9, r.y + r.h],
+        [r.x + r.w * .1, r.y + r.h], [r.x + r.w * .1, dach], [r.x, dach]].forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y)));
+      p.closePath();
+    } else p.rect(r.x, r.y, r.w, r.h);
+    return p;
+  }
+
+  // Markierung ueber dem Haus: Herz, Stern oder Nadel um (x, y) mit halber Hoehe g
+  function zeichen(symbol, x, y, g) {
+    const p = new Path2D();
+    if (symbol === 'Stern') {
+      for (let i = 0; i < 10; i++) {
+        const w = -Math.PI / 2 + i * Math.PI / 5, l = g * (i % 2 ? .52 : 1.25);
+        p[i ? 'lineTo' : 'moveTo'](x + Math.cos(w) * l, y + Math.sin(w) * l);
+      }
+      p.closePath();
+    } else if (symbol === 'Nadel') {
+      p.moveTo(x, y + g);
+      p.bezierCurveTo(x - g * .4, y + g * .3, x - g, y - g * .1, x - g, y - g * .55);
+      p.arc(x, y - g * .55, g, Math.PI, 0);
+      p.bezierCurveTo(x + g, y - g * .1, x + g * .4, y + g * .3, x, y + g);
+      p.closePath();
+      p.moveTo(x + g * .38, y - g * .55);
+      p.arc(x, y - g * .55, g * .38, 0, 2 * Math.PI);
+    } else {
+      p.moveTo(x, y + g);
+      p.bezierCurveTo(x - g * 1.9, y - g * .25, x - g * .75, y - g * 1.45, x, y - g * .45);
+      p.bezierCurveTo(x + g * .75, y - g * 1.45, x + g * 1.9, y - g * .25, x, y + g);
+      p.closePath();
+    }
+    return p;
+  }
+
   // Zustand lebt ausserhalb des DOM: beim Groessenwechsel baut das Theme die Produktdetails neu auf.
   const z = { modus: 'eigen', farbe: 'Salbei', ansicht: 'poster', felder: {}, karte: null, beispiel: null,
     status: '', laedt: false, gesucht: '', marke: '', kacheln: '',
@@ -110,7 +161,7 @@
     const karte = z.karte || z.beispiel;
     if (!karte) return;
     const f = z.felder;
-    const marke = [v.farbe, v.groesse, motiv(b), f.ausschnitt, f.titel, f.namen, f.zeile, karte.nr, z.ansicht].join('|');
+    const marke = [v.farbe, v.groesse, motiv(b), f.ausschnitt, f.form, f.symbol, f.titel, f.namen, f.zeile, karte.nr, z.ansicht].join('|');
     if (marke === z.marke) return;
     z.marke = marke;
     const [breit, hoch] = v.groesse.match(/\d+/g).map(Number);
@@ -145,11 +196,13 @@
     const feld = b.querySelector('.hk-motiv');
     feld.value = art;
     feld.disabled = !eigen;
-    const ausschnitt = z.felder.ausschnitt || 'Mittel';
-    for (const k of b.querySelectorAll('[data-ausschnitt]')) k.setAttribute('aria-pressed', k.dataset.ausschnitt === ausschnitt);
-    const weite = b.querySelector('.hk-weite');
-    weite.value = ausschnitt;
-    weite.disabled = !eigen;
+    for (const [name, standard] of Object.entries(WAHL)) {
+      const wert = z.felder[name] || standard;
+      for (const k of b.querySelectorAll(`[data-wahl="${name}"]`)) k.setAttribute('aria-pressed', k.dataset.wert === wert);
+      const ziel = b.querySelector(`input[data-eigenschaft="${name}"]`);
+      ziel.value = wert;
+      ziel.disabled = !eigen;
+    }
     const haus = b.querySelector('.hk-haus');
     haus.value = z.haus;
     haus.disabled = !(eigen && z.haus && art === 'Stadtplan');
@@ -291,7 +344,7 @@
   }
 
   // Strassennamen entlang der Strasse, ohne Ueberlappung
-  function beschriften(c, k, st, xy, rand, breite, herz) {
+  function beschriften(c, k, st, xy, rand, breite, herz, innen) {
     const fs = 5, belegt = [{ x: herz[0], y: herz[1], r: 16 }], namen = new Map();
     for (const w of k.wege) {
       if (!w.name || !BENANNT.includes(w.art)) continue;
@@ -338,7 +391,7 @@
             vorher = w;
             const ab = st.rand ? 0 : (breite(art) / 2 + fs * .55);
             const x = p[0] + Math.sin(w) * ab, y = p[1] - Math.cos(w) * ab;
-            if (x < rand.x + 4 || x > rand.x + rand.w - 4 || y < rand.y + 4 || y > rand.y + rand.h - 4 ||
+            if (!innen(x, y) || x < rand.x + 4 || x > rand.x + rand.w - 4 || y < rand.y + 4 || y > rand.y + rand.h - 4 ||
               belegt.some((q) => Math.hypot(q.x - x, q.y - y) < q.r + fs * .55)) { ok = false; break; }
             zeichen.push({ ch, x, y, w });
           }
@@ -461,10 +514,9 @@
       return z;
     };
     for (const z of zellen(haus[0], haus[1], 7)) belegt.add(z);
+    const rahmenform = umriss(o.form, r), geformt = Boolean(o.form) && o.form !== 'Rechteck', je = c.getTransform().a;
     c.save();
-    c.beginPath();
-    c.rect(r.x, r.y, r.w, r.h);
-    c.clip();
+    c.clip(rahmenform);
     c.textAlign = 'left';
     c.textBaseline = 'alphabetic';
 
@@ -498,6 +550,11 @@
         [...wort].every((ch, i) => {
           const p = bei(x), q = bei(x + adv[i]), m = bei(x + adv[i] / 2);
           const w = Math.atan2(q[1] - p[1], q[0] - p[0]);
+          // In Herz, Haus und Kreis nur ganze Woerter: jeder Buchstabe muss in der Form liegen
+          if (geformt) {
+            const nx = -Math.sin(w) * fs * .45, ny = Math.cos(w) * fs * .45;
+            if (![p, q].every(([px, py]) => [1, -1].every((v) => c.isPointInPath(rahmenform, (px + v * nx) * je, (py + v * ny) * je)))) ok = false;
+          }
           if (ch.trim()) {
             const z = zellen(m[0], m[1], Math.max(1, Math.round(fs * .36 / 1.6)));
             if (z.some((v) => belegt.has(v))) ok = false;
@@ -530,21 +587,15 @@
     for (const g of reihen) {
       for (const zug of ketten(g.linien)) {
         if (zug.length < 2) continue;
-        for (const faktor of [1, .8, .62]) if (setzen(g.name, g.rang, zug, faktor)) break;
+        for (const faktor of [1, .8, .62, ...(geformt ? [.48] : [])]) if (setzen(g.name, g.rang, zug, faktor)) break;
       }
     }
-    const [x, y] = haus, gr = 8;
-    c.beginPath();
-    c.moveTo(x, y + gr);
-    c.bezierCurveTo(x - gr * 1.9, y - gr * .25, x - gr * .75, y - gr * 1.45, x, y - gr * .45);
-    c.bezierCurveTo(x + gr * .75, y - gr * 1.45, x + gr * 1.9, y - gr * .25, x, y + gr);
-    c.closePath();
     c.fillStyle = akzent;
-    c.fill();
+    c.fill(zeichen(o.symbol, ...haus, 8), 'evenodd');
     c.restore();
     c.strokeStyle = tinte;
     c.lineWidth = .6;
-    c.strokeRect(r.x, r.y, r.w, r.h);
+    c.stroke(rahmenform);
 
     const zeile = (text, yy, familie, groesse, gewicht, sperr, farbe) => {
       c.fillStyle = farbe;
@@ -599,10 +650,9 @@
       const [m, min] = WEGE[art] || [2, .6];
       return Math.max(m * s * (st.rand ? .85 : .6), min * (st.rand ? 1 : .8));
     };
+    const rahmenform = umriss(o.form, r), je = pixel / W;
     c.save();
-    c.beginPath();
-    c.rect(r.x, r.y, r.w, r.h);
-    c.clip();
+    c.clip(rahmenform);
     c.fillStyle = st.land;
     c.fillRect(r.x, r.y, r.w, r.h);
     c.lineCap = c.lineJoin = 'round';
@@ -621,21 +671,19 @@
     const mitte = xy([0, 1].map((i) => ecken.reduce((a, p) => a + p[i], 0) / ecken.length));
     const oben = Math.min(...ecken.map((p) => xy(p)[1]));
     const x = mitte[0], y = Math.max(r.y + 14, oben - 10), g = 9;
-    beschriften(c, k, st, xy, r, breite, [x, y]);
-    c.beginPath();
-    c.moveTo(x, y + g);
-    c.bezierCurveTo(x - g * 1.9, y - g * .25, x - g * .75, y - g * 1.45, x, y - g * .45);
-    c.bezierCurveTo(x + g * .75, y - g * 1.45, x + g * 1.9, y - g * .25, x, y + g);
-    c.closePath();
+    // Beschriftung nur dort, wo auch die Punkte daneben noch in der Form liegen
+    const innen = (px, py) => [[-4, 0], [4, 0], [0, -4], [0, 4]].every(([dx, dy]) => c.isPointInPath(rahmenform, (px + dx) * je, (py + dy) * je));
+    beschriften(c, k, st, xy, r, breite, [x, y], innen);
+    const marker = zeichen(o.symbol, x, y, g);
     c.strokeStyle = st.halo;
     c.lineWidth = 4;
-    c.stroke();
+    c.stroke(marker);
     c.fillStyle = st.herz;
-    c.fill();
+    c.fill(marker, 'evenodd');
     c.restore();
     c.strokeStyle = st.zart;
-    c.lineWidth = .8;
-    c.strokeRect(r.x, r.y, r.w, r.h);
+    c.lineWidth = o.form && o.form !== 'Rechteck' ? 1.4 : .8;
+    c.stroke(rahmenform);
 
     const zeile = (text, yy, familie, groesse, gewicht, sperr, farbe) => {
       c.fillStyle = farbe;
@@ -738,8 +786,8 @@
     const d = kachel.dataset;
     if (d.modus) z.modus = d.modus;
     if (d.motivwahl) z.motiv = d.motivwahl;
-    if (d.ausschnitt) {
-      z.felder.ausschnitt = d.ausschnitt;
+    if (d.wahl) {
+      z.felder[d.wahl] = d.wert;
       try { sessionStorage.setItem('hk-felder', JSON.stringify(z.felder)); } catch (err) { /* ohne Speicher */ }
     }
     if ('hauswahl' in d) { z.ansicht = 'poster'; abgleichen(); return lupe(true); }
