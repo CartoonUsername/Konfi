@@ -141,9 +141,9 @@ function zeichnen(p, datei) {
 }
 
 const gelato = (weg, daten) => json(GELATO_URL + weg, {
-  method: 'POST',
+  method: daten ? 'POST' : 'GET',
   headers: { 'Content-Type': 'application/json', 'X-API-KEY': env.GELATO_KEY },
-  body: JSON.stringify(daten),
+  body: daten && JSON.stringify(daten),
 });
 
 // Ohne lesbare Kundenadresse steht die eigene Adresse drin: ein versehentlich bestaetigter Entwurf geht dann an dich
@@ -208,6 +208,30 @@ function aufraeumen() {
   }
 }
 
+// Einmal am Tag: wo stehen die Auftraege bei Gelato? Die Zeilen mit PRUEFUNG liest die taegliche Bestellkontrolle.
+const FERTIG = ['shipped', 'in_transit', 'delivered', 'canceled'];
+async function auftraegeKontrollieren(stand, speichern) {
+  const heute = new Date().toISOString().slice(0, 10);
+  if (stand.kontrolle === heute) return;
+  let offen = 0;
+  for (const a of Object.values(stand.fertig)) {
+    if (!a.gelato || FERTIG.includes(a.status)) continue;
+    try {
+      a.status = (await gelato(`/v4/orders/${a.gelato}`)).fulfillmentStatus;
+    } catch (e) {
+      log('PRUEFUNG', a.name, 'Status nicht abrufbar:', e.message);
+      offen++;
+      continue;
+    }
+    if (FERTIG.includes(a.status)) continue;
+    offen++;
+    log('PRUEFUNG', a.name, 'bei Gelato:', a.status);
+  }
+  log('PRUEFUNG fertig, offen:', offen);
+  stand.kontrolle = heute;
+  speichern();
+}
+
 async function durchlauf() {
   adresseLesbar = true; // jedes Mal neu versuchen, die Freigabe kann sich aendern
   const stand = fs.existsSync(STAND) ? JSON.parse(fs.readFileSync(STAND)) : { seit: new Date().toISOString().slice(0, 10), fertig: {} };
@@ -231,6 +255,7 @@ async function durchlauf() {
       log(o.name, 'FEHLER, neuer Versuch folgt:', e.message);
     }
   }
+  await auftraegeKontrollieren(stand, speichern);
   aufraeumen();
 }
 
