@@ -13,7 +13,7 @@ MARKETING = Path(os.environ.get("MARKETING", HIER.parent / "marketing"))
 ZIEL = Path(os.environ.get("ZIEL", HIER / "www"))
 SHOP = os.environ.get("SHOP", "https://mellivo.de").rstrip("/")
 FEED = os.environ.get("FEED", "https://pins.mellivo.de").rstrip("/")
-PRO_TAG = int(os.environ.get("PRO_TAG", "10"))
+PRO_TAG = int(os.environ.get("PRO_TAG", "30"))
 NEUESTE = 100  # so viele Einträge stehen im Feed; ältere hat Pinterest längst geholt
 
 
