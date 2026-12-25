@@ -20,7 +20,7 @@
 -%}
 {%- if zeigen and zu.variants.size > 0 -%}
 <div class="hk-konf" data-form="{{ f }}" data-motiv="{% if product.tags contains 'Schriftkarte' %}Schriftkarte{% else %}Stadtplan{% endif %}" data-zuhause="{{ ist_zuhause }}" {{ block.shopify_attributes }}>
-  <script type="application/json" class="hk-konf-varianten">[{% for v in zu.variants %}{"id":{{ v.id }},"farbe":{{ v.option1 | json }},"groesse":{{ v.option2 | json }},"preis":{{ v.price }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+  <script type="application/json" class="hk-konf-varianten">[{% for v in zu.variants %}{"id":{{ v.id }},"farbe":{{ v.option1 | json }},"groesse":{{ v.option2 | json }},"ausf":{{ v.option3 | json }},"preis":{{ v.price }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
   <script type="application/json" class="hk-konf-eigene">[{% for v in p.variants %}{"id":{{ v.id }},"titel":{{ v.title | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
 
   <h2 class="hk-titel">Gestalte dein Poster</h2>
@@ -60,6 +60,8 @@
   </div>
   <span class="hk-kopf">Größe</span>
   <div class="hk-reihe hk-groessen" role="group" aria-label="Größe"></div>
+  <span class="hk-kopf hk-ausf-kopf" hidden>Ausführung</span>
+  <div class="hk-reihe hk-ausf" role="group" aria-label="Ausführung"></div>
 
   <div class="hk-eigen" >
     <span class="hk-kopf">Deine Angaben</span>

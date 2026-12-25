@@ -21,10 +21,32 @@ const DRUCK = path.join(__dirname, '..', 'druck');
 const listeLesen = () => (env.DRUCK_SCHLUESSEL ? JSON.parse(fs.readFileSync(path.join(DRUCK, 'liste.json'))) : {});
 const TAGE = 30; // so lange bleiben Druckdateien abrufbar
 
-const PRODUKT = {
-  30: 'flat_300x400-mm-12x16-inch_200-gsm-80lb-uncoated_4-0_ver',
-  50: 'flat_500x700-mm-20x28-inch_200-gsm-80lb-uncoated_4-0_ver',
-  70: 'flat_700x1000-mm-28x40-inch_200-gsm-80lb-uncoated_4-0_ver',
+// Gelato-Produkte je Ausfuehrung und Breite in cm (Stand 25.12.2026 aus dem Katalog; A4 gibt es nicht mit Leisten)
+const BOGEN = { 30: '12x16-inch-300x400-mm', 40: '16x20-inch-400x500-mm', 50: '20x28-inch-500x700-mm', 70: '28x40-inch-700x1000-mm' };
+const MM = { 21: [210, 297], 30: [300, 400], 40: [400, 500], 50: [500, 700], 70: [700, 1000] };
+const rahmen = (mm, pf) => `frame_and_poster_product_frs_${mm}_frc_natural-wood_frm_wood_frp_w12xt22-mm_gt_plexiglass__pf_${pf}_pt_200-gsm-uncoated_cl_4-0_ct_none_prt_none_ver`;
+const PRODUKT = { 'Ohne Rahmen': { 21: 'flat_product_pf_a4_pt_200-gsm-uncoated_cl_4-0_ct_none_prt_none_sft_none_set_none_ver' },
+  'Holzrahmen': { 21: rahmen('210x297mm', 'a4') }, 'Posterleisten': {} };
+for (const b of [30, 40, 50, 70]) {
+  const mm = `${MM[b][0]}x${MM[b][1]}-mm`;
+  PRODUKT['Ohne Rahmen'][b] = `flat_${BOGEN[b]}_200-gsm-80lb-uncoated_4-0_ver`;
+  PRODUKT.Holzrahmen[b] = rahmen(mm, mm);
+  PRODUKT.Posterleisten[b] = `wall_hanging_poster_${MM[b][0] + 10}-mm_natural-wood_wood_w14xt20-mm_${BOGEN[b]}_200-gsm-80lb-uncoated_4-0_ver`;
+}
+
+// Variantentitel wie "Salbei / 50 × 70 cm / Holzrahmen"; die alten Varianten haben keine Ausfuehrung
+function variante(titel) {
+  const teile = String(titel).split(' / ');
+  const groesse = teile.find((t) => /cm/.test(t));
+  const ausfuehrung = teile.find((t) => PRODUKT[t]) || 'Ohne Rahmen';
+  return { farbe: teile[0], groesse, ausfuehrung, breite: Number(groesse?.match(/\d+/)?.[0]) };
+}
+
+// Poster ohne Rahmen in den urspruenglichen Groessen der ersten 10 Viertel druckt die Gelato-App selbst
+const druckeIch = (p, fertig) => {
+  if (!fertig) return Boolean(eigenschaften(p).Adresse && eigenschaften(p)['PLZ Ort']);
+  const v = variante(p.variantTitle);
+  return !(fertig.gelato && v.ausfuehrung === 'Ohne Rahmen' && [30, 50, 70].includes(v.breite));
 };
 
 const log = (...a) => console.log(new Date().toISOString().slice(0, 19), ...a);
@@ -86,9 +108,28 @@ function entschluesseln(quelle, ziel) {
   fs.writeFileSync(ziel, Buffer.concat([d.update(roh.subarray(28)), d.final()]));
 }
 
+// Druckdatei fuer eine Groesse: passende Vorlage nehmen, sonst aus der 50x70-Vorlage auf das Format setzen (4 mm Beschnitt)
+async function druckdatei(fertig, breite, ziel) {
+  const genau = path.join(DRUCK, `${fertig.datei}-${breite}.enc`);
+  if (fs.existsSync(genau)) return entschluesseln(genau, ziel);
+  entschluesseln(path.join(DRUCK, `${fertig.datei}-50.enc`), ziel);
+  const { PDFDocument, rgb } = require('pdf-lib');
+  const neu = await PDFDocument.create();
+  const [vorlage] = await neu.embedPdf(fs.readFileSync(ziel));
+  const [w, h] = MM[breite].map((mm) => (mm + 8) * 72 / 25.4);
+  const seite = neu.addPage([w, h]);
+  const farbe = [1, 3, 5].map((i) => parseInt(fertig.bg.slice(i, i + 2), 16) / 255);
+  seite.drawRectangle({ x: 0, y: 0, width: w, height: h, color: rgb(...farbe) });
+  // Fast gleiches Seitenverhaeltnis: fuellen; sonst ganz zeigen, Rand in der Hintergrundfarbe
+  const fast = Math.abs((w / h) / (vorlage.width / vorlage.height) - 1) < 0.025;
+  const m = (fast ? Math.max : Math.min)(w / vorlage.width, h / vorlage.height);
+  seite.drawPage(vorlage, { x: (w - vorlage.width * m) / 2, y: (h - vorlage.height * m) / 2, xScale: m, yScale: m });
+  fs.writeFileSync(ziel, await neu.save());
+}
+
 function zeichnen(p, datei) {
   const e = eigenschaften(p);
-  const [farbe, groesse] = p.variantTitle.split(' / ');
+  const { farbe, groesse } = variante(p.variantTitle);
   const werte = {
     adresse: e.Adresse, ort: e['PLZ Ort'], namen: e.Namen, zeile: e.Zeile, titel: e.Titel, motiv: e.Motiv,
     ausschnitt: e.Ausschnitt, form: e.Form, symbol: e.Symbol, haus: e._Haus, farbe, groesse, out: datei,
@@ -132,17 +173,18 @@ async function bearbeiten(o, posten, liste) {
   let pruefen = false;
   for (const p of posten) {
     const fertig = liste[p.title];
-    const breite = Number(String(p.variantTitle).split(' / ').pop().match(/\d+/)?.[0]);
-    if (!PRODUKT[breite]) throw new Error('Unbekannte Groesse: ' + p.variantTitle);
+    const { breite, ausfuehrung } = variante(p.variantTitle);
+    const produkt = PRODUKT[ausfuehrung][breite];
+    if (!produkt) throw new Error('Unbekannte Groesse: ' + p.variantTitle);
     const name = crypto.randomBytes(24).toString('hex') + (fertig ? '.pdf' : '.jpg');
     if (fertig) {
-      entschluesseln(path.join(DRUCK, `${fertig}-${breite}.enc`), path.join(WWW, name));
+      await druckdatei(fertig, breite, path.join(WWW, name));
     } else {
       const ausgabe = await zeichnen(p, path.join(WWW, name));
       if (ausgabe.includes('ACHTUNG') || '_Adresse prüfen' in eigenschaften(p)) pruefen = true;
     }
     items.push({
-      itemReferenceId: p.id.split('/').pop(), productUid: PRODUKT[breite], quantity: p.currentQuantity,
+      itemReferenceId: p.id.split('/').pop(), productUid: produkt, quantity: p.currentQuantity,
       files: [{ type: 'default', url: `${DATEI_URL}/druck/${name}` }],
     });
   }
@@ -178,8 +220,7 @@ async function durchlauf() {
   for (const o of await bestellungen(`financial_status:paid AND created_at:>=${stand.seit}`)) {
     if (stand.fertig[o.id] || o.cancelledAt || o.displayFinancialStatus !== 'PAID' || (o.test && env.TESTS !== '1')) continue;
     const liste = listeLesen();
-    const posten = o.lineItems.nodes.filter((p) => p.currentQuantity > 0
-      && (liste[p.title] || (eigenschaften(p).Adresse && eigenschaften(p)['PLZ Ort'])));
+    const posten = o.lineItems.nodes.filter((p) => p.currentQuantity > 0 && druckeIch(p, liste[p.title]));
     if (!posten.length) continue;
     try {
       const ergebnis = await bearbeiten(o, posten, liste);

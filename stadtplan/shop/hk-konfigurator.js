@@ -92,6 +92,9 @@
   const motiv = (b) => z.motiv || b.dataset.motiv;
   const euro = (cent) => (cent / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
 
+  const OHNE = 'Ohne Rahmen';
+  const ausf = (v) => v.ausf || OHNE;
+
   // Welche Zuhause-Variante (Farbe und Groesse) gerade eingestellt ist
   function auswahl(b) {
     const id = Number(formular(b)?.querySelector('[name="id"]')?.value);
@@ -99,7 +102,8 @@
     if (istZuhause(b)) return alle.find((v) => v.id === id) || alle[0];
     const eigene = lesen(b, '.hk-konf-eigene');
     const titel = (eigene.find((v) => v.id === id) || eigene[0]).titel;
-    return alle.find((v) => v.farbe === z.farbe && v.groesse === titel);
+    const [groesse, au = OHNE] = titel.split(' / ');
+    return alle.find((v) => v.farbe === z.farbe && v.groesse === groesse && ausf(v) === au);
   }
 
   // Die Kacheln bedienen die (ausgeblendete) Variantenauswahl des Themes, damit Preis und Warenkorb stimmen
@@ -111,14 +115,19 @@
   function kacheln(b, v) {
     const alle = lesen(b, '.hk-konf-varianten');
     const art = motiv(b);
-    const marke = `${v.farbe}|${v.groesse}|${art}|${Boolean(z.beispiel)}`;
+    const marke = `${v.farbe}|${v.groesse}|${ausf(v)}|${art}|${Boolean(z.beispiel)}`;
     const farben = b.querySelector('.hk-farben'), groessen = b.querySelector('.hk-groessen');
     if (marke === z.kacheln && farben.children.length) return;
     z.kacheln = marke;
     const knopf = (art, wert, an, inhalt) => `<button type="button" class="hk-kachel" data-${art}="${wert}" aria-pressed="${an}">${inhalt}</button>`;
     farben.innerHTML = Object.keys(art === 'Schriftkarte' ? WORT_FARBEN : STILE).map((f) => knopf('farbe', f, f === v.farbe,
       `<canvas data-mini="${f}"></canvas><span>${f}</span>`)).join('');
-    groessen.innerHTML = alle.filter((a) => a.farbe === v.farbe).map((a) => knopf('groesse', a.groesse, a.groesse === v.groesse,
+    const andere = alle.filter((a) => a.farbe === v.farbe && a.groesse === v.groesse);
+    b.querySelector('.hk-ausf-kopf').hidden = andere.length < 2;
+    b.querySelector('.hk-ausf').innerHTML = andere.length < 2 ? '' : andere.map((a) => knopf('ausf', ausf(a), ausf(a) === ausf(v),
+      `<strong>${ausf(a)}</strong><span>${euro(a.preis)}</span>`)).join('');
+    groessen.innerHTML = alle.filter((a) => a.farbe === v.farbe && (ausf(a) === ausf(v)
+      || (ausf(a) === OHNE && !alle.some((x) => x.farbe === a.farbe && x.groesse === a.groesse && ausf(x) === ausf(v))))).map((a) => knopf('groesse', a.groesse, a.groesse === v.groesse,
       `<strong>${a.groesse}</strong><span>${euro(a.preis)}</span>`)).join('');
     if (z.beispiel) for (const c of farben.querySelectorAll('canvas')) {
       const gross = document.createElement('canvas');
@@ -161,14 +170,14 @@
     const karte = z.karte || z.beispiel;
     if (!karte) return;
     const f = z.felder;
-    const marke = [v.farbe, v.groesse, motiv(b), f.ausschnitt, f.form, f.symbol, f.titel, f.namen, f.zeile, karte.nr, z.ansicht].join('|');
+    const marke = [v.farbe, v.groesse, ausf(v), motiv(b), f.ausschnitt, f.form, f.symbol, f.titel, f.namen, f.zeile, karte.nr, z.ansicht].join('|');
     if (marke === z.marke) return;
     z.marke = marke;
     const [breit, hoch] = v.groesse.match(/\d+/g).map(Number);
     rahmen.style.setProperty('--breit', breit);
     rahmen.style.setProperty('--hoch', hoch);
     rahmen.querySelector('p').textContent = [z.karte ? 'Deine Karte' : 'Beispielkarte', v.groesse,
-      z.ansicht === 'wand' ? 'maßstäblich über einem 2,30-m-Sofa, Poster ohne Rahmen' : (z.karte ? '' : 'mit deiner Adresse wird es eure')]
+      ausf(v) !== OHNE ? `Vorschau ohne ${ausf(v)}` : z.ansicht === 'wand' ? 'maßstäblich über einem 2,30-m-Sofa, Poster ohne Rahmen' : (z.karte ? '' : 'mit deiner Adresse wird es eure')]
       .filter(Boolean).join(' · ');
     zeichnen(rahmen.querySelector('canvas'), karte, { ...f, adresse: z.karte ? f.adresse : '', namen: f.namen || 'Anna & Jonas', farbe: v.farbe, groesse: v.groesse, motiv: motiv(b) }, 1600);
   }
@@ -793,7 +802,13 @@
     if ('hauswahl' in d) { z.ansicht = 'poster'; abgleichen(); return lupe(true); }
     if (d.ansicht) z.ansicht = d.ansicht;
     if (d.farbe) { if (istZuhause(b)) themaWaehlen(b, d.farbe); else z.farbe = d.farbe; }
-    if (d.groesse) themaWaehlen(b, d.groesse);
+    if (d.groesse) {
+      // Gibt es die Groesse nicht in der gewaehlten Ausfuehrung (A4 mit Leisten), auf ohne Rahmen wechseln
+      const v = auswahl(b);
+      if (v && !lesen(b, '.hk-konf-varianten').some((a) => a.farbe === v.farbe && a.groesse === d.groesse && ausf(a) === ausf(v))) themaWaehlen(b, OHNE);
+      themaWaehlen(b, d.groesse);
+    }
+    if (d.ausf) themaWaehlen(b, d.ausf);
     abgleichen();
   });
 
