@@ -152,6 +152,7 @@ function aufraeumen() {
 }
 
 async function durchlauf() {
+  adresseLesbar = true; // jedes Mal neu versuchen, die Freigabe kann sich aendern
   const stand = fs.existsSync(STAND) ? JSON.parse(fs.readFileSync(STAND)) : { seit: new Date().toISOString().slice(0, 10), fertig: {} };
   const speichern = () => {
     fs.mkdirSync(path.dirname(STAND), { recursive: true });
