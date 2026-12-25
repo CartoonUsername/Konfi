@@ -18,11 +18,19 @@ PRO_TAG = int(os.environ.get("PRO_TAG", "3"))
 UHR = (11, 17, 19)  # UTC
 
 def pins():
-    """Alle Bild-Pins; Muster-Produkte bleiben draussen, weil sie nicht bestellbar sind."""
+    """Alle Bild-Pins als (Produkt, Bilddatei, Titel). Jeden Tag zuerst ein Pin aus pins_extra.json
+    (Adress-Poster, neue Städte), der Rest aus produkte.json. Muster-Produkte bleiben draußen."""
     produkte = [p for p in json.loads((MARKETING / "produkte.json").read_text())
                 if not p["name"].endswith("_muster")]
-    return [(p, f"{p['name']}_{art}.jpg", p[titel])
+    alte = [(p, MARKETING / "medien" / f"{p['name']}_{art}.jpg", p[titel])
             for art, titel in (("raum", "kopf"), ("druck", "idee")) for p in produkte]
+    neue = [(p, MARKETING.parent / p["datei"], p["titel"])
+            for p in json.loads((MARKETING / "pins_extra.json").read_text())]
+    alle = []
+    while alte or neue:
+        alle += neue[:1] + alte[:PRO_TAG - 1]
+        neue, alte = neue[1:], alte[PRO_TAG - 1:]
+    return alle
 
 def baue(jetzt):
     eintraege = []
@@ -35,7 +43,7 @@ def baue(jetzt):
     (ZIEL / "medien").mkdir(parents=True, exist_ok=True)
     teile = []
     for wann, p, datei, titel in reversed(eintraege):
-        quelle = MARKETING / "medien" / datei
+        quelle, datei = datei, datei.name
         shutil.copyfile(quelle, ZIEL / "medien" / datei)
         bild = f"{FEED}/medien/{datei}"
         teile.append(
