@@ -144,17 +144,34 @@
     el.innerHTML = '<div class="hk-ansichten" role="group" aria-label="Ansicht">' +
       '<button type="button" data-ansicht="poster">Poster</button><button type="button" data-ansicht="wand">An der Wand</button>' +
       '<button type="button" data-lupe>Vergrößern</button></div>' +
-      '<div class="hk-buehne"><img class="hk-raum" alt="" loading="lazy"><canvas role="img" aria-label="Vorschau deines Posters"></canvas>' +
+      '<div class="hk-buehne"><img class="hk-raum" alt="" loading="lazy"><div class="hk-bild">' +
+      '<svg class="hk-schnur" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,100 50,4 100,100"/></svg>' +
+      '<canvas role="img" aria-label="Vorschau deines Posters"></canvas></div>' +
       '<div class="hk-hinweis" role="status" hidden></div></div><p></p>';
     el.querySelector('.hk-raum').src = skript.dataset.wand;
     return el;
   }
 
+  // "Wie abgebildet": das Poster aus dem Titelfoto ausschneiden, passend zum gewaehlten Format
+  function fotoZeichnen(c, bild, breit, hoch) {
+    const q = [bild.naturalWidth * .125, bild.naturalHeight * .0815, bild.naturalWidth * .75, bild.naturalHeight * .836];
+    c.width = 1200;
+    c.height = Math.round(1200 * hoch / breit);
+    const g = c.getContext('2d');
+    // Die Ecke des Posters liefert die Papierfarbe fuer den Rand, wenn das Format anders geschnitten ist
+    g.drawImage(bild, q[0] + 4, q[1] + 4, 1, 1, 0, 0, c.width, c.height);
+    const passt = Math.abs(q[2] / q[3] / (breit / hoch) - 1) < .025;
+    const f = (passt ? Math.max : Math.min)(c.width / q[2], c.height / q[3]);
+    g.drawImage(bild, ...q, (c.width - q[2] * f) / 2, (c.height - q[3] * f) / 2, q[2] * f, q[3] * f);
+  }
+
   function vorschau(b, eigen, v) {
     const spalte = abschnitt(b)?.querySelector('.product-information__media');
     if (!spalte) return;
-    spalte.classList.toggle('hk-zeigt', eigen);
-    if (!eigen) { rahmen?.remove(); return; }
+    // Bei den Fotos erscheint die Vorschau, sobald Groesse oder Ausfuehrung gewaehlt werden
+    const foto = !eigen && Boolean(b.dataset.titel) && (z.angefasst || ausf(v) !== OHNE);
+    spalte.classList.toggle('hk-zeigt', eigen || foto);
+    if (!eigen && !foto) { rahmen?.remove(); return; }
     rahmen ||= bauen();
     // Am Handy bleibt die Vorschau beim Eintippen oben kleben, am Rechner steht sie links anstelle der Fotos
     const schmal = window.matchMedia('(max-width: 749px)').matches;
@@ -163,22 +180,30 @@
     if (rahmen.dataset.ansicht !== z.ansicht) rahmen.dataset.ansicht = z.ansicht;
     for (const k of rahmen.querySelectorAll('[data-ansicht]')) if (k.tagName === 'BUTTON') k.setAttribute('aria-pressed', k.dataset.ansicht === z.ansicht);
     const hinweis = rahmen.querySelector('.hk-hinweis');
-    const text = z.status;
+    const text = foto ? '' : z.status;
     if (hinweis.textContent !== text) hinweis.textContent = text;
     hinweis.hidden = !text;
-    hinweis.classList.toggle('hk-laedt', z.laedt);
+    hinweis.classList.toggle('hk-laedt', !foto && z.laedt);
+    if (foto && !z.titel) {
+      z.titel = new Image();
+      z.titel.onload = () => { z.marke = ''; abgleichen(); };
+      z.titel.src = b.dataset.titel;
+    }
     const karte = z.karte || z.beispiel;
-    if (!karte) return;
+    if (foto ? !z.titel.naturalWidth : !karte) return;
     const f = z.felder;
-    const marke = [v.farbe, v.groesse, ausf(v), motiv(b), f.ausschnitt, f.form, f.symbol, f.titel, f.namen, f.zeile, karte.nr, z.ansicht].join('|');
+    const marke = [v.farbe, v.groesse, ausf(v), motiv(b), f.ausschnitt, f.form, f.symbol, f.titel, f.namen, f.zeile, foto ? 'foto' : karte.nr, z.ansicht].join('|');
     if (marke === z.marke) return;
     z.marke = marke;
     const [breit, hoch] = v.groesse.match(/\d+/g).map(Number);
     rahmen.style.setProperty('--breit', breit);
     rahmen.style.setProperty('--hoch', hoch);
-    rahmen.querySelector('p').textContent = [z.karte ? 'Deine Karte' : 'Beispielkarte', v.groesse,
-      ausf(v) !== OHNE ? `Vorschau ohne ${ausf(v)}` : z.ansicht === 'wand' ? 'maßstäblich über einem 2,30-m-Sofa, Poster ohne Rahmen' : (z.karte ? '' : 'mit deiner Adresse wird es eure')]
+    rahmen.dataset.ausf = { Holzrahmen: 'rahmen', Posterleisten: 'leisten' }[ausf(v)] || 'ohne';
+    rahmen.querySelector('p').textContent = [foto ? '' : z.karte ? 'Deine Karte' : 'Beispielkarte', v.groesse,
+      ausf(v) === OHNE ? 'ohne Rahmen' : `mit ${ausf(v)}`,
+      z.ansicht === 'wand' ? 'maßstäblich über einem 2,30-m-Sofa' : (foto || z.karte ? '' : 'mit deiner Adresse wird es eure')]
       .filter(Boolean).join(' · ');
+    if (foto) return fotoZeichnen(rahmen.querySelector('canvas'), z.titel, breit, hoch);
     zeichnen(rahmen.querySelector('canvas'), karte, { ...f, adresse: z.karte ? f.adresse : '', namen: f.namen || 'Anna & Jonas', farbe: v.farbe, groesse: v.groesse, motiv: motiv(b) }, 1600);
   }
 
@@ -794,6 +819,7 @@
     if (!kachel) return;
     const d = kachel.dataset;
     if (d.modus) z.modus = d.modus;
+    if (d.groesse || d.ausf) z.angefasst = true;
     if (d.motivwahl) z.motiv = d.motivwahl;
     if (d.wahl) {
       z.felder[d.wahl] = d.wert;

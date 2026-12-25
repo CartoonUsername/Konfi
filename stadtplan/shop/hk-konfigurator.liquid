@@ -17,9 +17,16 @@
   if ist_zuhause or p.tags contains 'Stadtplan-Poster' or p.tags contains 'Schriftkarte'
     assign zeigen = true
   endif
+  assign titel_bild = ''
+  for m in p.media
+    if m.preview_image.src contains '_titel'
+      assign titel_bild = m.preview_image | image_url: width: 1200
+      break
+    endif
+  endfor
 -%}
 {%- if zeigen and zu.variants.size > 0 -%}
-<div class="hk-konf" data-form="{{ f }}" data-motiv="{% if product.tags contains 'Schriftkarte' %}Schriftkarte{% else %}Stadtplan{% endif %}" data-zuhause="{{ ist_zuhause }}" {{ block.shopify_attributes }}>
+<div class="hk-konf" data-form="{{ f }}" data-motiv="{% if product.tags contains 'Schriftkarte' %}Schriftkarte{% else %}Stadtplan{% endif %}" data-zuhause="{{ ist_zuhause }}" data-titel="{{ titel_bild }}" {{ block.shopify_attributes }}>
   <script type="application/json" class="hk-konf-varianten">[{% for v in zu.variants %}{"id":{{ v.id }},"farbe":{{ v.option1 | json }},"groesse":{{ v.option2 | json }},"ausf":{{ v.option3 | json }},"preis":{{ v.price }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
   <script type="application/json" class="hk-konf-eigene">[{% for v in p.variants %}{"id":{{ v.id }},"titel":{{ v.title | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
 
@@ -120,7 +127,17 @@
   .hk-ansichten button { min-height: 36px; padding: 6px 14px; font: inherit; font-size: .8rem; color: #111; background: #fff; border: 1px solid #0002; border-radius: 999px; cursor: pointer; }
   .hk-ansichten button[aria-pressed="true"] { background: #161616; color: #fff; }
   .hk-buehne { position: relative; display: grid; justify-items: center; align-items: center; width: 100%; height: min(72vh, 760px); container-type: size; }
-  .hk-buehne canvas { width: min(92cqw, calc(94cqh * var(--breit, 30) / var(--hoch, 40))); height: auto; cursor: zoom-in; box-shadow: 0 18px 50px #0003; }
+  .hk-bild { --w: min(92cqw, calc(94cqh * var(--breit, 30) / var(--hoch, 40))); position: relative; width: var(--w); box-sizing: border-box; line-height: 0; box-shadow: 0 18px 50px #0003; }
+  .hk-bild canvas { display: block; width: 100%; height: auto; cursor: zoom-in; }
+  .hk-schnur { display: none; position: absolute; bottom: 100%; left: 6%; width: 88%; height: calc(var(--w) * .13); overflow: visible; }
+  .hk-schnur polyline { fill: none; stroke: #7a5c3a; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+  /* Holzrahmen rund 1,4 cm breit, massstaeblich zur gewaehlten Groesse */
+  .hk-vorschau[data-ausf="rahmen"] .hk-bild { border: solid calc(var(--w) * 1.5 / var(--breit, 30)); border-color: #d6b07c #bd915b #b38752 #caa16c; box-shadow: 0 18px 50px #0004; }
+  .hk-vorschau[data-ausf="leisten"] .hk-bild { --w: min(88cqw, calc(80cqh * var(--breit, 30) / var(--hoch, 40))); margin-top: calc(var(--w) * .12); }
+  .hk-vorschau[data-ausf="leisten"] .hk-schnur { display: block; }
+  .hk-vorschau[data-ausf="leisten"] .hk-bild::before, .hk-vorschau[data-ausf="leisten"] .hk-bild::after { content: ""; position: absolute; z-index: 1; left: calc(var(--w) * -.6 / var(--breit, 30)); right: calc(var(--w) * -.6 / var(--breit, 30)); height: calc(var(--w) * 1.6 / var(--breit, 30)); background: linear-gradient(#dab685, #b88a55); border-radius: 2px; box-shadow: 0 2px 4px #0005; }
+  .hk-vorschau[data-ausf="leisten"] .hk-bild::before { top: 0; }
+  .hk-vorschau[data-ausf="leisten"] .hk-bild::after { bottom: 0; }
   .hk-raum { display: none; }
   .hk-hinweis { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 10px; width: max-content; max-width: 86%; padding: 14px 20px; font-size: .9rem; text-align: center; color: #111; background: #fffffff2; border-radius: 14px; box-shadow: 0 8px 30px #0003; z-index: 2; }
   .hk-hinweis[hidden] { display: none; }
@@ -129,7 +146,8 @@
   /* Raumfoto auf 160 % herangeholt: die Buehne zeigt 228 cm, Sofalehne bei 58cqw von oben, Poster 25 cm darueber */
   .hk-vorschau[data-ansicht="wand"] .hk-buehne { display: block; width: min(100%, 96vh); height: auto; aspect-ratio: 4 / 3; container-type: inline-size; border-radius: 12px; overflow: hidden; }
   .hk-vorschau[data-ansicht="wand"] .hk-raum { display: block; position: absolute; left: -30cqw; top: -18.4cqw; width: 160cqw; height: 120cqw; max-width: none; }
-  .hk-vorschau[data-ansicht="wand"] canvas { position: absolute; left: 50%; bottom: 27.96cqw; transform: translateX(-50%); width: calc(var(--breit, 30) / 228 * 100cqw); box-shadow: 1px 2px 3px #0003, 6px 10px 22px #4a3f3040; filter: brightness(.97); }
+  .hk-vorschau[data-ansicht="wand"] .hk-bild { --w: calc(var(--breit, 30) / 228 * 100cqw); position: absolute; margin: 0; left: 50%; bottom: 27.96cqw; transform: translateX(-50%); box-shadow: 1px 2px 3px #0003, 6px 10px 22px #4a3f3040; filter: brightness(.97); }
+  .hk-vorschau[data-ansicht="wand"][data-ausf="rahmen"] .hk-bild { --w: calc((var(--breit, 30) + 3) / 228 * 100cqw); }
   .hk-vorschau p { margin: 0; font-size: .8rem; text-align: center; }
   @media (max-width: 749px) {
     /* Kompakt: Knoepfe neben dem Poster, damit beim Tippen mehr vom Formular sichtbar bleibt */
