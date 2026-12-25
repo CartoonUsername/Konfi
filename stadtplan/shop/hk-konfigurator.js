@@ -809,6 +809,8 @@
       themaWaehlen(b, d.groesse);
     }
     if (d.ausf) themaWaehlen(b, d.ausf);
+    // Die Kachel sofort markieren: das Theme laedt Preis und Variante erst vom Server nach
+    if (d.farbe || d.groesse || d.ausf) for (const x of kachel.parentElement.children) x.setAttribute('aria-pressed', x === kachel);
     abgleichen();
   });
 
