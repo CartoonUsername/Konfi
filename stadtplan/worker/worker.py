@@ -44,6 +44,13 @@ def pins():
             for p in json.loads((MARKETING / "pins_extra.json").read_text())]
     for i, pin in enumerate(alte):       # die ersten Fotos zwischen die neuen mischen
         neue.insert(i * 7 + 3, pin)
+    mehr = [(p, MARKETING.parent / p["datei"], p["titel"])
+            for p in json.loads((MARKETING / "pins_mehr.json").read_text())]
+    # erst ab Platz 60 mischen, damit schon veroeffentlichte Pins ihren Platz behalten
+    neue, rest = neue[:60], neue[60:]
+    while rest or mehr:
+        neue += mehr[:2] + rest[:1]
+        mehr, rest = mehr[2:], rest[1:]
     return neue
 
 def suchtext(p, titel):
