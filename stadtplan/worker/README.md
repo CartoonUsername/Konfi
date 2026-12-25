@@ -40,3 +40,9 @@ Entwurf "ADRESSE AENDERN" und deine eigene Anschrift. Druckdateien werden nach 3
 4. `docker compose up -d`, dann `docker compose logs -f bestellungen`. Dort steht "Shopify: ok" und "Gelato: ok".
 
 Versandnummern gehen noch nicht automatisch an Shopify zurück.
+
+## Neue Staedte (10 Viertel, 20 Produkte)
+
+Diese Poster sind nicht in Gelato verknuepft. Ihre Druckdateien liegen verschluesselt in `druck/`
+(neu erzeugen: `DRUCK_SCHLUESSEL=... python3 shop/druck_packen.py`). Der Schluessel steht nur in der
+Server-Konfiguration als `DRUCK_SCHLUESSEL`, nie im Repo.

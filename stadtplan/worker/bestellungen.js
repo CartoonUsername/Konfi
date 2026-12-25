@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Neue Zuhause-Poster-Bestellung in Shopify -> Druckdatei -> Auftrag bei Gelato. Laeuft alle 5 Minuten.
+// Neue Adress-Poster- und Neue-Staedte-Bestellung in Shopify -> Druckdatei -> Auftrag bei Gelato. Laeuft alle 5 Minuten.
 // node bestellungen.js          Dauerbetrieb
 // node bestellungen.js --einmal ein Durchlauf
 // node bestellungen.js --check  prueft die Zugaenge, legt nichts an
@@ -16,6 +16,9 @@ const DATEI_URL = (env.DATEI_URL || 'https://pins.mellivo.de').replace(/\/$/, ''
 const WWW = path.join(env.ZIEL || path.join(__dirname, 'www'), 'druck');
 const STAND = env.STAND || path.join(__dirname, 'stand', 'bestellungen.json');
 const AUTO = env.AUTO === '1'; // 1 = Gelato druckt ohne Rueckfrage, sonst Entwurf zum Bestaetigen
+// Fertige Poster, die nicht in Gelato verknuepft sind: Titel -> verschluesselte Druckdatei in druck/
+const DRUCK = path.join(__dirname, '..', 'druck');
+const listeLesen = () => (env.DRUCK_SCHLUESSEL ? JSON.parse(fs.readFileSync(path.join(DRUCK, 'liste.json'))) : {});
 const TAGE = 30; // so lange bleiben Druckdateien abrufbar
 
 const PRODUKT = {
@@ -54,7 +57,7 @@ const abfrage = (mitAdresse) => `query($q: String!, $nach: String) { orders(firs
   pageInfo { hasNextPage endCursor }
   nodes { id name test cancelledAt displayFinancialStatus
     ${mitAdresse ? 'shippingAddress { firstName lastName address1 address2 zip city countryCodeV2 }' : ''}
-    lineItems(first: 50) { nodes { id currentQuantity variantTitle customAttributes { key value } } } } } }`;
+    lineItems(first: 50) { nodes { id title currentQuantity variantTitle customAttributes { key value } } } } } }`;
 
 // Im Basic-Tarif kann Shopify die Lieferadresse sperren; dann ohne sie abfragen
 let adresseLesbar = true;
@@ -75,6 +78,13 @@ async function bestellungen(q) {
 }
 
 const eigenschaften = (p) => Object.fromEntries(p.customAttributes.map((a) => [a.key, a.value || '']));
+
+function entschluesseln(quelle, ziel) {
+  const roh = fs.readFileSync(quelle);
+  const d = crypto.createDecipheriv('aes-256-gcm', Buffer.from(env.DRUCK_SCHLUESSEL, 'hex'), roh.subarray(0, 12));
+  d.setAuthTag(roh.subarray(12, 28));
+  fs.writeFileSync(ziel, Buffer.concat([d.update(roh.subarray(28)), d.final()]));
+}
 
 function zeichnen(p, datei) {
   const e = eigenschaften(p);
@@ -111,7 +121,7 @@ function empfaenger(o) {
   } };
 }
 
-async function bearbeiten(o, posten) {
+async function bearbeiten(o, posten, liste) {
   const referenz = 'mellivo-' + o.name.replace(/\W/g, '');
   // Nie zweimal drucken: gibt es den Auftrag bei Gelato schon?
   const da = await gelato('/v4/orders:search', { orderReferenceIds: [referenz], orderTypes: ['order', 'draft'] });
@@ -121,11 +131,16 @@ async function bearbeiten(o, posten) {
   const items = [];
   let pruefen = false;
   for (const p of posten) {
-    const name = crypto.randomBytes(24).toString('hex') + '.jpg';
-    const ausgabe = await zeichnen(p, path.join(WWW, name));
-    if (ausgabe.includes('ACHTUNG') || '_Adresse prüfen' in eigenschaften(p)) pruefen = true;
-    const breite = Number(p.variantTitle.split(' / ')[1].match(/\d+/)[0]);
+    const fertig = liste[p.title];
+    const breite = Number(String(p.variantTitle).split(' / ').pop().match(/\d+/)?.[0]);
     if (!PRODUKT[breite]) throw new Error('Unbekannte Groesse: ' + p.variantTitle);
+    const name = crypto.randomBytes(24).toString('hex') + (fertig ? '.pdf' : '.jpg');
+    if (fertig) {
+      entschluesseln(path.join(DRUCK, `${fertig}-${breite}.enc`), path.join(WWW, name));
+    } else {
+      const ausgabe = await zeichnen(p, path.join(WWW, name));
+      if (ausgabe.includes('ACHTUNG') || '_Adresse prüfen' in eigenschaften(p)) pruefen = true;
+    }
     items.push({
       itemReferenceId: p.id.split('/').pop(), productUid: PRODUKT[breite], quantity: p.currentQuantity,
       files: [{ type: 'default', url: `${DATEI_URL}/druck/${name}` }],
@@ -162,10 +177,12 @@ async function durchlauf() {
   speichern();
   for (const o of await bestellungen(`financial_status:paid AND created_at:>=${stand.seit}`)) {
     if (stand.fertig[o.id] || o.cancelledAt || o.displayFinancialStatus !== 'PAID' || (o.test && env.TESTS !== '1')) continue;
-    const posten = o.lineItems.nodes.filter((p) => p.currentQuantity > 0 && eigenschaften(p).Adresse && eigenschaften(p)['PLZ Ort']);
+    const liste = listeLesen();
+    const posten = o.lineItems.nodes.filter((p) => p.currentQuantity > 0
+      && (liste[p.title] || (eigenschaften(p).Adresse && eigenschaften(p)['PLZ Ort'])));
     if (!posten.length) continue;
     try {
-      const ergebnis = await bearbeiten(o, posten);
+      const ergebnis = await bearbeiten(o, posten, liste);
       stand.fertig[o.id] = { name: o.name, ...ergebnis };
       speichern();
       log(o.name, ergebnis.hinweis);
@@ -184,6 +201,7 @@ async function pruefen() {
   log('Shopify: ok, Lieferadresse', adresseLesbar ? 'lesbar' : 'gesperrt (du trägst sie in Gelato selbst ein)');
   await gelato('/v4/orders:search', { limit: 1 });
   log('Gelato: ok');
+  log('Fertige Poster mit Druckdatei:', Object.keys(listeLesen()).length);
 }
 
 (async () => {
