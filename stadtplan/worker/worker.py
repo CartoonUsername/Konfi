@@ -46,6 +46,19 @@ def pins():
         neue.insert(i * 7 + 3, pin)
     return neue
 
+def suchtext(p, titel):
+    """Titel und Beschreibung mit den Woertern vorn, nach denen Leute suchen (Ort und Anlass)."""
+    if p["handle"] == "zuhause-poster":
+        return (f"Persönliches Geschenk: {titel}"[:100],
+                p["text"] + " Persönliches Geschenk zum Einzug, zur Hochzeit, zum Jahrestag oder Valentinstag: "
+                "Poster mit Adresse, Koordinaten und Namen.")
+    viertel, stadt = p["ort"].split(", ", 1)
+    art = "Straßennamen-Poster" if p["handle"].startswith("schriftkarte") else "Stadtplan Poster"
+    return (f"{stadt} {viertel} {art}: {titel}"[:100],
+            f"{art} {viertel} in {stadt}, Wandbild ohne Rahmen ab 34 €. Geschenk zum Einzug, Abschied aus {stadt}, "
+            f"zum Geburtstag oder für alle, die {viertel} lieben. {stadt} Deko für die Wohnung.")
+
+
 def baue(jetzt):
     eintraege = []
     erster = start()
@@ -60,12 +73,13 @@ def baue(jetzt):
         quelle, datei = datei, datei.name
         shutil.copyfile(quelle, ZIEL / "medien" / datei)
         bild = f"{FEED}/medien/{datei}"
+        kopf, text = suchtext(p, titel)
         teile.append(
-            f"<item><title>{escape(titel + ' | ' + p['ort'])}</title>"
+            f"<item><title>{escape(kopf)}</title>"
             f"<link>{SHOP}/products/{p['handle']}</link>"
             f"<guid isPermaLink=\"false\">{datei}</guid>"
             f"<pubDate>{format_datetime(wann)}</pubDate>"
-            f"<description>{escape(p['text'])}</description>"
+            f"<description>{escape(text)}</description>"
             f"<enclosure url=\"{bild}\" length=\"{quelle.stat().st_size}\" type=\"image/jpeg\"/></item>")
     xml = ('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
            f"<title>Mellivo</title><link>{SHOP}</link>"
