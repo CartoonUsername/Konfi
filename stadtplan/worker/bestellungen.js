@@ -219,6 +219,12 @@ async function auftraegeKontrollieren(stand, speichern) {
     try {
       a.status = (await gelato(`/v4/orders/${a.gelato}`)).fulfillmentStatus;
     } catch (e) {
+      // 404: der Auftrag wurde bei Gelato geloescht, das wird nur einmal gemeldet
+      if (e.message.includes('antwortet 404')) {
+        a.status = 'canceled';
+        log('PRUEFUNG', a.name, 'bei Gelato geloescht');
+        continue;
+      }
       log('PRUEFUNG', a.name, 'Status nicht abrufbar:', e.message);
       offen++;
       continue;
