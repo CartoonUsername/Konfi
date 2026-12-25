@@ -1,44 +1,170 @@
 [
  {
-  "datei": "shop/zuhause/zuhause-poster-weiss.jpg",
+  "datei": "shop/pins/zuhause-weiss-einzug.jpg",
   "ort": "mit deiner Adresse",
   "handle": "zuhause-poster",
-  "titel": "Geschenk zum Einzug: eure neue Adresse als Poster",
-  "text": "Eine Karte rund um die neue Wohnung, mit Herz auf dem Haus, Namen und Datum. Ab 34 €."
+  "titel": "Geschenk zum Einzug: Eure neue Adresse als Poster",
+  "text": "Geschenk zum Einzug: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
  },
  {
-  "datei": "shop/zuhause/zuhause-poster-salbei.jpg",
-  "ort": "mit deiner Adresse",
-  "handle": "zuhause-poster",
-  "titel": "Hochzeitsgeschenk: der Ort, an dem alles anfing",
-  "text": "Euer Ort als Poster in Herzform, mit Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
+  "datei": "shop/pins/stadtplan-poster-ehrenfeld-koln_wand.jpg",
+  "ort": "Ehrenfeld, Köln",
+  "handle": "stadtplan-poster-ehrenfeld-koln",
+  "titel": "Für alle, die Ehrenfeld lieben",
+  "text": "Stadtplan-Poster Ehrenfeld in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
-  "datei": "shop/zuhause/zuhause-poster-schwarz.jpg",
-  "ort": "mit deiner Adresse",
-  "handle": "zuhause-poster",
-  "titel": "Geschenk zum Valentinstag: euer Zuhause als Herz",
-  "text": "Adresse eingeben, Vorschau ansehen, bestellen. Am besten bis Anfang Februar."
+  "datei": "shop/pins/schriftkarte-ehrenfeld-koln_wand.jpg",
+  "ort": "Ehrenfeld, Köln",
+  "handle": "schriftkarte-ehrenfeld-koln",
+  "titel": "Für alle, die Ehrenfeld lieben",
+  "text": "Schriftkarte Ehrenfeld in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
-  "datei": "shop/zuhause/zuhause-poster-haeuser.jpg",
+  "datei": "shop/pins/stadtplan-poster-nippes-koln_wand.jpg",
+  "ort": "Nippes, Köln",
+  "handle": "stadtplan-poster-nippes-koln",
+  "titel": "Für alle, die Nippes lieben",
+  "text": "Stadtplan-Poster Nippes in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-nippes-koln_wand.jpg",
+  "ort": "Nippes, Köln",
+  "handle": "schriftkarte-nippes-koln",
+  "titel": "Für alle, die Nippes lieben",
+  "text": "Schriftkarte Nippes in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-kreuzberg-berlin_wand.jpg",
+  "ort": "Kreuzberg, Berlin",
+  "handle": "stadtplan-poster-kreuzberg-berlin",
+  "titel": "Für alle, die Kreuzberg lieben",
+  "text": "Stadtplan-Poster Kreuzberg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-kreuzberg-berlin_wand.jpg",
+  "ort": "Kreuzberg, Berlin",
+  "handle": "schriftkarte-kreuzberg-berlin",
+  "titel": "Für alle, die Kreuzberg lieben",
+  "text": "Schriftkarte Kreuzberg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-prenzlauer-berg-berlin_wand.jpg",
+  "ort": "Prenzlauer Berg, Berlin",
+  "handle": "stadtplan-poster-prenzlauer-berg-berlin",
+  "titel": "Für alle, die Prenzlauer Berg lieben",
+  "text": "Stadtplan-Poster Prenzlauer Berg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-prenzlauer-berg-berlin_wand.jpg",
+  "ort": "Prenzlauer Berg, Berlin",
+  "handle": "schriftkarte-prenzlauer-berg-berlin",
+  "titel": "Für alle, die Prenzlauer Berg lieben",
+  "text": "Schriftkarte Prenzlauer Berg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-eppendorf-hamburg_wand.jpg",
+  "ort": "Eppendorf, Hamburg",
+  "handle": "stadtplan-poster-eppendorf-hamburg",
+  "titel": "Für alle, die Eppendorf lieben",
+  "text": "Stadtplan-Poster Eppendorf in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/zuhause-weiss-hochzeit.jpg",
   "ort": "mit deiner Adresse",
   "handle": "zuhause-poster",
-  "titel": "Unser Zuhause als Poster",
-  "text": "Dein Haus markiert, die Straßen drumherum, darunter eure Namen. Ab 34 €."
+  "titel": "Geschenk zur Hochzeit: Der Ort, an dem alles anfing",
+  "text": "Geschenk zur Hochzeit: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-eppendorf-hamburg_wand.jpg",
+  "ort": "Eppendorf, Hamburg",
+  "handle": "schriftkarte-eppendorf-hamburg",
+  "titel": "Für alle, die Eppendorf lieben",
+  "text": "Schriftkarte Eppendorf in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-winterhude-hamburg_wand.jpg",
+  "ort": "Winterhude, Hamburg",
+  "handle": "stadtplan-poster-winterhude-hamburg",
+  "titel": "Für alle, die Winterhude lieben",
+  "text": "Stadtplan-Poster Winterhude in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-winterhude-hamburg_wand.jpg",
+  "ort": "Winterhude, Hamburg",
+  "handle": "schriftkarte-winterhude-hamburg",
+  "titel": "Für alle, die Winterhude lieben",
+  "text": "Schriftkarte Winterhude in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-haidhausen-munchen_wand.jpg",
+  "ort": "Haidhausen, München",
+  "handle": "stadtplan-poster-haidhausen-munchen",
+  "titel": "Für alle, die Haidhausen lieben",
+  "text": "Stadtplan-Poster Haidhausen in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-haidhausen-munchen_wand.jpg",
+  "ort": "Haidhausen, München",
+  "handle": "schriftkarte-haidhausen-munchen",
+  "titel": "Für alle, die Haidhausen lieben",
+  "text": "Schriftkarte Haidhausen in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-schwabing-munchen_wand.jpg",
+  "ort": "Schwabing, München",
+  "handle": "stadtplan-poster-schwabing-munchen",
+  "titel": "Für alle, die Schwabing lieben",
+  "text": "Stadtplan-Poster Schwabing in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-schwabing-munchen_wand.jpg",
+  "ort": "Schwabing, München",
+  "handle": "schriftkarte-schwabing-munchen",
+  "titel": "Für alle, die Schwabing lieben",
+  "text": "Schriftkarte Schwabing in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-plagwitz-leipzig_wand.jpg",
+  "ort": "Plagwitz, Leipzig",
+  "handle": "stadtplan-poster-plagwitz-leipzig",
+  "titel": "Für alle, die Plagwitz lieben",
+  "text": "Stadtplan-Poster Plagwitz in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-plagwitz-leipzig_wand.jpg",
+  "ort": "Plagwitz, Leipzig",
+  "handle": "schriftkarte-plagwitz-leipzig",
+  "titel": "Für alle, die Plagwitz lieben",
+  "text": "Schriftkarte Plagwitz in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/zuhause-weiss-valentin.jpg",
+  "ort": "mit deiner Adresse",
+  "handle": "zuhause-poster",
+  "titel": "Zum Valentinstag: Mit Herz auf eurem Haus",
+  "text": "Zum Valentinstag: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-sudvorstadt-leipzig_wand.jpg",
+  "ort": "Südvorstadt, Leipzig",
+  "handle": "stadtplan-poster-sudvorstadt-leipzig",
+  "titel": "Für alle, die Südvorstadt lieben",
+  "text": "Stadtplan-Poster Südvorstadt in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-sudvorstadt-leipzig_wand.jpg",
+  "ort": "Südvorstadt, Leipzig",
+  "handle": "schriftkarte-sudvorstadt-leipzig",
+  "titel": "Für alle, die Südvorstadt lieben",
+  "text": "Schriftkarte Südvorstadt in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
   "datei": "shop/neu/stadtplan-poster-bornheim-frankfurt-am-main_wand.jpg",
   "ort": "Bornheim, Frankfurt am Main",
   "handle": "stadtplan-poster-bornheim-frankfurt-am-main",
   "titel": "Für alle, die Bornheim lieben",
-  "text": "Stadtplan-Poster Bornheim in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
-  "datei": "shop/neu/stadtplan-poster-bornheim-frankfurt-am-main_titel.jpg",
-  "ort": "Bornheim, Frankfurt am Main",
-  "handle": "stadtplan-poster-bornheim-frankfurt-am-main",
-  "titel": "Dein Viertel als Poster: Bornheim",
   "text": "Stadtplan-Poster Bornheim in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
@@ -49,24 +175,10 @@
   "text": "Schriftkarte Bornheim in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
-  "datei": "shop/neu/schriftkarte-bornheim-frankfurt-am-main_titel.jpg",
-  "ort": "Bornheim, Frankfurt am Main",
-  "handle": "schriftkarte-bornheim-frankfurt-am-main",
-  "titel": "Dein Viertel als Poster: Bornheim",
-  "text": "Schriftkarte Bornheim in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
   "datei": "shop/neu/stadtplan-poster-sachsenhausen-nord-frankfurt-am-main_wand.jpg",
   "ort": "Sachsenhausen-Nord, Frankfurt am Main",
   "handle": "stadtplan-poster-sachsenhausen-nord-frankfurt-am-main",
   "titel": "Für alle, die Sachsenhausen-Nord lieben",
-  "text": "Stadtplan-Poster Sachsenhausen-Nord in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
-  "datei": "shop/neu/stadtplan-poster-sachsenhausen-nord-frankfurt-am-main_titel.jpg",
-  "ort": "Sachsenhausen-Nord, Frankfurt am Main",
-  "handle": "stadtplan-poster-sachsenhausen-nord-frankfurt-am-main",
-  "titel": "Dein Viertel als Poster: Sachsenhausen-Nord",
   "text": "Stadtplan-Poster Sachsenhausen-Nord in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
@@ -77,24 +189,10 @@
   "text": "Schriftkarte Sachsenhausen-Nord in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
-  "datei": "shop/neu/schriftkarte-sachsenhausen-nord-frankfurt-am-main_titel.jpg",
-  "ort": "Sachsenhausen-Nord, Frankfurt am Main",
-  "handle": "schriftkarte-sachsenhausen-nord-frankfurt-am-main",
-  "titel": "Dein Viertel als Poster: Sachsenhausen-Nord",
-  "text": "Schriftkarte Sachsenhausen-Nord in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
   "datei": "shop/neu/stadtplan-poster-stuttgart-mitte-stuttgart_wand.jpg",
   "ort": "Stuttgart-Mitte, Stuttgart",
   "handle": "stadtplan-poster-stuttgart-mitte-stuttgart",
   "titel": "Für alle, die Stuttgart-Mitte lieben",
-  "text": "Stadtplan-Poster Stuttgart-Mitte in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
-  "datei": "shop/neu/stadtplan-poster-stuttgart-mitte-stuttgart_titel.jpg",
-  "ort": "Stuttgart-Mitte, Stuttgart",
-  "handle": "stadtplan-poster-stuttgart-mitte-stuttgart",
-  "titel": "Dein Viertel als Poster: Stuttgart-Mitte",
   "text": "Stadtplan-Poster Stuttgart-Mitte in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
@@ -105,13 +203,6 @@
   "text": "Schriftkarte Stuttgart-Mitte in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
-  "datei": "shop/neu/schriftkarte-stuttgart-mitte-stuttgart_titel.jpg",
-  "ort": "Stuttgart-Mitte, Stuttgart",
-  "handle": "schriftkarte-stuttgart-mitte-stuttgart",
-  "titel": "Dein Viertel als Poster: Stuttgart-Mitte",
-  "text": "Schriftkarte Stuttgart-Mitte in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
   "datei": "shop/neu/stadtplan-poster-bad-cannstatt-stuttgart_wand.jpg",
   "ort": "Bad Cannstatt, Stuttgart",
   "handle": "stadtplan-poster-bad-cannstatt-stuttgart",
@@ -119,24 +210,17 @@
   "text": "Stadtplan-Poster Bad Cannstatt in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
-  "datei": "shop/neu/stadtplan-poster-bad-cannstatt-stuttgart_titel.jpg",
-  "ort": "Bad Cannstatt, Stuttgart",
-  "handle": "stadtplan-poster-bad-cannstatt-stuttgart",
-  "titel": "Dein Viertel als Poster: Bad Cannstatt",
-  "text": "Stadtplan-Poster Bad Cannstatt in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+  "datei": "shop/pins/zuhause-weiss-jahrestag.jpg",
+  "ort": "mit deiner Adresse",
+  "handle": "zuhause-poster",
+  "titel": "Zum Jahrestag: Euer Ort, eure Namen, euer Datum",
+  "text": "Zum Jahrestag: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
  },
  {
   "datei": "shop/neu/schriftkarte-bad-cannstatt-stuttgart_wand.jpg",
   "ort": "Bad Cannstatt, Stuttgart",
   "handle": "schriftkarte-bad-cannstatt-stuttgart",
   "titel": "Für alle, die Bad Cannstatt lieben",
-  "text": "Schriftkarte Bad Cannstatt in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
-  "datei": "shop/neu/schriftkarte-bad-cannstatt-stuttgart_titel.jpg",
-  "ort": "Bad Cannstatt, Stuttgart",
-  "handle": "schriftkarte-bad-cannstatt-stuttgart",
-  "titel": "Dein Viertel als Poster: Bad Cannstatt",
   "text": "Schriftkarte Bad Cannstatt in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
@@ -147,24 +231,10 @@
   "text": "Stadtplan-Poster Flingern-Nord in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
-  "datei": "shop/neu/stadtplan-poster-flingern-nord-duesseldorf_titel.jpg",
-  "ort": "Flingern-Nord, Düsseldorf",
-  "handle": "stadtplan-poster-flingern-nord-duesseldorf",
-  "titel": "Dein Viertel als Poster: Flingern-Nord",
-  "text": "Stadtplan-Poster Flingern-Nord in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
   "datei": "shop/neu/schriftkarte-flingern-nord-duesseldorf_wand.jpg",
   "ort": "Flingern-Nord, Düsseldorf",
   "handle": "schriftkarte-flingern-nord-duesseldorf",
   "titel": "Für alle, die Flingern-Nord lieben",
-  "text": "Schriftkarte Flingern-Nord in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
-  "datei": "shop/neu/schriftkarte-flingern-nord-duesseldorf_titel.jpg",
-  "ort": "Flingern-Nord, Düsseldorf",
-  "handle": "schriftkarte-flingern-nord-duesseldorf",
-  "titel": "Dein Viertel als Poster: Flingern-Nord",
   "text": "Schriftkarte Flingern-Nord in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
@@ -175,24 +245,10 @@
   "text": "Stadtplan-Poster Pempelfort in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
-  "datei": "shop/neu/stadtplan-poster-pempelfort-duesseldorf_titel.jpg",
-  "ort": "Pempelfort, Düsseldorf",
-  "handle": "stadtplan-poster-pempelfort-duesseldorf",
-  "titel": "Dein Viertel als Poster: Pempelfort",
-  "text": "Stadtplan-Poster Pempelfort in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
   "datei": "shop/neu/schriftkarte-pempelfort-duesseldorf_wand.jpg",
   "ort": "Pempelfort, Düsseldorf",
   "handle": "schriftkarte-pempelfort-duesseldorf",
   "titel": "Für alle, die Pempelfort lieben",
-  "text": "Schriftkarte Pempelfort in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
-  "datei": "shop/neu/schriftkarte-pempelfort-duesseldorf_titel.jpg",
-  "ort": "Pempelfort, Düsseldorf",
-  "handle": "schriftkarte-pempelfort-duesseldorf",
-  "titel": "Dein Viertel als Poster: Pempelfort",
   "text": "Schriftkarte Pempelfort in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
@@ -203,24 +259,10 @@
   "text": "Stadtplan-Poster Äußere Neustadt in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
-  "datei": "shop/neu/stadtplan-poster-aeussere-neustadt-dresden_titel.jpg",
-  "ort": "Äußere Neustadt, Dresden",
-  "handle": "stadtplan-poster-aeussere-neustadt-dresden",
-  "titel": "Dein Viertel als Poster: Äußere Neustadt",
-  "text": "Stadtplan-Poster Äußere Neustadt in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
   "datei": "shop/neu/schriftkarte-aeussere-neustadt-dresden_wand.jpg",
   "ort": "Äußere Neustadt, Dresden",
   "handle": "schriftkarte-aeussere-neustadt-dresden",
   "titel": "Für alle, die Äußere Neustadt lieben",
-  "text": "Schriftkarte Äußere Neustadt in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
-  "datei": "shop/neu/schriftkarte-aeussere-neustadt-dresden_titel.jpg",
-  "ort": "Äußere Neustadt, Dresden",
-  "handle": "schriftkarte-aeussere-neustadt-dresden",
-  "titel": "Dein Viertel als Poster: Äußere Neustadt",
   "text": "Schriftkarte Äußere Neustadt in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
@@ -231,13 +273,6 @@
   "text": "Stadtplan-Poster Blasewitz in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
-  "datei": "shop/neu/stadtplan-poster-blasewitz-dresden_titel.jpg",
-  "ort": "Blasewitz, Dresden",
-  "handle": "stadtplan-poster-blasewitz-dresden",
-  "titel": "Dein Viertel als Poster: Blasewitz",
-  "text": "Stadtplan-Poster Blasewitz in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
   "datei": "shop/neu/schriftkarte-blasewitz-dresden_wand.jpg",
   "ort": "Blasewitz, Dresden",
   "handle": "schriftkarte-blasewitz-dresden",
@@ -245,24 +280,17 @@
   "text": "Schriftkarte Blasewitz in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
-  "datei": "shop/neu/schriftkarte-blasewitz-dresden_titel.jpg",
-  "ort": "Blasewitz, Dresden",
-  "handle": "schriftkarte-blasewitz-dresden",
-  "titel": "Dein Viertel als Poster: Blasewitz",
-  "text": "Schriftkarte Blasewitz in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+  "datei": "shop/pins/zuhause-salbei-einzug.jpg",
+  "ort": "mit deiner Adresse",
+  "handle": "zuhause-poster",
+  "titel": "Geschenk zum Einzug: Eure neue Adresse als Poster",
+  "text": "Geschenk zum Einzug: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
  },
  {
   "datei": "shop/neu/stadtplan-poster-linden-nord-hannover_wand.jpg",
   "ort": "Linden-Nord, Hannover",
   "handle": "stadtplan-poster-linden-nord-hannover",
   "titel": "Für alle, die Linden-Nord lieben",
-  "text": "Stadtplan-Poster Linden-Nord in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
-  "datei": "shop/neu/stadtplan-poster-linden-nord-hannover_titel.jpg",
-  "ort": "Linden-Nord, Hannover",
-  "handle": "stadtplan-poster-linden-nord-hannover",
-  "titel": "Dein Viertel als Poster: Linden-Nord",
   "text": "Stadtplan-Poster Linden-Nord in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
@@ -273,24 +301,10 @@
   "text": "Schriftkarte Linden-Nord in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
-  "datei": "shop/neu/schriftkarte-linden-nord-hannover_titel.jpg",
-  "ort": "Linden-Nord, Hannover",
-  "handle": "schriftkarte-linden-nord-hannover",
-  "titel": "Dein Viertel als Poster: Linden-Nord",
-  "text": "Schriftkarte Linden-Nord in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
   "datei": "shop/neu/stadtplan-poster-list-hannover_wand.jpg",
   "ort": "List, Hannover",
   "handle": "stadtplan-poster-list-hannover",
   "titel": "Für alle, die List lieben",
-  "text": "Stadtplan-Poster List in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
- },
- {
-  "datei": "shop/neu/stadtplan-poster-list-hannover_titel.jpg",
-  "ort": "List, Hannover",
-  "handle": "stadtplan-poster-list-hannover",
-  "titel": "Dein Viertel als Poster: List",
   "text": "Stadtplan-Poster List in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
@@ -301,10 +315,1480 @@
   "text": "Schriftkarte List in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  },
  {
+  "datei": "shop/titel/ehrenfeld_koln_papier_titel.jpg",
+  "ort": "Ehrenfeld, Köln",
+  "handle": "stadtplan-poster-ehrenfeld-koln",
+  "titel": "Dein Viertel als Poster: Ehrenfeld",
+  "text": "Stadtplan-Poster Ehrenfeld in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/schrift_ehrenfeld_titel.jpg",
+  "ort": "Ehrenfeld, Köln",
+  "handle": "schriftkarte-ehrenfeld-koln",
+  "titel": "Dein Viertel als Poster: Ehrenfeld",
+  "text": "Schriftkarte Ehrenfeld in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/nippes_koln_salbei_titel.jpg",
+  "ort": "Nippes, Köln",
+  "handle": "stadtplan-poster-nippes-koln",
+  "titel": "Dein Viertel als Poster: Nippes",
+  "text": "Stadtplan-Poster Nippes in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/schrift_nippes_titel.jpg",
+  "ort": "Nippes, Köln",
+  "handle": "schriftkarte-nippes-koln",
+  "titel": "Dein Viertel als Poster: Nippes",
+  "text": "Schriftkarte Nippes in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/kreuzberg_berlin_nacht_titel.jpg",
+  "ort": "Kreuzberg, Berlin",
+  "handle": "stadtplan-poster-kreuzberg-berlin",
+  "titel": "Dein Viertel als Poster: Kreuzberg",
+  "text": "Stadtplan-Poster Kreuzberg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/zuhause-salbei-hochzeit.jpg",
+  "ort": "mit deiner Adresse",
+  "handle": "zuhause-poster",
+  "titel": "Geschenk zur Hochzeit: Der Ort, an dem alles anfing",
+  "text": "Geschenk zur Hochzeit: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
+ },
+ {
+  "datei": "shop/titel/schrift_kreuzberg_titel.jpg",
+  "ort": "Kreuzberg, Berlin",
+  "handle": "schriftkarte-kreuzberg-berlin",
+  "titel": "Dein Viertel als Poster: Kreuzberg",
+  "text": "Schriftkarte Kreuzberg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/prenzlauer-berg_berlin_tinte_titel.jpg",
+  "ort": "Prenzlauer Berg, Berlin",
+  "handle": "stadtplan-poster-prenzlauer-berg-berlin",
+  "titel": "Dein Viertel als Poster: Prenzlauer Berg",
+  "text": "Stadtplan-Poster Prenzlauer Berg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/schrift_prenzlauer-berg_titel.jpg",
+  "ort": "Prenzlauer Berg, Berlin",
+  "handle": "schriftkarte-prenzlauer-berg-berlin",
+  "titel": "Dein Viertel als Poster: Prenzlauer Berg",
+  "text": "Schriftkarte Prenzlauer Berg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/eppendorf_hamburg_salbei_titel.jpg",
+  "ort": "Eppendorf, Hamburg",
+  "handle": "stadtplan-poster-eppendorf-hamburg",
+  "titel": "Dein Viertel als Poster: Eppendorf",
+  "text": "Stadtplan-Poster Eppendorf in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/schrift_eppendorf_titel.jpg",
+  "ort": "Eppendorf, Hamburg",
+  "handle": "schriftkarte-eppendorf-hamburg",
+  "titel": "Dein Viertel als Poster: Eppendorf",
+  "text": "Schriftkarte Eppendorf in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/winterhude_hamburg_blaupause_titel.jpg",
+  "ort": "Winterhude, Hamburg",
+  "handle": "stadtplan-poster-winterhude-hamburg",
+  "titel": "Dein Viertel als Poster: Winterhude",
+  "text": "Stadtplan-Poster Winterhude in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/schrift_winterhude_titel.jpg",
+  "ort": "Winterhude, Hamburg",
+  "handle": "schriftkarte-winterhude-hamburg",
+  "titel": "Dein Viertel als Poster: Winterhude",
+  "text": "Schriftkarte Winterhude in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/haidhausen_munchen_terracotta_titel.jpg",
+  "ort": "Haidhausen, München",
+  "handle": "stadtplan-poster-haidhausen-munchen",
+  "titel": "Dein Viertel als Poster: Haidhausen",
+  "text": "Stadtplan-Poster Haidhausen in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/schrift_haidhausen_titel.jpg",
+  "ort": "Haidhausen, München",
+  "handle": "schriftkarte-haidhausen-munchen",
+  "titel": "Dein Viertel als Poster: Haidhausen",
+  "text": "Schriftkarte Haidhausen in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/zuhause-salbei-valentin.jpg",
+  "ort": "mit deiner Adresse",
+  "handle": "zuhause-poster",
+  "titel": "Zum Valentinstag: Mit Herz auf eurem Haus",
+  "text": "Zum Valentinstag: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
+ },
+ {
+  "datei": "shop/titel/schwabing_munchen_papier_titel.jpg",
+  "ort": "Schwabing, München",
+  "handle": "stadtplan-poster-schwabing-munchen",
+  "titel": "Dein Viertel als Poster: Schwabing",
+  "text": "Stadtplan-Poster Schwabing in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/schrift_schwabing_titel.jpg",
+  "ort": "Schwabing, München",
+  "handle": "schriftkarte-schwabing-munchen",
+  "titel": "Dein Viertel als Poster: Schwabing",
+  "text": "Schriftkarte Schwabing in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/plagwitz_leipzig_tinte_titel.jpg",
+  "ort": "Plagwitz, Leipzig",
+  "handle": "stadtplan-poster-plagwitz-leipzig",
+  "titel": "Dein Viertel als Poster: Plagwitz",
+  "text": "Stadtplan-Poster Plagwitz in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/schrift_plagwitz_titel.jpg",
+  "ort": "Plagwitz, Leipzig",
+  "handle": "schriftkarte-plagwitz-leipzig",
+  "titel": "Dein Viertel als Poster: Plagwitz",
+  "text": "Schriftkarte Plagwitz in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/sudvorstadt_leipzig_terracotta_titel.jpg",
+  "ort": "Südvorstadt, Leipzig",
+  "handle": "stadtplan-poster-sudvorstadt-leipzig",
+  "titel": "Dein Viertel als Poster: Südvorstadt",
+  "text": "Stadtplan-Poster Südvorstadt in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/titel/schrift_suedvorstadt_titel.jpg",
+  "ort": "Südvorstadt, Leipzig",
+  "handle": "schriftkarte-sudvorstadt-leipzig",
+  "titel": "Dein Viertel als Poster: Südvorstadt",
+  "text": "Schriftkarte Südvorstadt in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-bornheim-frankfurt-am-main_titel.jpg",
+  "ort": "Bornheim, Frankfurt am Main",
+  "handle": "stadtplan-poster-bornheim-frankfurt-am-main",
+  "titel": "Dein Viertel als Poster: Bornheim",
+  "text": "Stadtplan-Poster Bornheim in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-bornheim-frankfurt-am-main_titel.jpg",
+  "ort": "Bornheim, Frankfurt am Main",
+  "handle": "schriftkarte-bornheim-frankfurt-am-main",
+  "titel": "Dein Viertel als Poster: Bornheim",
+  "text": "Schriftkarte Bornheim in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-sachsenhausen-nord-frankfurt-am-main_titel.jpg",
+  "ort": "Sachsenhausen-Nord, Frankfurt am Main",
+  "handle": "stadtplan-poster-sachsenhausen-nord-frankfurt-am-main",
+  "titel": "Dein Viertel als Poster: Sachsenhausen-Nord",
+  "text": "Stadtplan-Poster Sachsenhausen-Nord in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/zuhause-salbei-jahrestag.jpg",
+  "ort": "mit deiner Adresse",
+  "handle": "zuhause-poster",
+  "titel": "Zum Jahrestag: Euer Ort, eure Namen, euer Datum",
+  "text": "Zum Jahrestag: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-sachsenhausen-nord-frankfurt-am-main_titel.jpg",
+  "ort": "Sachsenhausen-Nord, Frankfurt am Main",
+  "handle": "schriftkarte-sachsenhausen-nord-frankfurt-am-main",
+  "titel": "Dein Viertel als Poster: Sachsenhausen-Nord",
+  "text": "Schriftkarte Sachsenhausen-Nord in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-stuttgart-mitte-stuttgart_titel.jpg",
+  "ort": "Stuttgart-Mitte, Stuttgart",
+  "handle": "stadtplan-poster-stuttgart-mitte-stuttgart",
+  "titel": "Dein Viertel als Poster: Stuttgart-Mitte",
+  "text": "Stadtplan-Poster Stuttgart-Mitte in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-stuttgart-mitte-stuttgart_titel.jpg",
+  "ort": "Stuttgart-Mitte, Stuttgart",
+  "handle": "schriftkarte-stuttgart-mitte-stuttgart",
+  "titel": "Dein Viertel als Poster: Stuttgart-Mitte",
+  "text": "Schriftkarte Stuttgart-Mitte in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-bad-cannstatt-stuttgart_titel.jpg",
+  "ort": "Bad Cannstatt, Stuttgart",
+  "handle": "stadtplan-poster-bad-cannstatt-stuttgart",
+  "titel": "Dein Viertel als Poster: Bad Cannstatt",
+  "text": "Stadtplan-Poster Bad Cannstatt in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-bad-cannstatt-stuttgart_titel.jpg",
+  "ort": "Bad Cannstatt, Stuttgart",
+  "handle": "schriftkarte-bad-cannstatt-stuttgart",
+  "titel": "Dein Viertel als Poster: Bad Cannstatt",
+  "text": "Schriftkarte Bad Cannstatt in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-flingern-nord-duesseldorf_titel.jpg",
+  "ort": "Flingern-Nord, Düsseldorf",
+  "handle": "stadtplan-poster-flingern-nord-duesseldorf",
+  "titel": "Dein Viertel als Poster: Flingern-Nord",
+  "text": "Stadtplan-Poster Flingern-Nord in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-flingern-nord-duesseldorf_titel.jpg",
+  "ort": "Flingern-Nord, Düsseldorf",
+  "handle": "schriftkarte-flingern-nord-duesseldorf",
+  "titel": "Dein Viertel als Poster: Flingern-Nord",
+  "text": "Schriftkarte Flingern-Nord in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-pempelfort-duesseldorf_titel.jpg",
+  "ort": "Pempelfort, Düsseldorf",
+  "handle": "stadtplan-poster-pempelfort-duesseldorf",
+  "titel": "Dein Viertel als Poster: Pempelfort",
+  "text": "Stadtplan-Poster Pempelfort in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-pempelfort-duesseldorf_titel.jpg",
+  "ort": "Pempelfort, Düsseldorf",
+  "handle": "schriftkarte-pempelfort-duesseldorf",
+  "titel": "Dein Viertel als Poster: Pempelfort",
+  "text": "Schriftkarte Pempelfort in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/zuhause-schwarz-einzug.jpg",
+  "ort": "mit deiner Adresse",
+  "handle": "zuhause-poster",
+  "titel": "Geschenk zum Einzug: Eure neue Adresse als Poster",
+  "text": "Geschenk zum Einzug: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-aeussere-neustadt-dresden_titel.jpg",
+  "ort": "Äußere Neustadt, Dresden",
+  "handle": "stadtplan-poster-aeussere-neustadt-dresden",
+  "titel": "Dein Viertel als Poster: Äußere Neustadt",
+  "text": "Stadtplan-Poster Äußere Neustadt in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-aeussere-neustadt-dresden_titel.jpg",
+  "ort": "Äußere Neustadt, Dresden",
+  "handle": "schriftkarte-aeussere-neustadt-dresden",
+  "titel": "Dein Viertel als Poster: Äußere Neustadt",
+  "text": "Schriftkarte Äußere Neustadt in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-blasewitz-dresden_titel.jpg",
+  "ort": "Blasewitz, Dresden",
+  "handle": "stadtplan-poster-blasewitz-dresden",
+  "titel": "Dein Viertel als Poster: Blasewitz",
+  "text": "Stadtplan-Poster Blasewitz in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-blasewitz-dresden_titel.jpg",
+  "ort": "Blasewitz, Dresden",
+  "handle": "schriftkarte-blasewitz-dresden",
+  "titel": "Dein Viertel als Poster: Blasewitz",
+  "text": "Schriftkarte Blasewitz in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-linden-nord-hannover_titel.jpg",
+  "ort": "Linden-Nord, Hannover",
+  "handle": "stadtplan-poster-linden-nord-hannover",
+  "titel": "Dein Viertel als Poster: Linden-Nord",
+  "text": "Stadtplan-Poster Linden-Nord in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-linden-nord-hannover_titel.jpg",
+  "ort": "Linden-Nord, Hannover",
+  "handle": "schriftkarte-linden-nord-hannover",
+  "titel": "Dein Viertel als Poster: Linden-Nord",
+  "text": "Schriftkarte Linden-Nord in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-list-hannover_titel.jpg",
+  "ort": "List, Hannover",
+  "handle": "stadtplan-poster-list-hannover",
+  "titel": "Dein Viertel als Poster: List",
+  "text": "Stadtplan-Poster List in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
   "datei": "shop/neu/schriftkarte-list-hannover_titel.jpg",
   "ort": "List, Hannover",
   "handle": "schriftkarte-list-hannover",
   "titel": "Dein Viertel als Poster: List",
+  "text": "Schriftkarte List in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-ehrenfeld-koln_haende.jpg",
+  "ort": "Ehrenfeld, Köln",
+  "handle": "stadtplan-poster-ehrenfeld-koln",
+  "titel": "Geschenkidee für Leute aus Ehrenfeld",
+  "text": "Stadtplan-Poster Ehrenfeld in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/zuhause-schwarz-hochzeit.jpg",
+  "ort": "mit deiner Adresse",
+  "handle": "zuhause-poster",
+  "titel": "Geschenk zur Hochzeit: Der Ort, an dem alles anfing",
+  "text": "Geschenk zur Hochzeit: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-ehrenfeld-koln_haende.jpg",
+  "ort": "Ehrenfeld, Köln",
+  "handle": "schriftkarte-ehrenfeld-koln",
+  "titel": "Geschenkidee für Leute aus Ehrenfeld",
+  "text": "Schriftkarte Ehrenfeld in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-nippes-koln_haende.jpg",
+  "ort": "Nippes, Köln",
+  "handle": "stadtplan-poster-nippes-koln",
+  "titel": "Geschenkidee für Leute aus Nippes",
+  "text": "Stadtplan-Poster Nippes in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-nippes-koln_haende.jpg",
+  "ort": "Nippes, Köln",
+  "handle": "schriftkarte-nippes-koln",
+  "titel": "Geschenkidee für Leute aus Nippes",
+  "text": "Schriftkarte Nippes in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-kreuzberg-berlin_haende.jpg",
+  "ort": "Kreuzberg, Berlin",
+  "handle": "stadtplan-poster-kreuzberg-berlin",
+  "titel": "Geschenkidee für Leute aus Kreuzberg",
+  "text": "Stadtplan-Poster Kreuzberg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-kreuzberg-berlin_haende.jpg",
+  "ort": "Kreuzberg, Berlin",
+  "handle": "schriftkarte-kreuzberg-berlin",
+  "titel": "Geschenkidee für Leute aus Kreuzberg",
+  "text": "Schriftkarte Kreuzberg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-prenzlauer-berg-berlin_haende.jpg",
+  "ort": "Prenzlauer Berg, Berlin",
+  "handle": "stadtplan-poster-prenzlauer-berg-berlin",
+  "titel": "Geschenkidee für Leute aus Prenzlauer Berg",
+  "text": "Stadtplan-Poster Prenzlauer Berg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-prenzlauer-berg-berlin_haende.jpg",
+  "ort": "Prenzlauer Berg, Berlin",
+  "handle": "schriftkarte-prenzlauer-berg-berlin",
+  "titel": "Geschenkidee für Leute aus Prenzlauer Berg",
+  "text": "Schriftkarte Prenzlauer Berg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-eppendorf-hamburg_haende.jpg",
+  "ort": "Eppendorf, Hamburg",
+  "handle": "stadtplan-poster-eppendorf-hamburg",
+  "titel": "Geschenkidee für Leute aus Eppendorf",
+  "text": "Stadtplan-Poster Eppendorf in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-eppendorf-hamburg_haende.jpg",
+  "ort": "Eppendorf, Hamburg",
+  "handle": "schriftkarte-eppendorf-hamburg",
+  "titel": "Geschenkidee für Leute aus Eppendorf",
+  "text": "Schriftkarte Eppendorf in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/zuhause-schwarz-valentin.jpg",
+  "ort": "mit deiner Adresse",
+  "handle": "zuhause-poster",
+  "titel": "Zum Valentinstag: Mit Herz auf eurem Haus",
+  "text": "Zum Valentinstag: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-winterhude-hamburg_haende.jpg",
+  "ort": "Winterhude, Hamburg",
+  "handle": "stadtplan-poster-winterhude-hamburg",
+  "titel": "Geschenkidee für Leute aus Winterhude",
+  "text": "Stadtplan-Poster Winterhude in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-winterhude-hamburg_haende.jpg",
+  "ort": "Winterhude, Hamburg",
+  "handle": "schriftkarte-winterhude-hamburg",
+  "titel": "Geschenkidee für Leute aus Winterhude",
+  "text": "Schriftkarte Winterhude in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-haidhausen-munchen_haende.jpg",
+  "ort": "Haidhausen, München",
+  "handle": "stadtplan-poster-haidhausen-munchen",
+  "titel": "Geschenkidee für Leute aus Haidhausen",
+  "text": "Stadtplan-Poster Haidhausen in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-haidhausen-munchen_haende.jpg",
+  "ort": "Haidhausen, München",
+  "handle": "schriftkarte-haidhausen-munchen",
+  "titel": "Geschenkidee für Leute aus Haidhausen",
+  "text": "Schriftkarte Haidhausen in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-schwabing-munchen_haende.jpg",
+  "ort": "Schwabing, München",
+  "handle": "stadtplan-poster-schwabing-munchen",
+  "titel": "Geschenkidee für Leute aus Schwabing",
+  "text": "Stadtplan-Poster Schwabing in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-schwabing-munchen_haende.jpg",
+  "ort": "Schwabing, München",
+  "handle": "schriftkarte-schwabing-munchen",
+  "titel": "Geschenkidee für Leute aus Schwabing",
+  "text": "Schriftkarte Schwabing in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-plagwitz-leipzig_haende.jpg",
+  "ort": "Plagwitz, Leipzig",
+  "handle": "stadtplan-poster-plagwitz-leipzig",
+  "titel": "Geschenkidee für Leute aus Plagwitz",
+  "text": "Stadtplan-Poster Plagwitz in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-plagwitz-leipzig_haende.jpg",
+  "ort": "Plagwitz, Leipzig",
+  "handle": "schriftkarte-plagwitz-leipzig",
+  "titel": "Geschenkidee für Leute aus Plagwitz",
+  "text": "Schriftkarte Plagwitz in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-sudvorstadt-leipzig_haende.jpg",
+  "ort": "Südvorstadt, Leipzig",
+  "handle": "stadtplan-poster-sudvorstadt-leipzig",
+  "titel": "Geschenkidee für Leute aus Südvorstadt",
+  "text": "Stadtplan-Poster Südvorstadt in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/zuhause-schwarz-jahrestag.jpg",
+  "ort": "mit deiner Adresse",
+  "handle": "zuhause-poster",
+  "titel": "Zum Jahrestag: Euer Ort, eure Namen, euer Datum",
+  "text": "Zum Jahrestag: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-sudvorstadt-leipzig_haende.jpg",
+  "ort": "Südvorstadt, Leipzig",
+  "handle": "schriftkarte-sudvorstadt-leipzig",
+  "titel": "Geschenkidee für Leute aus Südvorstadt",
+  "text": "Schriftkarte Südvorstadt in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-bornheim-frankfurt-am-main_haende.jpg",
+  "ort": "Bornheim, Frankfurt am Main",
+  "handle": "stadtplan-poster-bornheim-frankfurt-am-main",
+  "titel": "Geschenkidee für Leute aus Bornheim",
+  "text": "Stadtplan-Poster Bornheim in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-bornheim-frankfurt-am-main_haende.jpg",
+  "ort": "Bornheim, Frankfurt am Main",
+  "handle": "schriftkarte-bornheim-frankfurt-am-main",
+  "titel": "Geschenkidee für Leute aus Bornheim",
+  "text": "Schriftkarte Bornheim in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-sachsenhausen-nord-frankfurt-am-main_haende.jpg",
+  "ort": "Sachsenhausen-Nord, Frankfurt am Main",
+  "handle": "stadtplan-poster-sachsenhausen-nord-frankfurt-am-main",
+  "titel": "Geschenkidee für Leute aus Sachsenhausen-Nord",
+  "text": "Stadtplan-Poster Sachsenhausen-Nord in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-sachsenhausen-nord-frankfurt-am-main_haende.jpg",
+  "ort": "Sachsenhausen-Nord, Frankfurt am Main",
+  "handle": "schriftkarte-sachsenhausen-nord-frankfurt-am-main",
+  "titel": "Geschenkidee für Leute aus Sachsenhausen-Nord",
+  "text": "Schriftkarte Sachsenhausen-Nord in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-stuttgart-mitte-stuttgart_haende.jpg",
+  "ort": "Stuttgart-Mitte, Stuttgart",
+  "handle": "stadtplan-poster-stuttgart-mitte-stuttgart",
+  "titel": "Geschenkidee für Leute aus Stuttgart-Mitte",
+  "text": "Stadtplan-Poster Stuttgart-Mitte in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-stuttgart-mitte-stuttgart_haende.jpg",
+  "ort": "Stuttgart-Mitte, Stuttgart",
+  "handle": "schriftkarte-stuttgart-mitte-stuttgart",
+  "titel": "Geschenkidee für Leute aus Stuttgart-Mitte",
+  "text": "Schriftkarte Stuttgart-Mitte in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-bad-cannstatt-stuttgart_haende.jpg",
+  "ort": "Bad Cannstatt, Stuttgart",
+  "handle": "stadtplan-poster-bad-cannstatt-stuttgart",
+  "titel": "Geschenkidee für Leute aus Bad Cannstatt",
+  "text": "Stadtplan-Poster Bad Cannstatt in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-bad-cannstatt-stuttgart_haende.jpg",
+  "ort": "Bad Cannstatt, Stuttgart",
+  "handle": "schriftkarte-bad-cannstatt-stuttgart",
+  "titel": "Geschenkidee für Leute aus Bad Cannstatt",
+  "text": "Schriftkarte Bad Cannstatt in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/zuhause-haeuser-einzug.jpg",
+  "ort": "mit deiner Adresse",
+  "handle": "zuhause-poster",
+  "titel": "Geschenk zum Einzug: Eure neue Adresse als Poster",
+  "text": "Geschenk zum Einzug: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-flingern-nord-duesseldorf_haende.jpg",
+  "ort": "Flingern-Nord, Düsseldorf",
+  "handle": "stadtplan-poster-flingern-nord-duesseldorf",
+  "titel": "Geschenkidee für Leute aus Flingern-Nord",
+  "text": "Stadtplan-Poster Flingern-Nord in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-flingern-nord-duesseldorf_haende.jpg",
+  "ort": "Flingern-Nord, Düsseldorf",
+  "handle": "schriftkarte-flingern-nord-duesseldorf",
+  "titel": "Geschenkidee für Leute aus Flingern-Nord",
+  "text": "Schriftkarte Flingern-Nord in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-pempelfort-duesseldorf_haende.jpg",
+  "ort": "Pempelfort, Düsseldorf",
+  "handle": "stadtplan-poster-pempelfort-duesseldorf",
+  "titel": "Geschenkidee für Leute aus Pempelfort",
+  "text": "Stadtplan-Poster Pempelfort in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-pempelfort-duesseldorf_haende.jpg",
+  "ort": "Pempelfort, Düsseldorf",
+  "handle": "schriftkarte-pempelfort-duesseldorf",
+  "titel": "Geschenkidee für Leute aus Pempelfort",
+  "text": "Schriftkarte Pempelfort in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-aeussere-neustadt-dresden_haende.jpg",
+  "ort": "Äußere Neustadt, Dresden",
+  "handle": "stadtplan-poster-aeussere-neustadt-dresden",
+  "titel": "Geschenkidee für Leute aus Äußere Neustadt",
+  "text": "Stadtplan-Poster Äußere Neustadt in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-aeussere-neustadt-dresden_haende.jpg",
+  "ort": "Äußere Neustadt, Dresden",
+  "handle": "schriftkarte-aeussere-neustadt-dresden",
+  "titel": "Geschenkidee für Leute aus Äußere Neustadt",
+  "text": "Schriftkarte Äußere Neustadt in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-blasewitz-dresden_haende.jpg",
+  "ort": "Blasewitz, Dresden",
+  "handle": "stadtplan-poster-blasewitz-dresden",
+  "titel": "Geschenkidee für Leute aus Blasewitz",
+  "text": "Stadtplan-Poster Blasewitz in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-blasewitz-dresden_haende.jpg",
+  "ort": "Blasewitz, Dresden",
+  "handle": "schriftkarte-blasewitz-dresden",
+  "titel": "Geschenkidee für Leute aus Blasewitz",
+  "text": "Schriftkarte Blasewitz in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-linden-nord-hannover_haende.jpg",
+  "ort": "Linden-Nord, Hannover",
+  "handle": "stadtplan-poster-linden-nord-hannover",
+  "titel": "Geschenkidee für Leute aus Linden-Nord",
+  "text": "Stadtplan-Poster Linden-Nord in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/zuhause-haeuser-hochzeit.jpg",
+  "ort": "mit deiner Adresse",
+  "handle": "zuhause-poster",
+  "titel": "Geschenk zur Hochzeit: Der Ort, an dem alles anfing",
+  "text": "Geschenk zur Hochzeit: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-linden-nord-hannover_haende.jpg",
+  "ort": "Linden-Nord, Hannover",
+  "handle": "schriftkarte-linden-nord-hannover",
+  "titel": "Geschenkidee für Leute aus Linden-Nord",
+  "text": "Schriftkarte Linden-Nord in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-list-hannover_haende.jpg",
+  "ort": "List, Hannover",
+  "handle": "stadtplan-poster-list-hannover",
+  "titel": "Geschenkidee für Leute aus List",
+  "text": "Stadtplan-Poster List in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-list-hannover_haende.jpg",
+  "ort": "List, Hannover",
+  "handle": "schriftkarte-list-hannover",
+  "titel": "Geschenkidee für Leute aus List",
+  "text": "Schriftkarte List in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-ehrenfeld-koln_einzug.jpg",
+  "ort": "Ehrenfeld, Köln",
+  "handle": "stadtplan-poster-ehrenfeld-koln",
+  "titel": "Neu in Ehrenfeld? Das passt an die Wand",
+  "text": "Stadtplan-Poster Ehrenfeld in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-ehrenfeld-koln_einzug.jpg",
+  "ort": "Ehrenfeld, Köln",
+  "handle": "schriftkarte-ehrenfeld-koln",
+  "titel": "Neu in Ehrenfeld? Das passt an die Wand",
+  "text": "Schriftkarte Ehrenfeld in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-nippes-koln_einzug.jpg",
+  "ort": "Nippes, Köln",
+  "handle": "stadtplan-poster-nippes-koln",
+  "titel": "Neu in Nippes? Das passt an die Wand",
+  "text": "Stadtplan-Poster Nippes in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-nippes-koln_einzug.jpg",
+  "ort": "Nippes, Köln",
+  "handle": "schriftkarte-nippes-koln",
+  "titel": "Neu in Nippes? Das passt an die Wand",
+  "text": "Schriftkarte Nippes in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-kreuzberg-berlin_einzug.jpg",
+  "ort": "Kreuzberg, Berlin",
+  "handle": "stadtplan-poster-kreuzberg-berlin",
+  "titel": "Neu in Kreuzberg? Das passt an die Wand",
+  "text": "Stadtplan-Poster Kreuzberg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-kreuzberg-berlin_einzug.jpg",
+  "ort": "Kreuzberg, Berlin",
+  "handle": "schriftkarte-kreuzberg-berlin",
+  "titel": "Neu in Kreuzberg? Das passt an die Wand",
+  "text": "Schriftkarte Kreuzberg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/zuhause-haeuser-valentin.jpg",
+  "ort": "mit deiner Adresse",
+  "handle": "zuhause-poster",
+  "titel": "Zum Valentinstag: Mit Herz auf eurem Haus",
+  "text": "Zum Valentinstag: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-prenzlauer-berg-berlin_einzug.jpg",
+  "ort": "Prenzlauer Berg, Berlin",
+  "handle": "stadtplan-poster-prenzlauer-berg-berlin",
+  "titel": "Neu in Prenzlauer Berg? Das passt an die Wand",
+  "text": "Stadtplan-Poster Prenzlauer Berg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-prenzlauer-berg-berlin_einzug.jpg",
+  "ort": "Prenzlauer Berg, Berlin",
+  "handle": "schriftkarte-prenzlauer-berg-berlin",
+  "titel": "Neu in Prenzlauer Berg? Das passt an die Wand",
+  "text": "Schriftkarte Prenzlauer Berg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-eppendorf-hamburg_einzug.jpg",
+  "ort": "Eppendorf, Hamburg",
+  "handle": "stadtplan-poster-eppendorf-hamburg",
+  "titel": "Neu in Eppendorf? Das passt an die Wand",
+  "text": "Stadtplan-Poster Eppendorf in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-eppendorf-hamburg_einzug.jpg",
+  "ort": "Eppendorf, Hamburg",
+  "handle": "schriftkarte-eppendorf-hamburg",
+  "titel": "Neu in Eppendorf? Das passt an die Wand",
+  "text": "Schriftkarte Eppendorf in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-winterhude-hamburg_einzug.jpg",
+  "ort": "Winterhude, Hamburg",
+  "handle": "stadtplan-poster-winterhude-hamburg",
+  "titel": "Neu in Winterhude? Das passt an die Wand",
+  "text": "Stadtplan-Poster Winterhude in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-winterhude-hamburg_einzug.jpg",
+  "ort": "Winterhude, Hamburg",
+  "handle": "schriftkarte-winterhude-hamburg",
+  "titel": "Neu in Winterhude? Das passt an die Wand",
+  "text": "Schriftkarte Winterhude in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-haidhausen-munchen_einzug.jpg",
+  "ort": "Haidhausen, München",
+  "handle": "stadtplan-poster-haidhausen-munchen",
+  "titel": "Neu in Haidhausen? Das passt an die Wand",
+  "text": "Stadtplan-Poster Haidhausen in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-haidhausen-munchen_einzug.jpg",
+  "ort": "Haidhausen, München",
+  "handle": "schriftkarte-haidhausen-munchen",
+  "titel": "Neu in Haidhausen? Das passt an die Wand",
+  "text": "Schriftkarte Haidhausen in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-schwabing-munchen_einzug.jpg",
+  "ort": "Schwabing, München",
+  "handle": "stadtplan-poster-schwabing-munchen",
+  "titel": "Neu in Schwabing? Das passt an die Wand",
+  "text": "Stadtplan-Poster Schwabing in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/zuhause-haeuser-jahrestag.jpg",
+  "ort": "mit deiner Adresse",
+  "handle": "zuhause-poster",
+  "titel": "Zum Jahrestag: Euer Ort, eure Namen, euer Datum",
+  "text": "Zum Jahrestag: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-schwabing-munchen_einzug.jpg",
+  "ort": "Schwabing, München",
+  "handle": "schriftkarte-schwabing-munchen",
+  "titel": "Neu in Schwabing? Das passt an die Wand",
+  "text": "Schriftkarte Schwabing in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-plagwitz-leipzig_einzug.jpg",
+  "ort": "Plagwitz, Leipzig",
+  "handle": "stadtplan-poster-plagwitz-leipzig",
+  "titel": "Neu in Plagwitz? Das passt an die Wand",
+  "text": "Stadtplan-Poster Plagwitz in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-plagwitz-leipzig_einzug.jpg",
+  "ort": "Plagwitz, Leipzig",
+  "handle": "schriftkarte-plagwitz-leipzig",
+  "titel": "Neu in Plagwitz? Das passt an die Wand",
+  "text": "Schriftkarte Plagwitz in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-sudvorstadt-leipzig_einzug.jpg",
+  "ort": "Südvorstadt, Leipzig",
+  "handle": "stadtplan-poster-sudvorstadt-leipzig",
+  "titel": "Neu in Südvorstadt? Das passt an die Wand",
+  "text": "Stadtplan-Poster Südvorstadt in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-sudvorstadt-leipzig_einzug.jpg",
+  "ort": "Südvorstadt, Leipzig",
+  "handle": "schriftkarte-sudvorstadt-leipzig",
+  "titel": "Neu in Südvorstadt? Das passt an die Wand",
+  "text": "Schriftkarte Südvorstadt in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-bornheim-frankfurt-am-main_einzug.jpg",
+  "ort": "Bornheim, Frankfurt am Main",
+  "handle": "stadtplan-poster-bornheim-frankfurt-am-main",
+  "titel": "Neu in Bornheim? Das passt an die Wand",
+  "text": "Stadtplan-Poster Bornheim in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-bornheim-frankfurt-am-main_einzug.jpg",
+  "ort": "Bornheim, Frankfurt am Main",
+  "handle": "schriftkarte-bornheim-frankfurt-am-main",
+  "titel": "Neu in Bornheim? Das passt an die Wand",
+  "text": "Schriftkarte Bornheim in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-sachsenhausen-nord-frankfurt-am-main_einzug.jpg",
+  "ort": "Sachsenhausen-Nord, Frankfurt am Main",
+  "handle": "stadtplan-poster-sachsenhausen-nord-frankfurt-am-main",
+  "titel": "Neu in Sachsenhausen-Nord? Das passt an die Wand",
+  "text": "Stadtplan-Poster Sachsenhausen-Nord in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-sachsenhausen-nord-frankfurt-am-main_einzug.jpg",
+  "ort": "Sachsenhausen-Nord, Frankfurt am Main",
+  "handle": "schriftkarte-sachsenhausen-nord-frankfurt-am-main",
+  "titel": "Neu in Sachsenhausen-Nord? Das passt an die Wand",
+  "text": "Schriftkarte Sachsenhausen-Nord in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-stuttgart-mitte-stuttgart_einzug.jpg",
+  "ort": "Stuttgart-Mitte, Stuttgart",
+  "handle": "stadtplan-poster-stuttgart-mitte-stuttgart",
+  "titel": "Neu in Stuttgart-Mitte? Das passt an die Wand",
+  "text": "Stadtplan-Poster Stuttgart-Mitte in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-stuttgart-mitte-stuttgart_einzug.jpg",
+  "ort": "Stuttgart-Mitte, Stuttgart",
+  "handle": "schriftkarte-stuttgart-mitte-stuttgart",
+  "titel": "Neu in Stuttgart-Mitte? Das passt an die Wand",
+  "text": "Schriftkarte Stuttgart-Mitte in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-bad-cannstatt-stuttgart_einzug.jpg",
+  "ort": "Bad Cannstatt, Stuttgart",
+  "handle": "stadtplan-poster-bad-cannstatt-stuttgart",
+  "titel": "Neu in Bad Cannstatt? Das passt an die Wand",
+  "text": "Stadtplan-Poster Bad Cannstatt in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-bad-cannstatt-stuttgart_einzug.jpg",
+  "ort": "Bad Cannstatt, Stuttgart",
+  "handle": "schriftkarte-bad-cannstatt-stuttgart",
+  "titel": "Neu in Bad Cannstatt? Das passt an die Wand",
+  "text": "Schriftkarte Bad Cannstatt in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-flingern-nord-duesseldorf_einzug.jpg",
+  "ort": "Flingern-Nord, Düsseldorf",
+  "handle": "stadtplan-poster-flingern-nord-duesseldorf",
+  "titel": "Neu in Flingern-Nord? Das passt an die Wand",
+  "text": "Stadtplan-Poster Flingern-Nord in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-flingern-nord-duesseldorf_einzug.jpg",
+  "ort": "Flingern-Nord, Düsseldorf",
+  "handle": "schriftkarte-flingern-nord-duesseldorf",
+  "titel": "Neu in Flingern-Nord? Das passt an die Wand",
+  "text": "Schriftkarte Flingern-Nord in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-pempelfort-duesseldorf_einzug.jpg",
+  "ort": "Pempelfort, Düsseldorf",
+  "handle": "stadtplan-poster-pempelfort-duesseldorf",
+  "titel": "Neu in Pempelfort? Das passt an die Wand",
+  "text": "Stadtplan-Poster Pempelfort in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-pempelfort-duesseldorf_einzug.jpg",
+  "ort": "Pempelfort, Düsseldorf",
+  "handle": "schriftkarte-pempelfort-duesseldorf",
+  "titel": "Neu in Pempelfort? Das passt an die Wand",
+  "text": "Schriftkarte Pempelfort in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-aeussere-neustadt-dresden_einzug.jpg",
+  "ort": "Äußere Neustadt, Dresden",
+  "handle": "stadtplan-poster-aeussere-neustadt-dresden",
+  "titel": "Neu in Äußere Neustadt? Das passt an die Wand",
+  "text": "Stadtplan-Poster Äußere Neustadt in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-aeussere-neustadt-dresden_einzug.jpg",
+  "ort": "Äußere Neustadt, Dresden",
+  "handle": "schriftkarte-aeussere-neustadt-dresden",
+  "titel": "Neu in Äußere Neustadt? Das passt an die Wand",
+  "text": "Schriftkarte Äußere Neustadt in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-blasewitz-dresden_einzug.jpg",
+  "ort": "Blasewitz, Dresden",
+  "handle": "stadtplan-poster-blasewitz-dresden",
+  "titel": "Neu in Blasewitz? Das passt an die Wand",
+  "text": "Stadtplan-Poster Blasewitz in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-blasewitz-dresden_einzug.jpg",
+  "ort": "Blasewitz, Dresden",
+  "handle": "schriftkarte-blasewitz-dresden",
+  "titel": "Neu in Blasewitz? Das passt an die Wand",
+  "text": "Schriftkarte Blasewitz in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-linden-nord-hannover_einzug.jpg",
+  "ort": "Linden-Nord, Hannover",
+  "handle": "stadtplan-poster-linden-nord-hannover",
+  "titel": "Neu in Linden-Nord? Das passt an die Wand",
+  "text": "Stadtplan-Poster Linden-Nord in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-linden-nord-hannover_einzug.jpg",
+  "ort": "Linden-Nord, Hannover",
+  "handle": "schriftkarte-linden-nord-hannover",
+  "titel": "Neu in Linden-Nord? Das passt an die Wand",
+  "text": "Schriftkarte Linden-Nord in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-list-hannover_einzug.jpg",
+  "ort": "List, Hannover",
+  "handle": "stadtplan-poster-list-hannover",
+  "titel": "Neu in List? Das passt an die Wand",
+  "text": "Stadtplan-Poster List in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-list-hannover_einzug.jpg",
+  "ort": "List, Hannover",
+  "handle": "schriftkarte-list-hannover",
+  "titel": "Neu in List? Das passt an die Wand",
+  "text": "Schriftkarte List in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/ehrenfeld_koln_papier_nah.jpg",
+  "ort": "Ehrenfeld, Köln",
+  "handle": "stadtplan-poster-ehrenfeld-koln",
+  "titel": "Ehrenfeld: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Ehrenfeld in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/schrift_ehrenfeld_nah.jpg",
+  "ort": "Ehrenfeld, Köln",
+  "handle": "schriftkarte-ehrenfeld-koln",
+  "titel": "Ehrenfeld: nur aus Straßennamen",
+  "text": "Schriftkarte Ehrenfeld in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/nippes_koln_salbei_nah.jpg",
+  "ort": "Nippes, Köln",
+  "handle": "stadtplan-poster-nippes-koln",
+  "titel": "Nippes: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Nippes in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/schrift_nippes_nah.jpg",
+  "ort": "Nippes, Köln",
+  "handle": "schriftkarte-nippes-koln",
+  "titel": "Nippes: nur aus Straßennamen",
+  "text": "Schriftkarte Nippes in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/kreuzberg_berlin_nacht_nah.jpg",
+  "ort": "Kreuzberg, Berlin",
+  "handle": "stadtplan-poster-kreuzberg-berlin",
+  "titel": "Kreuzberg: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Kreuzberg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/schrift_kreuzberg_nah.jpg",
+  "ort": "Kreuzberg, Berlin",
+  "handle": "schriftkarte-kreuzberg-berlin",
+  "titel": "Kreuzberg: nur aus Straßennamen",
+  "text": "Schriftkarte Kreuzberg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/prenzlauer-berg_berlin_tinte_nah.jpg",
+  "ort": "Prenzlauer Berg, Berlin",
+  "handle": "stadtplan-poster-prenzlauer-berg-berlin",
+  "titel": "Prenzlauer Berg: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Prenzlauer Berg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/schrift_prenzlauer-berg_nah.jpg",
+  "ort": "Prenzlauer Berg, Berlin",
+  "handle": "schriftkarte-prenzlauer-berg-berlin",
+  "titel": "Prenzlauer Berg: nur aus Straßennamen",
+  "text": "Schriftkarte Prenzlauer Berg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/eppendorf_hamburg_salbei_nah.jpg",
+  "ort": "Eppendorf, Hamburg",
+  "handle": "stadtplan-poster-eppendorf-hamburg",
+  "titel": "Eppendorf: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Eppendorf in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/schrift_eppendorf_nah.jpg",
+  "ort": "Eppendorf, Hamburg",
+  "handle": "schriftkarte-eppendorf-hamburg",
+  "titel": "Eppendorf: nur aus Straßennamen",
+  "text": "Schriftkarte Eppendorf in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/winterhude_hamburg_blaupause_nah.jpg",
+  "ort": "Winterhude, Hamburg",
+  "handle": "stadtplan-poster-winterhude-hamburg",
+  "titel": "Winterhude: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Winterhude in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/schrift_winterhude_nah.jpg",
+  "ort": "Winterhude, Hamburg",
+  "handle": "schriftkarte-winterhude-hamburg",
+  "titel": "Winterhude: nur aus Straßennamen",
+  "text": "Schriftkarte Winterhude in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/haidhausen_munchen_terracotta_nah.jpg",
+  "ort": "Haidhausen, München",
+  "handle": "stadtplan-poster-haidhausen-munchen",
+  "titel": "Haidhausen: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Haidhausen in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/schrift_haidhausen_nah.jpg",
+  "ort": "Haidhausen, München",
+  "handle": "schriftkarte-haidhausen-munchen",
+  "titel": "Haidhausen: nur aus Straßennamen",
+  "text": "Schriftkarte Haidhausen in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/schwabing_munchen_papier_nah.jpg",
+  "ort": "Schwabing, München",
+  "handle": "stadtplan-poster-schwabing-munchen",
+  "titel": "Schwabing: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Schwabing in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/schrift_schwabing_nah.jpg",
+  "ort": "Schwabing, München",
+  "handle": "schriftkarte-schwabing-munchen",
+  "titel": "Schwabing: nur aus Straßennamen",
+  "text": "Schriftkarte Schwabing in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/plagwitz_leipzig_tinte_nah.jpg",
+  "ort": "Plagwitz, Leipzig",
+  "handle": "stadtplan-poster-plagwitz-leipzig",
+  "titel": "Plagwitz: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Plagwitz in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/schrift_plagwitz_nah.jpg",
+  "ort": "Plagwitz, Leipzig",
+  "handle": "schriftkarte-plagwitz-leipzig",
+  "titel": "Plagwitz: nur aus Straßennamen",
+  "text": "Schriftkarte Plagwitz in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/sudvorstadt_leipzig_terracotta_nah.jpg",
+  "ort": "Südvorstadt, Leipzig",
+  "handle": "stadtplan-poster-sudvorstadt-leipzig",
+  "titel": "Südvorstadt: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Südvorstadt in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/bilder/schrift_suedvorstadt_nah.jpg",
+  "ort": "Südvorstadt, Leipzig",
+  "handle": "schriftkarte-sudvorstadt-leipzig",
+  "titel": "Südvorstadt: nur aus Straßennamen",
+  "text": "Schriftkarte Südvorstadt in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-bornheim-frankfurt-am-main_nah.jpg",
+  "ort": "Bornheim, Frankfurt am Main",
+  "handle": "stadtplan-poster-bornheim-frankfurt-am-main",
+  "titel": "Bornheim: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Bornheim in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-bornheim-frankfurt-am-main_nah.jpg",
+  "ort": "Bornheim, Frankfurt am Main",
+  "handle": "schriftkarte-bornheim-frankfurt-am-main",
+  "titel": "Bornheim: nur aus Straßennamen",
+  "text": "Schriftkarte Bornheim in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-sachsenhausen-nord-frankfurt-am-main_nah.jpg",
+  "ort": "Sachsenhausen-Nord, Frankfurt am Main",
+  "handle": "stadtplan-poster-sachsenhausen-nord-frankfurt-am-main",
+  "titel": "Sachsenhausen-Nord: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Sachsenhausen-Nord in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-sachsenhausen-nord-frankfurt-am-main_nah.jpg",
+  "ort": "Sachsenhausen-Nord, Frankfurt am Main",
+  "handle": "schriftkarte-sachsenhausen-nord-frankfurt-am-main",
+  "titel": "Sachsenhausen-Nord: nur aus Straßennamen",
+  "text": "Schriftkarte Sachsenhausen-Nord in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-stuttgart-mitte-stuttgart_nah.jpg",
+  "ort": "Stuttgart-Mitte, Stuttgart",
+  "handle": "stadtplan-poster-stuttgart-mitte-stuttgart",
+  "titel": "Stuttgart-Mitte: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Stuttgart-Mitte in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-stuttgart-mitte-stuttgart_nah.jpg",
+  "ort": "Stuttgart-Mitte, Stuttgart",
+  "handle": "schriftkarte-stuttgart-mitte-stuttgart",
+  "titel": "Stuttgart-Mitte: nur aus Straßennamen",
+  "text": "Schriftkarte Stuttgart-Mitte in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-bad-cannstatt-stuttgart_nah.jpg",
+  "ort": "Bad Cannstatt, Stuttgart",
+  "handle": "stadtplan-poster-bad-cannstatt-stuttgart",
+  "titel": "Bad Cannstatt: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Bad Cannstatt in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-bad-cannstatt-stuttgart_nah.jpg",
+  "ort": "Bad Cannstatt, Stuttgart",
+  "handle": "schriftkarte-bad-cannstatt-stuttgart",
+  "titel": "Bad Cannstatt: nur aus Straßennamen",
+  "text": "Schriftkarte Bad Cannstatt in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-flingern-nord-duesseldorf_nah.jpg",
+  "ort": "Flingern-Nord, Düsseldorf",
+  "handle": "stadtplan-poster-flingern-nord-duesseldorf",
+  "titel": "Flingern-Nord: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Flingern-Nord in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-flingern-nord-duesseldorf_nah.jpg",
+  "ort": "Flingern-Nord, Düsseldorf",
+  "handle": "schriftkarte-flingern-nord-duesseldorf",
+  "titel": "Flingern-Nord: nur aus Straßennamen",
+  "text": "Schriftkarte Flingern-Nord in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-pempelfort-duesseldorf_nah.jpg",
+  "ort": "Pempelfort, Düsseldorf",
+  "handle": "stadtplan-poster-pempelfort-duesseldorf",
+  "titel": "Pempelfort: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Pempelfort in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-pempelfort-duesseldorf_nah.jpg",
+  "ort": "Pempelfort, Düsseldorf",
+  "handle": "schriftkarte-pempelfort-duesseldorf",
+  "titel": "Pempelfort: nur aus Straßennamen",
+  "text": "Schriftkarte Pempelfort in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-aeussere-neustadt-dresden_nah.jpg",
+  "ort": "Äußere Neustadt, Dresden",
+  "handle": "stadtplan-poster-aeussere-neustadt-dresden",
+  "titel": "Äußere Neustadt: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Äußere Neustadt in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-aeussere-neustadt-dresden_nah.jpg",
+  "ort": "Äußere Neustadt, Dresden",
+  "handle": "schriftkarte-aeussere-neustadt-dresden",
+  "titel": "Äußere Neustadt: nur aus Straßennamen",
+  "text": "Schriftkarte Äußere Neustadt in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-blasewitz-dresden_nah.jpg",
+  "ort": "Blasewitz, Dresden",
+  "handle": "stadtplan-poster-blasewitz-dresden",
+  "titel": "Blasewitz: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Blasewitz in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-blasewitz-dresden_nah.jpg",
+  "ort": "Blasewitz, Dresden",
+  "handle": "schriftkarte-blasewitz-dresden",
+  "titel": "Blasewitz: nur aus Straßennamen",
+  "text": "Schriftkarte Blasewitz in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-linden-nord-hannover_nah.jpg",
+  "ort": "Linden-Nord, Hannover",
+  "handle": "stadtplan-poster-linden-nord-hannover",
+  "titel": "Linden-Nord: jede Straße beim Namen",
+  "text": "Stadtplan-Poster Linden-Nord in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-linden-nord-hannover_nah.jpg",
+  "ort": "Linden-Nord, Hannover",
+  "handle": "schriftkarte-linden-nord-hannover",
+  "titel": "Linden-Nord: nur aus Straßennamen",
+  "text": "Schriftkarte Linden-Nord in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-list-hannover_nah.jpg",
+  "ort": "List, Hannover",
+  "handle": "stadtplan-poster-list-hannover",
+  "titel": "List: jede Straße beim Namen",
+  "text": "Stadtplan-Poster List in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-list-hannover_nah.jpg",
+  "ort": "List, Hannover",
+  "handle": "schriftkarte-list-hannover",
+  "titel": "List: nur aus Straßennamen",
+  "text": "Schriftkarte List in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-ehrenfeld-koln_tisch.jpg",
+  "ort": "Ehrenfeld, Köln",
+  "handle": "stadtplan-poster-ehrenfeld-koln",
+  "titel": "Ein Stück Köln für dein Zuhause",
+  "text": "Stadtplan-Poster Ehrenfeld in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-ehrenfeld-koln_tisch.jpg",
+  "ort": "Ehrenfeld, Köln",
+  "handle": "schriftkarte-ehrenfeld-koln",
+  "titel": "Ein Stück Köln für dein Zuhause",
+  "text": "Schriftkarte Ehrenfeld in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-nippes-koln_tisch.jpg",
+  "ort": "Nippes, Köln",
+  "handle": "stadtplan-poster-nippes-koln",
+  "titel": "Ein Stück Köln für dein Zuhause",
+  "text": "Stadtplan-Poster Nippes in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-nippes-koln_tisch.jpg",
+  "ort": "Nippes, Köln",
+  "handle": "schriftkarte-nippes-koln",
+  "titel": "Ein Stück Köln für dein Zuhause",
+  "text": "Schriftkarte Nippes in Köln: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-kreuzberg-berlin_tisch.jpg",
+  "ort": "Kreuzberg, Berlin",
+  "handle": "stadtplan-poster-kreuzberg-berlin",
+  "titel": "Ein Stück Berlin für dein Zuhause",
+  "text": "Stadtplan-Poster Kreuzberg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-kreuzberg-berlin_tisch.jpg",
+  "ort": "Kreuzberg, Berlin",
+  "handle": "schriftkarte-kreuzberg-berlin",
+  "titel": "Ein Stück Berlin für dein Zuhause",
+  "text": "Schriftkarte Kreuzberg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-prenzlauer-berg-berlin_tisch.jpg",
+  "ort": "Prenzlauer Berg, Berlin",
+  "handle": "stadtplan-poster-prenzlauer-berg-berlin",
+  "titel": "Ein Stück Berlin für dein Zuhause",
+  "text": "Stadtplan-Poster Prenzlauer Berg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-prenzlauer-berg-berlin_tisch.jpg",
+  "ort": "Prenzlauer Berg, Berlin",
+  "handle": "schriftkarte-prenzlauer-berg-berlin",
+  "titel": "Ein Stück Berlin für dein Zuhause",
+  "text": "Schriftkarte Prenzlauer Berg in Berlin: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-eppendorf-hamburg_tisch.jpg",
+  "ort": "Eppendorf, Hamburg",
+  "handle": "stadtplan-poster-eppendorf-hamburg",
+  "titel": "Ein Stück Hamburg für dein Zuhause",
+  "text": "Stadtplan-Poster Eppendorf in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-eppendorf-hamburg_tisch.jpg",
+  "ort": "Eppendorf, Hamburg",
+  "handle": "schriftkarte-eppendorf-hamburg",
+  "titel": "Ein Stück Hamburg für dein Zuhause",
+  "text": "Schriftkarte Eppendorf in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-winterhude-hamburg_tisch.jpg",
+  "ort": "Winterhude, Hamburg",
+  "handle": "stadtplan-poster-winterhude-hamburg",
+  "titel": "Ein Stück Hamburg für dein Zuhause",
+  "text": "Stadtplan-Poster Winterhude in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-winterhude-hamburg_tisch.jpg",
+  "ort": "Winterhude, Hamburg",
+  "handle": "schriftkarte-winterhude-hamburg",
+  "titel": "Ein Stück Hamburg für dein Zuhause",
+  "text": "Schriftkarte Winterhude in Hamburg: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-haidhausen-munchen_tisch.jpg",
+  "ort": "Haidhausen, München",
+  "handle": "stadtplan-poster-haidhausen-munchen",
+  "titel": "Ein Stück München für dein Zuhause",
+  "text": "Stadtplan-Poster Haidhausen in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-haidhausen-munchen_tisch.jpg",
+  "ort": "Haidhausen, München",
+  "handle": "schriftkarte-haidhausen-munchen",
+  "titel": "Ein Stück München für dein Zuhause",
+  "text": "Schriftkarte Haidhausen in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-schwabing-munchen_tisch.jpg",
+  "ort": "Schwabing, München",
+  "handle": "stadtplan-poster-schwabing-munchen",
+  "titel": "Ein Stück München für dein Zuhause",
+  "text": "Stadtplan-Poster Schwabing in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-schwabing-munchen_tisch.jpg",
+  "ort": "Schwabing, München",
+  "handle": "schriftkarte-schwabing-munchen",
+  "titel": "Ein Stück München für dein Zuhause",
+  "text": "Schriftkarte Schwabing in München: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-plagwitz-leipzig_tisch.jpg",
+  "ort": "Plagwitz, Leipzig",
+  "handle": "stadtplan-poster-plagwitz-leipzig",
+  "titel": "Ein Stück Leipzig für dein Zuhause",
+  "text": "Stadtplan-Poster Plagwitz in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-plagwitz-leipzig_tisch.jpg",
+  "ort": "Plagwitz, Leipzig",
+  "handle": "schriftkarte-plagwitz-leipzig",
+  "titel": "Ein Stück Leipzig für dein Zuhause",
+  "text": "Schriftkarte Plagwitz in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/stadtplan-poster-sudvorstadt-leipzig_tisch.jpg",
+  "ort": "Südvorstadt, Leipzig",
+  "handle": "stadtplan-poster-sudvorstadt-leipzig",
+  "titel": "Ein Stück Leipzig für dein Zuhause",
+  "text": "Stadtplan-Poster Südvorstadt in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/pins/schriftkarte-sudvorstadt-leipzig_tisch.jpg",
+  "ort": "Südvorstadt, Leipzig",
+  "handle": "schriftkarte-sudvorstadt-leipzig",
+  "titel": "Ein Stück Leipzig für dein Zuhause",
+  "text": "Schriftkarte Südvorstadt in Leipzig: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-bornheim-frankfurt-am-main_tisch.jpg",
+  "ort": "Bornheim, Frankfurt am Main",
+  "handle": "stadtplan-poster-bornheim-frankfurt-am-main",
+  "titel": "Ein Stück Frankfurt am Main für dein Zuhause",
+  "text": "Stadtplan-Poster Bornheim in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-bornheim-frankfurt-am-main_tisch.jpg",
+  "ort": "Bornheim, Frankfurt am Main",
+  "handle": "schriftkarte-bornheim-frankfurt-am-main",
+  "titel": "Ein Stück Frankfurt am Main für dein Zuhause",
+  "text": "Schriftkarte Bornheim in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-sachsenhausen-nord-frankfurt-am-main_tisch.jpg",
+  "ort": "Sachsenhausen-Nord, Frankfurt am Main",
+  "handle": "stadtplan-poster-sachsenhausen-nord-frankfurt-am-main",
+  "titel": "Ein Stück Frankfurt am Main für dein Zuhause",
+  "text": "Stadtplan-Poster Sachsenhausen-Nord in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-sachsenhausen-nord-frankfurt-am-main_tisch.jpg",
+  "ort": "Sachsenhausen-Nord, Frankfurt am Main",
+  "handle": "schriftkarte-sachsenhausen-nord-frankfurt-am-main",
+  "titel": "Ein Stück Frankfurt am Main für dein Zuhause",
+  "text": "Schriftkarte Sachsenhausen-Nord in Frankfurt am Main: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-stuttgart-mitte-stuttgart_tisch.jpg",
+  "ort": "Stuttgart-Mitte, Stuttgart",
+  "handle": "stadtplan-poster-stuttgart-mitte-stuttgart",
+  "titel": "Ein Stück Stuttgart für dein Zuhause",
+  "text": "Stadtplan-Poster Stuttgart-Mitte in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-stuttgart-mitte-stuttgart_tisch.jpg",
+  "ort": "Stuttgart-Mitte, Stuttgart",
+  "handle": "schriftkarte-stuttgart-mitte-stuttgart",
+  "titel": "Ein Stück Stuttgart für dein Zuhause",
+  "text": "Schriftkarte Stuttgart-Mitte in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-bad-cannstatt-stuttgart_tisch.jpg",
+  "ort": "Bad Cannstatt, Stuttgart",
+  "handle": "stadtplan-poster-bad-cannstatt-stuttgart",
+  "titel": "Ein Stück Stuttgart für dein Zuhause",
+  "text": "Stadtplan-Poster Bad Cannstatt in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-bad-cannstatt-stuttgart_tisch.jpg",
+  "ort": "Bad Cannstatt, Stuttgart",
+  "handle": "schriftkarte-bad-cannstatt-stuttgart",
+  "titel": "Ein Stück Stuttgart für dein Zuhause",
+  "text": "Schriftkarte Bad Cannstatt in Stuttgart: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-flingern-nord-duesseldorf_tisch.jpg",
+  "ort": "Flingern-Nord, Düsseldorf",
+  "handle": "stadtplan-poster-flingern-nord-duesseldorf",
+  "titel": "Ein Stück Düsseldorf für dein Zuhause",
+  "text": "Stadtplan-Poster Flingern-Nord in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-flingern-nord-duesseldorf_tisch.jpg",
+  "ort": "Flingern-Nord, Düsseldorf",
+  "handle": "schriftkarte-flingern-nord-duesseldorf",
+  "titel": "Ein Stück Düsseldorf für dein Zuhause",
+  "text": "Schriftkarte Flingern-Nord in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-pempelfort-duesseldorf_tisch.jpg",
+  "ort": "Pempelfort, Düsseldorf",
+  "handle": "stadtplan-poster-pempelfort-duesseldorf",
+  "titel": "Ein Stück Düsseldorf für dein Zuhause",
+  "text": "Stadtplan-Poster Pempelfort in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-pempelfort-duesseldorf_tisch.jpg",
+  "ort": "Pempelfort, Düsseldorf",
+  "handle": "schriftkarte-pempelfort-duesseldorf",
+  "titel": "Ein Stück Düsseldorf für dein Zuhause",
+  "text": "Schriftkarte Pempelfort in Düsseldorf: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-aeussere-neustadt-dresden_tisch.jpg",
+  "ort": "Äußere Neustadt, Dresden",
+  "handle": "stadtplan-poster-aeussere-neustadt-dresden",
+  "titel": "Ein Stück Dresden für dein Zuhause",
+  "text": "Stadtplan-Poster Äußere Neustadt in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-aeussere-neustadt-dresden_tisch.jpg",
+  "ort": "Äußere Neustadt, Dresden",
+  "handle": "schriftkarte-aeussere-neustadt-dresden",
+  "titel": "Ein Stück Dresden für dein Zuhause",
+  "text": "Schriftkarte Äußere Neustadt in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-blasewitz-dresden_tisch.jpg",
+  "ort": "Blasewitz, Dresden",
+  "handle": "stadtplan-poster-blasewitz-dresden",
+  "titel": "Ein Stück Dresden für dein Zuhause",
+  "text": "Stadtplan-Poster Blasewitz in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-blasewitz-dresden_tisch.jpg",
+  "ort": "Blasewitz, Dresden",
+  "handle": "schriftkarte-blasewitz-dresden",
+  "titel": "Ein Stück Dresden für dein Zuhause",
+  "text": "Schriftkarte Blasewitz in Dresden: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-linden-nord-hannover_tisch.jpg",
+  "ort": "Linden-Nord, Hannover",
+  "handle": "stadtplan-poster-linden-nord-hannover",
+  "titel": "Ein Stück Hannover für dein Zuhause",
+  "text": "Stadtplan-Poster Linden-Nord in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-linden-nord-hannover_tisch.jpg",
+  "ort": "Linden-Nord, Hannover",
+  "handle": "schriftkarte-linden-nord-hannover",
+  "titel": "Ein Stück Hannover für dein Zuhause",
+  "text": "Schriftkarte Linden-Nord in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/stadtplan-poster-list-hannover_tisch.jpg",
+  "ort": "List, Hannover",
+  "handle": "stadtplan-poster-list-hannover",
+  "titel": "Ein Stück Hannover für dein Zuhause",
+  "text": "Stadtplan-Poster List in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
+ },
+ {
+  "datei": "shop/neu/schriftkarte-list-hannover_tisch.jpg",
+  "ort": "List, Hannover",
+  "handle": "schriftkarte-list-hannover",
+  "titel": "Ein Stück Hannover für dein Zuhause",
   "text": "Schriftkarte List in Hannover: eine Geschenkidee zum Einzug, Abschied oder Geburtstag. Poster ohne Rahmen."
  }
 ]

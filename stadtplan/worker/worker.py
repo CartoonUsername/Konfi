@@ -13,36 +13,50 @@ MARKETING = Path(os.environ.get("MARKETING", HIER.parent / "marketing"))
 ZIEL = Path(os.environ.get("ZIEL", HIER / "www"))
 SHOP = os.environ.get("SHOP", "https://mellivo.de").rstrip("/")
 FEED = os.environ.get("FEED", "https://pins.mellivo.de").rstrip("/")
-START = dt.date.fromisoformat(os.environ.get("START", "2026-12-28"))
-PRO_TAG = int(os.environ.get("PRO_TAG", "3"))
-UHR = (11, 17, 19)  # UTC
+PRO_TAG = int(os.environ.get("PRO_TAG", "10"))
+NEUESTE = 100  # so viele Einträge stehen im Feed; ältere hat Pinterest längst geholt
+
+
+def start():
+    """Erster Lauf = erster Tag, gemerkt im Zielordner. So kommt nie ein ganzer Rückstau auf einmal."""
+    merker = ZIEL / "start.txt"
+    if os.environ.get("START"):
+        return dt.date.fromisoformat(os.environ["START"])
+    if not merker.exists():
+        ZIEL.mkdir(parents=True, exist_ok=True)
+        merker.write_text(dt.datetime.now(dt.timezone.utc).date().isoformat())
+    return dt.date.fromisoformat(merker.read_text().strip())
+
+
+def uhrzeit(slot):
+    """PRO_TAG Zeitpunkte gleichmäßig zwischen 7 und 21 Uhr UTC."""
+    minuten = 7 * 60 + slot * (14 * 60) // PRO_TAG
+    return dt.time(minuten // 60, minuten % 60)
 
 def pins():
-    """Alle Bild-Pins als (Produkt, Bilddatei, Titel). Jeden Tag zuerst ein Pin aus pins_extra.json
-    (Adress-Poster, neue Städte), der Rest aus produkte.json. Muster-Produkte bleiben draußen."""
+    """Alle Bild-Pins als (Produkt, Bilddatei, Titel) aus pins_extra.json und produkte.json.
+    Muster-Produkte bleiben draußen, weil sie nicht bestellbar sind."""
     produkte = [p for p in json.loads((MARKETING / "produkte.json").read_text())
                 if not p["name"].endswith("_muster")]
     alte = [(p, MARKETING / "medien" / f"{p['name']}_{art}.jpg", p[titel])
             for art, titel in (("raum", "kopf"), ("druck", "idee")) for p in produkte]
     neue = [(p, MARKETING.parent / p["datei"], p["titel"])
             for p in json.loads((MARKETING / "pins_extra.json").read_text())]
-    alle = []
-    while alte or neue:
-        alle += neue[:1] + alte[:PRO_TAG - 1]
-        neue, alte = neue[1:], alte[PRO_TAG - 1:]
-    return alle
+    for i, pin in enumerate(alte):       # die ersten Fotos zwischen die neuen mischen
+        neue.insert(i * 7 + 3, pin)
+    return neue
 
 def baue(jetzt):
     eintraege = []
+    erster = start()
     for i, (p, datei, titel) in enumerate(pins()):
         tag, slot = divmod(i, PRO_TAG)
-        wann = dt.datetime.combine(START + dt.timedelta(days=tag),
-                                   dt.time(UHR[slot % len(UHR)], 10), dt.timezone.utc)
+        wann = dt.datetime.combine(erster + dt.timedelta(days=tag), uhrzeit(slot), dt.timezone.utc)
         if wann <= jetzt:
             eintraege.append((wann, p, datei, titel))
     (ZIEL / "medien").mkdir(parents=True, exist_ok=True)
     teile = []
-    for wann, p, datei, titel in reversed(eintraege):
+    for wann, p, datei, titel in reversed(eintraege[-NEUESTE:]):
         quelle, datei = datei, datei.name
         shutil.copyfile(quelle, ZIEL / "medien" / datei)
         bild = f"{FEED}/medien/{datei}"
