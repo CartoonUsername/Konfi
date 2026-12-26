@@ -23,7 +23,8 @@ Z, R = M.Z, M.Z.render
 
 B, H, FPS, DAUER = 1080, 1920, 30, 9.0
 HAKEN = ["Findest du deine Straße?", "Kennst du diese Straße?", "Ist das deine Straße?",
-         "Welche Straße ist das?", "Rate mit: welche Stadt?"]
+         "Welche Straße ist das?", "Rate mit: welche Stadt?", "Wohnst du etwa hier?",
+         "Wer kennt diese Ecke?", "Schon mal hier gewesen?", "Erkennst du das Viertel?"]
 MEHR = [("Lindenthal", "Köln"), ("Sülz", "Köln"), ("Deutz", "Köln"), ("Friedrichshain", "Berlin"),
         ("Neukölln", "Berlin"), ("Charlottenburg", "Berlin"), ("Schöneberg", "Berlin"), ("Altona-Altstadt", "Hamburg"),
         ("Ottensen", "Hamburg"), ("Sternschanze", "Hamburg"), ("Maxvorstadt", "München"), ("Sendling", "München"),
@@ -246,13 +247,13 @@ def video(i, v, stadt, farbe, ziel, tmp):
     def an_der_wand(s):
         t = s - 3.0
         clip_zeigen(c, wand, t, 1.05 - .05 * weich(t / 2.0) + .006 * t)
-        text(c, "Deine Straße an der Wand", 210, 76, dunkel, feld=(1, 1, 1))
+        text(c, szenen.ZEILEN[i % len(szenen.ZEILEN)][0], 210, 72, dunkel, feld=(1, 1, 1))
 
     def angebot(s):
         t = s - 6.0
         clip_zeigen(c, einzug, t + .6, 1.0 + .015 * t)
-        text(c, "Dein Zuhause als Poster", 170, 80, dunkel, feld=(1, 1, 1))
-        text(c, "mit deiner Straße und deinem Namen", 265, 40, dunkel, "Jost", False, feld=(1, 1, 1))
+        text(c, szenen.ZEILEN[i % len(szenen.ZEILEN)][1], 170, 74, dunkel, feld=(1, 1, 1))
+        text(c, "mit Straße, Stadt und Namen", 265, 40, dunkel, "Jost", False, feld=(1, 1, 1))
         text(c, "ab 24 €  ·  mellivo.de", 1580, 62, CREME, "Jost", False, feld=dunkel)
         text(c, "Beispielbild · Rahmen nicht enthalten", 1668, 28, dunkel, "Jost", False, feld=(1, 1, 1))
 

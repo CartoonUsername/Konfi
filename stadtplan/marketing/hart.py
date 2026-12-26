@@ -48,7 +48,7 @@ def ort(nummer, cache):
 
 
 def raum(o, clip, farbe, tmp):
-    a = Namespace(lat=o.lat, lon=o.lon, radius=450, titel=V.szenen.TITEL[o.nummer % 5], namen=V.szenen.NAMEN[o.nummer % len(V.szenen.NAMEN)],
+    a = Namespace(lat=o.lat, lon=o.lon, radius=450, titel=V.szenen.TITEL[o.nummer % len(V.szenen.TITEL)], namen=V.szenen.NAMEN[o.nummer % len(V.szenen.NAMEN)],
                   zeile=f"{o.strasse}  ·  {o.stadt}")
     Z.poster(o.d, a, farbe, f"{tmp}/{farbe}.pdf")
     subprocess.run(["pdftoppm", "-png", "-r", "300", "-singlefile", f"{tmp}/{farbe}.pdf", f"{tmp}/{farbe}"], check=True)
@@ -84,12 +84,17 @@ def stadtkarte(c, o, s, zoom=1.25, herz=True, hervor=1.0, dunkler=.35):
             c.fill()
 
 
+ENDE = ["DEIN ZUHAUSE.", "EURE STRASSE.", "DEIN KIEZ.", "EUER ANFANG.", "DEIN LIEBLINGSORT.", "DEINE STADT.",
+        "EURE ADRESSE.", "DEINE HEIMAT."]
+NUMMER = 0  # Ort des laufenden Videos, fuer wechselnde Zeilen
+
+
 def schluss(c, bilder, t):
     """Gemeinsames Ende: Poster im Raum, Stoss auf jedem Schlag, Preis und Adresse."""
     stoss = .035 * max(0.0, 1 - (t % (SCHLAG * 2)) / .18)
     V.clip_zeigen(c, bilder, t + .4, 1.02 + .012 * t + stoss)
-    text(c, "DEIN ZUHAUSE.", 185, 92, SCHWARZ, FETT, feld=WEISS)
-    text(c, "mit deiner Straße und deinem Namen", 280, 40, SCHWARZ, "Jost", False, feld=WEISS)
+    text(c, ENDE[NUMMER % len(ENDE)], 185, 88, SCHWARZ, FETT, feld=WEISS)
+    text(c, "mit Straße, Stadt und Namen", 280, 40, SCHWARZ, "Jost", False, feld=WEISS)
     text(c, "ab 24 €  ·  mellivo.de", 1575, 66, WEISS, FETT, feld=ROT)
     text(c, "Beispielbild · Rahmen nicht enthalten", 1668, 28, SCHWARZ, "Jost", False, feld=WEISS)
 
@@ -123,7 +128,7 @@ def tempo(o, andere, tmp):
 def gutschein(o, andere, tmp):
     wand, ende = raum(o, "wand", "schwarz", tmp), raum(o, "einzug", "schwarz", tmp)
     a, b, frage, antwort = [("NOCH EINE|VASE?", "WIEDER|SOCKEN?", "IM ERNST?", "SCHENK|IHR ZUHAUSE."),
-                            ("NOCH EIN|GUTSCHEIN?", "NOCH EINE|KERZE?", "ERNSTHAFT?", "SCHENK|IHR ZUHAUSE."),
+                            ("NOCH EIN|GUTSCHEIN?", "NOCH EINE|KERZE?", "ERNSTHAFT?", "SCHENK|IHRE STRASSE."),
                             ("BROT UND|SALZ?", "SCHON|WIEDER?", "GEHT BESSER.", "EINZUG?|DAS HIER.")][o.nummer % 3]
     karten = [(0, SCHWARZ, a.split("|")), (1.2, ROT, b.split("|")), (2.4, SCHWARZ, [frage]),
               (3.2, WEISS, antwort.split("|"))]
@@ -206,7 +211,7 @@ def anfang(o, andere, tmp):
             V.verlauf(c, H, 1200, .95)
             if s < 2.4:
                 wucht(c, [["HIER HAT ALLES", "ANGEFANGEN."], ["EUER ERSTER", "SCHLÜSSEL."],
-                          ["HIER BIST DU", "ZUHAUSE."]][o.nummer % 3], s, y=360, groesse=92)
+                          ["HIER FING", "ALLES AN."]][o.nummer % 3], s, y=360, groesse=92)
             else:
                 wucht(c, ["UND BEI EUCH?"], s - 2.4, y=360, groesse=104)
                 text(c, f"{o.strasse}, {o.stadt}", 1420, 62, CREME, FETT)
@@ -271,6 +276,8 @@ def beat(ziel, schnitte, nummer):
 
 
 def video(name, nummer, aus, cache):
+    global NUMMER
+    NUMMER = nummer
     o = ort(nummer, cache)
     andere = []
     if name == "tempo":  # fuenf weitere Staedte fuer den schnellen Durchlauf

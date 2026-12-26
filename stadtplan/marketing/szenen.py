@@ -19,7 +19,16 @@ NAMEN = ["Lena & Tim", "Familie Yilmaz", "Sara & Paul", "Mia, Ben & Noah", "Juli
          "Familie Rossi", "Kim & Alex", "Familie Schulz", "Ella & Finn", "Familie Kowalski", "Pia & Moritz",
          "Familie Fischer", "Leyla & Jan", "Familie Braun", "Theo, Ida & Frieda", "Familie Petrov",
          "Lisa & Tom", "Familie Richter", "Amira & Yusuf", "Familie Wolf", "Carla & Ben", "Familie Lange"]
-TITEL = ["Zuhause", "Daheim", "Unser Nest", "Zuhause", "Unser Anfang"]
+# Ueberschriften auf dem Poster
+TITEL = ["Zuhause", "Daheim", "Unser Nest", "Lieblingsort", "Unser Anfang", "Hier fing alles an", "Unsere Stadt",
+         "Heimat", "Unser Kiez", "Angekommen", "Wir zwei", "Hier wohnt das Glück", "Unsere erste Wohnung",
+         "Mein Viertel", "Unser Happy Place", "Schlüsselmoment"]
+# Videotexte: (ueber dem Poster an der Wand, Schlusszeile)
+ZEILEN = [("Deine Straße an der Wand", "Dein Zuhause als Poster"), ("Euer erster gemeinsamer Ort", "Eure Straße als Poster"),
+          ("Frisch eingezogen?", "Das Geschenk zum Einzug"), ("Kein Gutschein. Versprochen.", "Ein Geschenk mit Adresse"),
+          ("Da, wo alles anfing", "Euer Ort an der Wand"), ("Für Mama und Papa", "Ihre Straße als Poster"),
+          ("Dein Kiez, dein Bild", "Deine Stadt als Poster"), ("Neue Adresse, neues Bild", "Zum Einzug verschenken"),
+          ("Wo wohnt dein Herz?", "Als Poster für die Wand"), ("Besser als die nächste Vase", "Verschenk ihre Straße")]
 
 
 def ecken(maske):
@@ -88,4 +97,4 @@ def bewegt(bild, saat, bilder=120):
 
 def waehlen(art, nummer):
     namen = sorted(n for n in PUNKT if n.startswith(art))
-    return namen[(nummer * (3 if art == "wand" else 2) + nummer // len(namen)) % len(namen)]
+    return namen[nummer % len(namen)]  # 6 Waende und 5 Haende: 30 verschiedene Paare

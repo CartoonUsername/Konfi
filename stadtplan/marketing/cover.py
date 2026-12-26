@@ -17,7 +17,9 @@ from PIL import Image
 B, H = 1080, 1920
 SCHRIFT = "Inter Display Black"
 DUNKEL, WEISS, ROT = (.05, .05, .06), (1, 1, 1), (.90, .22, .24)
-TITEL = [("DEINE STRASSE", "ALS POSTER"), ("DAS GESCHENK", "ZUM EINZUG"), ("EUER ZUHAUSE", "ALS POSTER")]
+TITEL = [("DEINE STRASSE", "ALS POSTER"), ("DAS GESCHENK", "ZUM EINZUG"), ("EUER ORT", "AN DER WAND"),
+         ("WO ALLES", "ANFING"), ("KEIN", "GUTSCHEIN"), ("DEIN KIEZ", "ALS BILD"), ("NEUE ADRESSE?", "NEUES BILD"),
+         ("FÜR MAMA", "UND PAPA"), ("EUER ERSTES", "ZUHAUSE"), ("DEINE STADT", "DEIN NAME")]
 FARBEN = [(DUNKEL, WEISS, ROT), (ROT, WEISS, DUNKEL), (DUNKEL, WEISS, ROT)]  # Grund, Schrift, Preisfeld
 
 
@@ -41,7 +43,7 @@ def titelbild(video, nummer, tmp):
     ausschnitt = np.array(Image.open(ende).convert("RGBA").crop((0, 450, B, 1450)))[:, :, [2, 1, 0, 3]].copy()
     foto = cairo.ImageSurface.create_for_data(memoryview(ausschnitt).cast("B"), cairo.FORMAT_ARGB32, B, 1000)
 
-    grund, schrift, preis = FARBEN[nummer % 3]
+    grund, schrift, preis = FARBEN[nummer % len(FARBEN)]
     bild = cairo.ImageSurface(cairo.FORMAT_ARGB32, B, H)
     c = cairo.Context(bild)
     c.set_source_rgb(*grund)
@@ -49,7 +51,7 @@ def titelbild(video, nummer, tmp):
     c.set_source_surface(foto, 0, 520)
     c.rectangle(0, 520, B, 1000)
     c.fill()
-    oben, unten = TITEL[nummer % 3]
+    oben, unten = TITEL[nummer % len(TITEL)]
     zeile(c, oben, 370, 128, schrift)
     zeile(c, unten, 492, 128, schrift)
     c.set_source_rgb(*preis)
