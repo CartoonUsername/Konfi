@@ -178,12 +178,23 @@ def musik(pfad, saat, schnitte, tippen=()):
                 rein(start, (np.sin(2 * np.pi * f * x) + .25 * np.sin(4 * np.pi * f * x)) * np.exp(-x * 3) * np.minimum(1, x * 90), .22)
     for s in schnitte:  # heller Anschlag auf jedem Schnitt
         rein(s, zupf(grund * 8, .7), .12)
-    for s in tippen:
-        x = t(.025)
-        rein(s, np.diff(z.uniform(-1, 1, len(x) + 1)) * np.exp(-x * 220), .22)
     echo = int(sr * schlag * .75)
     ton[echo:] += ton[:-echo] * .16
     ton = ton[:int(sr * DAUER)]
+    if tippen:  # Tastatur: Musik solange leiser, damit jeder Anschlag zu hoeren ist
+        x = t(DAUER)
+        ton *= 1 - .7 * np.clip((x - .3) / .15, 0, 1) * np.clip((2.0 - x) / .15, 0, 1)
+
+        def taste(start, stark):
+            x = t(.05)
+            anschlag = np.convolve(z.uniform(-1, 1, len(x)), np.ones(4) / 4, "same") * np.exp(-x * 190)
+            koerper = np.sin(2 * np.pi * z.uniform(170, 260) * x) * np.exp(-x * 110)
+            rein(start, anschlag * 1.5 + koerper * .8, stark * z.uniform(.8, 1.1))
+            rein(start + .032, anschlag[:int(sr * .012)], stark * .35)  # Loslassen
+
+        for s in tippen:
+            taste(s, .75)
+        taste(1.83, 1.0)  # Klick auf "Poster erstellen"
     ton *= np.minimum(1, (DAUER - t(DAUER)) / .5)
     ton = np.tanh(ton * 1.1)
     with wave.open(pfad, "wb") as w:
@@ -286,7 +297,7 @@ def zuhause(nummer, tmp):
         fl.flush()
         return Image.frombuffer("RGBA", (B, H), bytes(fl.get_data()), "raw", "BGRA", 0, 1).convert("RGB")
 
-    tippen = [.55 + i * 1.1 / len(strasse) for i in range(len(strasse))]
+    tippen = [.55 + (i + 1) * 1.1 / len(strasse) for i in range(len(strasse))]
 
     def bild(t):
         if t < .4:
