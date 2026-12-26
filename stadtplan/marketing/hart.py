@@ -51,7 +51,7 @@ def raum(o, clip, farbe, tmp):
     a = Namespace(lat=o.lat, lon=o.lon, radius=450, titel="Zuhause", namen=M.NAMEN[o.nummer % len(M.NAMEN)],
                   zeile=f"{o.strasse}  ·  {o.stadt}")
     Z.poster(o.d, a, farbe, f"{tmp}/{farbe}.pdf")
-    subprocess.run(["pdftoppm", "-png", "-r", "150", "-singlefile", f"{tmp}/{farbe}.pdf", f"{tmp}/{farbe}"], check=True)
+    subprocess.run(["pdftoppm", "-png", "-r", "300", "-singlefile", f"{tmp}/{farbe}.pdf", f"{tmp}/{farbe}"], check=True)
     ziel = Path(tmp) / f"{clip}-{farbe}"
     ziel.mkdir()
     return V.clip_bilder(clip, f"{tmp}/{farbe}.png", ziel)
@@ -287,9 +287,7 @@ def video(name, nummer, aus, cache):
         malen, schnitte = FORMATE[name](o, andere, tmp)
         beat(f"{tmp}/m.wav", schnitte, nummer)
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{B}x{H}",
-                               "-r", str(FPS), "-i", "-", "-i", f"{tmp}/m.wav", "-c:v", "libx264", "-preset", "medium",
-                               "-crf", "19", "-maxrate", "10M", "-bufsize", "20M", "-pix_fmt", "yuv420p", "-c:a",
-                               "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(ziel)],
+                               "-r", str(FPS), "-i", "-", "-i", f"{tmp}/m.wav", *V.MASTER, "-shortest", "-movflags", "+faststart", str(ziel)],
                               stdin=subprocess.PIPE)
         bild = cairo.ImageSurface(cairo.FORMAT_ARGB32, B, H)
         c = cairo.Context(bild)

@@ -24,6 +24,7 @@ B, H, FPS, DAUER = 1080, 1920, 30, 9.0
 HAKEN = ["Findest du deine Straße?", "Kennst du diese Straße?", "Ist das deine Straße?",
          "Welche Straße ist das?", "Rate mit: welche Stadt?"]
 # Leere Flaeche im Rahmen je Clip (links, oben, rechts, unten) in Clip-Pixeln
+CLIP_HOEHE = 1664  # Hoehe, auf die sich die Rahmen-Koordinaten beziehen
 CLIPS = {"wand": (365, 349, 882, 1040), "einzug": (357, 326, 880, 1047)}
 MEHR = [("Lindenthal", "Köln"), ("Sülz", "Köln"), ("Deutz", "Köln"), ("Friedrichshain", "Berlin"),
         ("Neukölln", "Berlin"), ("Charlottenburg", "Berlin"), ("Schöneberg", "Berlin"), ("Altona-Altstadt", "Hamburg"),
@@ -37,6 +38,12 @@ MEHR = [("Lindenthal", "Köln"), ("Sülz", "Köln"), ("Deutz", "Köln"), ("Fried
         ("Andreasvorstadt", "Erfurt"), ("Kröpeliner-Tor-Vorstadt", "Rostock"), ("Pontviertel", "Aachen"),
         ("Gaarden", "Kiel"), ("Lehel", "München")]
 NACHT, CREME, GOLD, ROT = (.055, .075, .11), (.96, .94, .89), (.93, .72, .42), (.90, .22, .24)
+
+
+# fast verlustfreie Vorlage in den Farben von HD-Video (BT.709); die Endfassung macht cover.py
+MASTER = ["-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "fast", "-crf", "12",
+          "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+          "-c:a", "aac", "-b:a", "256k"]
 
 
 def weich(x):
@@ -142,9 +149,10 @@ def clip_bilder(name, poster, tmp):
     """Alle Einzelbilder eines Raumclips, das Poster mit dem Licht des Clips in den Rahmen gesetzt, 9:16."""
     ziel = Path(tmp) / name
     ziel.mkdir()
+    # gleich auf Endgroesse bringen, damit das Poster nur einmal skaliert wird und scharf bleibt
     subprocess.run(["ffmpeg", "-v", "error", "-i", str(HIER / "medien" / "live" / f"{name}.mp4"),
-                    f"{ziel}/%03d.png"], check=True)
-    l, o, r, u = CLIPS[name]
+                    "-vf", f"scale=-2:{H}:flags=lanczos", f"{ziel}/%03d.png"], check=True)
+    l, o, r, u = (round(x * H / CLIP_HOEHE) for x in CLIPS[name])
     w, h = r - l, u - o
     blatt = Image.open(poster).convert("RGB")
     grund = blatt.getpixel((4, 4))
@@ -162,7 +170,7 @@ def clip_bilder(name, poster, tmp):
         a[o:u, l:r] = blatt * np.clip(feld / ref, 0, 1.0)
         breite = round(a.shape[0] * B / H)
         x = min(max((l + r) // 2 - breite // 2, 0), a.shape[1] - breite)
-        bilder.append(flaeche(Image.fromarray(a[:, x:x + breite].astype(np.uint8)).resize((B, H), Image.LANCZOS)))
+        bilder.append(flaeche(Image.fromarray(a[:, x:x + breite].astype(np.uint8))))
     return bilder
 
 
@@ -171,8 +179,8 @@ def clip_zeigen(c, bilder, t, zoom):
     c.translate(B / 2, H * .43)
     c.scale(zoom, zoom)
     c.translate(-B / 2, -H * .43)
-    c.set_source_surface(bilder[min(int(t * 24), len(bilder) - 1)], 0, 0)
-    c.get_source().set_filter(cairo.FILTER_GOOD)
+    c.set_source_surface(bilder[min(max(0, int(t * FPS)), len(bilder) - 1)], 0, 0)
+    c.get_source().set_filter(cairo.FILTER_BEST)
     c.paint()
     c.restore()
 
@@ -231,13 +239,12 @@ def video(i, v, stadt, farbe, ziel, tmp):
     strasse, teile, punkt = strasse_waehlen(d.roads)
     a.zeile = f"{strasse}  ·  {stadt}"
     Z.poster(d, a, farbe, f"{tmp}/p.pdf")
-    subprocess.run(["pdftoppm", "-png", "-r", "150", "-singlefile", f"{tmp}/p.pdf", f"{tmp}/p"], check=True)
+    subprocess.run(["pdftoppm", "-png", "-r", "300", "-singlefile", f"{tmp}/p.pdf", f"{tmp}/p"], check=True)
     wand, einzug = (clip_bilder(n, f"{tmp}/p.png", tmp) for n in ("wand", "einzug"))
 
     musik(f"{tmp}/m.wav", i)
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{B}x{H}",
-                           "-r", str(FPS), "-i", "-", "-i", f"{tmp}/m.wav", "-c:v", "libx264", "-preset", "medium",
-                           "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest",
+                           "-r", str(FPS), "-i", "-", "-i", f"{tmp}/m.wav", *MASTER, "-shortest",
                            "-movflags", "+faststart", str(ziel)], stdin=subprocess.PIPE)
     bild = cairo.ImageSurface(cairo.FORMAT_ARGB32, B, H)
     c = cairo.Context(bild)

@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Setzt ein Titelbild an den Anfang fertiger Videos (0,4 s): Plattformen nehmen das erste Bild als Vorschau.
+"""Endfertigung vor dem Hochladen: Titelbild (0,4 s), Lautheit auf -14 LUFS, hohe Datenrate, Qualitaetspruefung.
+Nur Videos, die die Pruefung bestehen, landen im Zielordner. Das erste Bild ist bei den Plattformen die Vorschau.
 Alles Wichtige liegt zwischen y=240 und y=1680, weil das Profilraster oben und unten abschneidet.
 Aufruf: python3 -I marketing/cover.py ZIELORDNER video.mp4 [video.mp4 ...]"""
+import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -58,15 +61,55 @@ def titelbild(video, nummer, tmp):
     return f"{tmp}/cover.png"
 
 
+def pruefen(video):
+    """Gibt die Liste der Maengel zurueck (leer = darf hochgeladen werden)."""
+    info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json",
+                                      str(video)], capture_output=True, text=True, check=True).stdout)
+    bild = next(x for x in info["streams"] if x["codec_type"] == "video")
+    maengel = []
+    if (bild["width"], bild["height"], bild["r_frame_rate"]) != (B, H, "30/1"):
+        maengel.append("Format ist nicht 1080x1920 mit 30 Bildern")
+    if bild.get("color_space") != "bt709":
+        maengel.append("Farbraum ist nicht BT.709")
+    if abs(float(info["format"]["duration"]) - 9) > .2:
+        maengel.append("Dauer ist nicht 9 s")
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(video), "-af", "ebur128",
+                          "-vf", "blackdetect=d=0.3", "-f", "null", "-"], capture_output=True, text=True).stderr
+    laut = float(log.rsplit("I:", 1)[1].split("LUFS")[0])
+    if not -17 <= laut <= -11:
+        maengel.append(f"Lautheit {laut} LUFS")
+    if "black_start" in log:
+        maengel.append("schwarze Stelle")
+    with tempfile.TemporaryDirectory() as tmp:  # Schaerfe des Posters im Schlussbild
+        subprocess.run(["ffmpeg", "-v", "error", "-ss", "8.5", "-i", str(video), "-frames:v", "1", f"{tmp}/e.png"],
+                       check=True)
+        g = np.array(Image.open(f"{tmp}/e.png").convert("L").crop((220, 340, 860, 1220)), dtype=np.float32)
+    schaerfe = float((4 * g[1:-1, 1:-1] - g[:-2, 1:-1] - g[2:, 1:-1] - g[1:-1, :-2] - g[1:-1, 2:]).var())
+    if schaerfe < 150:
+        maengel.append(f"Poster unscharf ({schaerfe:.0f})")
+    print(f"  Lautheit {laut} LUFS, Schaerfe {schaerfe:.0f}")
+    return maengel
+
+
 if __name__ == "__main__":
     ziel = Path(sys.argv[1])
     ziel.mkdir(parents=True, exist_ok=True)
     for video in map(Path, sys.argv[2:]):
         nummer = sum(int(x) for x in video.stem.split("-") if x.isdigit())
         with tempfile.TemporaryDirectory() as tmp:
+            fertig = f"{tmp}/fertig.mp4"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-i", titelbild(video, nummer, tmp),
-                            "-filter_complex", "[0:v][1:v]overlay=enable='lt(t,0.4)'", "-c:v", "libx264",
-                            "-preset", "medium", "-crf", "19", "-maxrate", "10M", "-bufsize", "20M",
-                            "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart",
-                            str(ziel / video.name)], check=True)
+                            "-filter_complex",
+                            "[1:v]scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[t];"
+                            "[0:v][t]overlay=enable='lt(t,0.4)',format=yuv420p[v];"
+                            "[0:a]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]",
+                            "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-profile:v", "high",
+                            "-crf", "15", "-maxrate", "20M", "-bufsize", "40M", "-colorspace", "bt709",
+                            "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k",
+                            "-movflags", "+faststart", fertig], check=True)
+            maengel = pruefen(fertig)
+            if maengel:
+                print("FEHLER", video.name, "; ".join(maengel), flush=True)
+                continue
+            shutil.move(fertig, ziel / video.name)
         print("OK", video.name, flush=True)
