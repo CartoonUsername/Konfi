@@ -48,13 +48,11 @@ def ort(nummer, cache):
 
 
 def raum(o, clip, farbe, tmp):
-    a = Namespace(lat=o.lat, lon=o.lon, radius=450, titel="Zuhause", namen=M.NAMEN[o.nummer % len(M.NAMEN)],
+    a = Namespace(lat=o.lat, lon=o.lon, radius=450, titel=V.szenen.TITEL[o.nummer % 5], namen=V.szenen.NAMEN[o.nummer % len(V.szenen.NAMEN)],
                   zeile=f"{o.strasse}  ·  {o.stadt}")
     Z.poster(o.d, a, farbe, f"{tmp}/{farbe}.pdf")
     subprocess.run(["pdftoppm", "-png", "-r", "300", "-singlefile", f"{tmp}/{farbe}.pdf", f"{tmp}/{farbe}"], check=True)
-    ziel = Path(tmp) / f"{clip}-{farbe}"
-    ziel.mkdir()
-    return V.clip_bilder(clip, f"{tmp}/{farbe}.png", ziel)
+    return V.clip_bilder(clip, f"{tmp}/{farbe}.png", o.nummer)
 
 
 def fuellen(c, farbe):

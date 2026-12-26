@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Hochformat-Videos (1080x1920, 9 s, Musik mit Takt): Karte zoomt zur Strasse, dann zwei echte Raumclips
-(medien/live/, leerer Rahmen) mit dem Poster darauf. Aufruf: python3 marketing/videos.py ZIELORDNER [nummer ...]"""
+(medien/szenen/, leerer Rahmen) mit dem Poster darauf. Aufruf: python3 marketing/videos.py ZIELORDNER [nummer ...]"""
 import subprocess
 import sys
 import tempfile
@@ -18,14 +18,12 @@ HIER = Path(__file__).resolve().parent
 ROOT = HIER.parent
 sys.path[:0] = [str(HIER), str(ROOT / "generator"), str(ROOT / "shop")]
 import mehr_bilder as M  # noqa: E402
+import szenen  # noqa: E402
 Z, R = M.Z, M.Z.render
 
 B, H, FPS, DAUER = 1080, 1920, 30, 9.0
 HAKEN = ["Findest du deine Straße?", "Kennst du diese Straße?", "Ist das deine Straße?",
          "Welche Straße ist das?", "Rate mit: welche Stadt?"]
-# Leere Flaeche im Rahmen je Clip (links, oben, rechts, unten) in Clip-Pixeln
-CLIP_HOEHE = 1664  # Hoehe, auf die sich die Rahmen-Koordinaten beziehen
-CLIPS = {"wand": (365, 349, 882, 1040), "einzug": (357, 326, 880, 1047)}
 MEHR = [("Lindenthal", "Köln"), ("Sülz", "Köln"), ("Deutz", "Köln"), ("Friedrichshain", "Berlin"),
         ("Neukölln", "Berlin"), ("Charlottenburg", "Berlin"), ("Schöneberg", "Berlin"), ("Altona-Altstadt", "Hamburg"),
         ("Ottensen", "Hamburg"), ("Sternschanze", "Hamburg"), ("Maxvorstadt", "München"), ("Sendling", "München"),
@@ -145,33 +143,10 @@ def karte(c, d, teile, punkt, zoom, hervor):
             c.stroke()
 
 
-def clip_bilder(name, poster, tmp):
-    """Alle Einzelbilder eines Raumclips, das Poster mit dem Licht des Clips in den Rahmen gesetzt, 9:16."""
-    ziel = Path(tmp) / name
-    ziel.mkdir()
-    # gleich auf Endgroesse bringen, damit das Poster nur einmal skaliert wird und scharf bleibt
-    subprocess.run(["ffmpeg", "-v", "error", "-i", str(HIER / "medien" / "live" / f"{name}.mp4"),
-                    "-vf", f"scale=-2:{H}:flags=lanczos", f"{ziel}/%03d.png"], check=True)
-    l, o, r, u = (round(x * H / CLIP_HOEHE) for x in CLIPS[name])
-    w, h = r - l, u - o
-    blatt = Image.open(poster).convert("RGB")
-    grund = blatt.getpixel((4, 4))
-    f = min(w / blatt.width, h / blatt.height)
-    klein = blatt.resize((round(blatt.width * f), round(blatt.height * f)), Image.LANCZOS)
-    blatt = Image.new("RGB", (w, h), grund)
-    blatt.paste(klein, ((w - klein.width) // 2, (h - klein.height) // 2))
-    blatt = np.array(blatt).astype(np.float32)
-    ref, bilder = None, []
-    for datei in sorted(ziel.glob("*.png")):
-        a = np.array(Image.open(datei).convert("RGB")).astype(np.float32)
-        feld = a[o:u, l:r]
-        if ref is None:
-            ref = np.percentile(feld.reshape(-1, 3), 90, axis=0)
-        a[o:u, l:r] = blatt * np.clip(feld / ref, 0, 1.0)
-        breite = round(a.shape[0] * B / H)
-        x = min(max((l + r) // 2 - breite // 2, 0), a.shape[1] - breite)
-        bilder.append(flaeche(Image.fromarray(a[:, x:x + breite].astype(np.uint8))))
-    return bilder
+def clip_bilder(art, poster, nummer):
+    """Raumszene (art "wand" oder "einzug" = in den Haenden) mit dem Poster, als bewegte Einzelbilder."""
+    name = szenen.waehlen("wand" if art == "wand" else "hand", nummer)
+    return [flaeche(b) for b in szenen.bewegt(szenen.setzen(name, poster), nummer)]
 
 
 def clip_zeigen(c, bilder, t, zoom):
@@ -232,15 +207,15 @@ def musik(ziel, nummer):
 
 def video(i, v, stadt, farbe, ziel, tmp):
     t = Z.karte.D._nominatim(f"{v}, {stadt}")[0]
-    a = Namespace(lat=float(t["lat"]), lon=float(t["lon"]), radius=450, titel="Zuhause",
-                  namen=M.NAMEN[i % len(M.NAMEN)], zeile=stadt)
+    a = Namespace(lat=float(t["lat"]), lon=float(t["lon"]), radius=450, titel=szenen.TITEL[i % len(szenen.TITEL)],
+                  namen=szenen.NAMEN[i % len(szenen.NAMEN)], zeile=stadt)
     a.lat, a.lon = dichte_mitte(a.lat, a.lon)
     d, _, _ = Z.daten_holen(a.lat, a.lon, a.radius)
     strasse, teile, punkt = strasse_waehlen(d.roads)
     a.zeile = f"{strasse}  ·  {stadt}"
     Z.poster(d, a, farbe, f"{tmp}/p.pdf")
     subprocess.run(["pdftoppm", "-png", "-r", "300", "-singlefile", f"{tmp}/p.pdf", f"{tmp}/p"], check=True)
-    wand, einzug = (clip_bilder(n, f"{tmp}/p.png", tmp) for n in ("wand", "einzug"))
+    wand, einzug = (clip_bilder(n, f"{tmp}/p.png", i) for n in ("wand", "einzug"))
 
     musik(f"{tmp}/m.wav", i)
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{B}x{H}",
@@ -270,8 +245,8 @@ def video(i, v, stadt, farbe, ziel, tmp):
 
     def an_der_wand(s):
         t = s - 3.0
-        clip_zeigen(c, wand, t, 1.11 - .1 * weich(t / 2.0) + .008 * t)
-        text(c, "Deine Straße an der Wand", 270, 76, dunkel, feld=(1, 1, 1))
+        clip_zeigen(c, wand, t, 1.05 - .05 * weich(t / 2.0) + .006 * t)
+        text(c, "Deine Straße an der Wand", 210, 76, dunkel, feld=(1, 1, 1))
 
     def angebot(s):
         t = s - 6.0

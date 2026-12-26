@@ -38,7 +38,7 @@ def titelbild(video, nummer, tmp):
     """Titelbild aus dem Schlussbild (Poster im Raum), mit grosser Zeile und Preis."""
     ende = f"{tmp}/ende.png"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "8.5", "-i", str(video), "-frames:v", "1", ende], check=True)
-    ausschnitt = np.array(Image.open(ende).convert("RGBA").crop((0, 305, B, 1305)))[:, :, [2, 1, 0, 3]].copy()
+    ausschnitt = np.array(Image.open(ende).convert("RGBA").crop((0, 450, B, 1450)))[:, :, [2, 1, 0, 3]].copy()
     foto = cairo.ImageSurface.create_for_data(memoryview(ausschnitt).cast("B"), cairo.FORMAT_ARGB32, B, 1000)
 
     grund, schrift, preis = FARBEN[nummer % 3]
