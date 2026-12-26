@@ -1,0 +1,303 @@
+{
+  "sections": {
+    "hk": {
+      "type": "hk-home",
+      "blocks": {
+        "trust0": {
+          "type": "trust",
+          "settings": {
+            "title": "Versandkostenfrei",
+            "text": "Innerhalb Deutschlands"
+          }
+        },
+        "trust1": {
+          "type": "trust",
+          "settings": {
+            "title": "Sofort sehen",
+            "text": "Die Vorschau zeigt dein Poster vor dem Kauf"
+          }
+        },
+        "trust2": {
+          "type": "trust",
+          "settings": {
+            "title": "Ab 34 €",
+            "text": "30×40, 50×70 und 70×100 cm"
+          }
+        },
+        "trust3": {
+          "type": "trust",
+          "settings": {
+            "title": "Auf Bestellung",
+            "text": "Jedes Poster wird für dich gedruckt"
+          }
+        },
+        "category4": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/stadtplan-poster-ehrenfeld-koln_wand.jpg",
+            "title": "Stadtpläne",
+            "text": "Dein Viertel als Karte, jede Straße beschriftet.",
+            "link": "shopify://collections/stadtplan-poster"
+          }
+        },
+        "category5": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/schriftkarte-eppendorf-hamburg_einzug.jpg",
+            "title": "Schriftkarten",
+            "text": "Nur aus Straßennamen gezeichnet, ohne eine Linie.",
+            "link": "shopify://collections/schriftkarten"
+          }
+        },
+        "poster6": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/schriftkarte-ehrenfeld-koln_wand.jpg",
+            "title": "Ehrenfeld, Köln",
+            "text": "Schriftkarte · ab 34 €",
+            "link": "shopify://products/schriftkarte-ehrenfeld-koln"
+          }
+        },
+        "poster7": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/stadtplan-poster-kreuzberg-berlin_wand.jpg",
+            "title": "Kreuzberg, Berlin",
+            "text": "Stadtplan · ab 34 €",
+            "link": "shopify://products/stadtplan-poster-kreuzberg-berlin"
+          }
+        },
+        "poster8": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/schriftkarte-eppendorf-hamburg_wand.jpg",
+            "title": "Eppendorf, Hamburg",
+            "text": "Schriftkarte · ab 34 €",
+            "link": "shopify://products/schriftkarte-eppendorf-hamburg"
+          }
+        },
+        "poster9": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/stadtplan-poster-haidhausen-munchen_wand.jpg",
+            "title": "Haidhausen, München",
+            "text": "Stadtplan · ab 34 €",
+            "link": "shopify://products/stadtplan-poster-haidhausen-munchen"
+          }
+        },
+        "poster10": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/stadtplan-poster-plagwitz-leipzig_wand.jpg",
+            "title": "Plagwitz, Leipzig",
+            "text": "Stadtplan · ab 34 €",
+            "link": "shopify://products/stadtplan-poster-plagwitz-leipzig"
+          }
+        },
+        "poster11": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/schriftkarte-prenzlauer-berg-berlin_wand.jpg",
+            "title": "Prenzlauer Berg, Berlin",
+            "text": "Schriftkarte · ab 34 €",
+            "link": "shopify://products/schriftkarte-prenzlauer-berg-berlin"
+          }
+        },
+        "poster12": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/stadtplan-poster-winterhude-hamburg_wand.jpg",
+            "title": "Winterhude, Hamburg",
+            "text": "Stadtplan · ab 34 €",
+            "link": "shopify://products/stadtplan-poster-winterhude-hamburg"
+          }
+        },
+        "poster13": {
+          "type": "poster",
+          "settings": {
+            "image": "shopify://shop_images/schriftkarte-nippes-koln_wand.jpg",
+            "title": "Nippes, Köln",
+            "text": "Schriftkarte · ab 34 €",
+            "link": "shopify://products/schriftkarte-nippes-koln"
+          }
+        },
+        "city14": {
+          "type": "city",
+          "settings": {
+            "title": "Berlin",
+            "link": "shopify://collections/berlin"
+          }
+        },
+        "city15": {
+          "type": "city",
+          "settings": {
+            "title": "Hamburg",
+            "link": "shopify://collections/hamburg"
+          }
+        },
+        "city16": {
+          "type": "city",
+          "settings": {
+            "title": "Köln",
+            "link": "shopify://collections/koeln"
+          }
+        },
+        "city17": {
+          "type": "city",
+          "settings": {
+            "title": "München",
+            "link": "shopify://collections/muenchen"
+          }
+        },
+        "city18": {
+          "type": "city",
+          "settings": {
+            "title": "Leipzig",
+            "link": "shopify://collections/leipzig"
+          }
+        },
+        "step19": {
+          "type": "step",
+          "settings": {
+            "title": "Adresse eingeben",
+            "text": "Oder wähle ein fertiges Viertel aus."
+          }
+        },
+        "step20": {
+          "type": "step",
+          "settings": {
+            "title": "Gestalten",
+            "text": "Form, Farbe, Symbol und Größe, die Vorschau ändert sich sofort."
+          }
+        },
+        "step21": {
+          "type": "step",
+          "settings": {
+            "title": "Wir drucken für dich",
+            "text": "Dein Poster kommt versandkostenfrei innerhalb Deutschlands."
+          }
+        },
+        "faq22": {
+          "type": "faq",
+          "settings": {
+            "title": "Ist ein Rahmen dabei?",
+            "text": "Nein, du bekommst das Poster ohne Rahmen; die Rahmen auf den Fotos sind Dekoration."
+          }
+        },
+        "faq23": {
+          "type": "faq",
+          "settings": {
+            "title": "Welche Größen gibt es?",
+            "text": "30×40 cm, 50×70 cm und 70×100 cm. Den Preis je Größe siehst du auf der Produktseite."
+          }
+        },
+        "faq24": {
+          "type": "faq",
+          "settings": {
+            "title": "Woher stammen die Kartendaten?",
+            "text": "Aus OpenStreetMap. Kartendaten © OpenStreetMap-Mitwirkende."
+          }
+        },
+        "faq25": {
+          "type": "faq",
+          "settings": {
+            "title": "Mein Viertel fehlt. Was nun?",
+            "text": "Gestalte dein Poster einfach mit deiner eigenen Adresse."
+          }
+        },
+        "faq26": {
+          "type": "faq",
+          "settings": {
+            "title": "Was zeigen die Bilder?",
+            "text": "Sie zeigen die Druckdatei deines Posters. Ein Rahmen ist nicht enthalten."
+          }
+        },
+        "category0": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/mellivo-zuhause-haende.jpg",
+            "title": "Mein Zuhause",
+            "text": "Mit deiner Adresse, deinen Namen und deinem Datum.",
+            "link": "shopify://products/zuhause-poster"
+          }
+        },
+        "faq27": {
+          "type": "faq",
+          "settings": {
+            "title": "Was kostet der Versand?",
+            "text": "Innerhalb Deutschlands nichts. Kosten für andere Länder werden an der Kasse angezeigt."
+          }
+        },
+        "faq28": {
+          "type": "faq",
+          "settings": {
+            "title": "Wie lange dauert die Lieferung?",
+            "text": "In der Regel 5 bis 7 Werktage innerhalb Deutschlands."
+          }
+        },
+        "faq29": {
+          "type": "faq",
+          "settings": {
+            "title": "Kann ich ein personalisiertes Poster zurückgeben?",
+            "text": "Für Poster mit deinen Angaben gibt es kein Widerrufsrecht. Deine Rechte bei Mängeln bleiben davon unberührt."
+          }
+        }
+      },
+      "block_order": [
+        "trust0",
+        "trust1",
+        "trust2",
+        "trust3",
+        "category0",
+        "category4",
+        "category5",
+        "poster6",
+        "poster7",
+        "poster8",
+        "poster9",
+        "poster10",
+        "poster11",
+        "poster12",
+        "poster13",
+        "city14",
+        "city15",
+        "city16",
+        "city17",
+        "city18",
+        "step19",
+        "step20",
+        "step21",
+        "faq22",
+        "faq23",
+        "faq24",
+        "faq25",
+        "faq26",
+        "faq27",
+        "faq28",
+        "faq29"
+      ],
+      "settings": {
+        "hero": "shopify://shop_images/mellivo-zuhause-wand.jpg",
+        "kicker": "Dein Zuhause als Poster",
+        "title": "Deine Adresse an deiner Wand.",
+        "lead": "Gib deine Adresse ein und sieh sofort dein Poster: als Herz, Haus, Kreis oder Rechteck. Ab 34 €, versandkostenfrei in Deutschland.",
+        "button1": "Jetzt gestalten",
+        "link1": "shopify://products/zuhause-poster",
+        "button2": "Fertige Viertel ansehen",
+        "link2": "shopify://collections/stadtplan-poster",
+        "cat_title": "Such dir deins aus",
+        "grid_title": "Unsere Viertel",
+        "how_title": "So geht’s",
+        "story_image": "shopify://shop_images/ehrenfeld_koln_papier_nah_bcea714c-e5f3-4f74-879c-8d13a770085f.jpg",
+        "story_title": "Jede Straße hat einen Namen.",
+        "story_text": "Auf unseren Stadtplänen stehen die Namen direkt an den Straßen. Wo wir die Herkunft eines Namens belegen können, erzählen wir sie dazu.",
+        "story_button": "Zu den Stadtplänen",
+        "story_link": "shopify://collections/stadtplan-poster",
+        "faq_title": "Häufige Fragen"
+      }
+    }
+  },
+  "order": [
+    "hk"
+  ]
+}

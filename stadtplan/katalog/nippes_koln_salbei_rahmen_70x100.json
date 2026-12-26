@@ -1,0 +1,42 @@
+{
+ "titel": "Nippes",
+ "untertitel": "Köln",
+ "stil": "salbei",
+ "format": "70x100",
+ "layout": "rahmen",
+ "mitte": [
+  50.963671000000005,
+  6.954954900000001
+ ],
+ "radius_m": 1175.4313177796744,
+ "strassennamen_gesetzt": 221,
+ "fakten": {
+  "flaeche_km2": 2.97,
+  "strassen": 109,
+  "strassen_km": 42.1,
+  "laengste_strasse": "Kempener Straße",
+  "laengste_strasse_km": 2.9,
+  "gruen_prozent": 21.4,
+  "wasser_prozent": 0.0,
+  "strassen_mit_bekanntem_namensgeber": 23
+ },
+ "geschichten": [
+  {
+   "strasse": "Konrad-Adenauer-Ufer",
+   "text": "Konrad Adenauer (1876–1967), deutscher Politiker (Zentrum; CDU), Bundeskanzler",
+   "mensch": true
+  },
+  {
+   "strasse": "Elsa-Brändström-Straße",
+   "text": "Elsa Brändström (1888–1948), schwedische Philanthropin",
+   "mensch": true
+  },
+  {
+   "strasse": "Amsterdamer Straße",
+   "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
+   "mensch": false
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

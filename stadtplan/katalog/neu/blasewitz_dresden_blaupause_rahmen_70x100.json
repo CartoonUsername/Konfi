@@ -1,0 +1,42 @@
+{
+ "titel": "Blasewitz",
+ "untertitel": "Dresden",
+ "stil": "blaupause",
+ "format": "70x100",
+ "layout": "rahmen",
+ "mitte": [
+  51.04997209999999,
+  13.8027404
+ ],
+ "radius_m": 1619.7305015241614,
+ "strassennamen_gesetzt": 207,
+ "fakten": {
+  "flaeche_km2": 2.81,
+  "strassen": 68,
+  "strassen_km": 26.1,
+  "laengste_strasse": "Goetheallee",
+  "laengste_strasse_km": 1.4,
+  "gruen_prozent": 28.0,
+  "wasser_prozent": 7.9,
+  "strassen_mit_bekanntem_namensgeber": 32
+ },
+ "geschichten": [
+  {
+   "strasse": "Käthe-Kollwitz-Ufer",
+   "text": "Käthe Kollwitz (1867–1945), deutsche Künstlerin",
+   "mensch": true
+  },
+  {
+   "strasse": "Schillerstraße",
+   "text": "Friedrich Schiller (1759–1805), deutscher Dichter, Philosoph und Historiker",
+   "mensch": true
+  },
+  {
+   "strasse": "Bergmannstraße",
+   "text": "Ehregott Friedrich Bergmann (1710–1773), Bürgermeister in Dresden 1767 bis 1773",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

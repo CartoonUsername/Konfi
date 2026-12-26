@@ -1,0 +1,42 @@
+{
+ "titel": "Flingern Nord",
+ "untertitel": "Düsseldorf",
+ "stil": "nacht",
+ "format": "30x40",
+ "layout": "rahmen",
+ "mitte": [
+  51.23013885,
+  6.81890365
+ ],
+ "radius_m": 1628.6891852342478,
+ "strassennamen_gesetzt": 104,
+ "fakten": {
+  "flaeche_km2": 2.77,
+  "strassen": 81,
+  "strassen_km": 33.4,
+  "laengste_strasse": "Hellweg",
+  "laengste_strasse_km": 2.14,
+  "gruen_prozent": 16.4,
+  "wasser_prozent": 0.1,
+  "strassen_mit_bekanntem_namensgeber": 73
+ },
+ "geschichten": [
+  {
+   "strasse": "Walter-Eucken-Straße",
+   "text": "Walter Eucken (1891–1950), deutscher Ökonom",
+   "mensch": true
+  },
+  {
+   "strasse": "Graf-Recke-Straße",
+   "text": "Adalbert von der Recke-Volmerstein (1791–1878), Gründungsvater der Diakonie",
+   "mensch": true
+  },
+  {
+   "strasse": "Hans-Sachs-Straße",
+   "text": "Hans Sachs (1494–1576), Nürnberger Schuhmacher, Spruchdichter",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

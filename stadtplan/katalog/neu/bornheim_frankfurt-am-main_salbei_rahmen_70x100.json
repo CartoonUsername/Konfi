@@ -1,0 +1,42 @@
+{
+ "titel": "Bornheim",
+ "untertitel": "Frankfurt am Main",
+ "stil": "salbei",
+ "format": "70x100",
+ "layout": "rahmen",
+ "mitte": [
+  50.132881299999994,
+  8.711865249999999
+ ],
+ "radius_m": 1316.2249345469472,
+ "strassennamen_gesetzt": 187,
+ "fakten": {
+  "flaeche_km2": 2.77,
+  "strassen": 90,
+  "strassen_km": 31.4,
+  "laengste_strasse": "Berger Straße",
+  "laengste_strasse_km": 1.93,
+  "gruen_prozent": 26.7,
+  "wasser_prozent": 0.0,
+  "strassen_mit_bekanntem_namensgeber": 27
+ },
+ "geschichten": [
+  {
+   "strasse": "Rothschildallee",
+   "text": "Mayer Amschel Rothschild (1743–1812), deutscher Bankier und Gründer des Hauses Rothschild",
+   "mensch": true
+  },
+  {
+   "strasse": "Propst-Goebels-Weg",
+   "text": "Karl Goebels (1901–1991), deutscher evangelischer Theologe",
+   "mensch": true
+  },
+  {
+   "strasse": "Walter-Hesselbach-Straße",
+   "text": "Walter Hesselbach (1915–1993), deutscher Bankmanager",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

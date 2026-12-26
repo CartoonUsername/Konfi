@@ -1,0 +1,26 @@
+{
+ "titel": "Bad Cannstatt",
+ "untertitel": "Stuttgart",
+ "stil": "terracotta",
+ "format": "70x100",
+ "layout": "rahmen",
+ "mitte": [
+  48.8067821,
+  9.218102049999999
+ ],
+ "radius_m": 3178.3614076945096,
+ "strassennamen_gesetzt": 346,
+ "fakten": {
+  "flaeche_km2": 15.56,
+  "strassen": 353,
+  "strassen_km": 159.3,
+  "laengste_strasse": "Neckartalstraße",
+  "laengste_strasse_km": 4.65,
+  "gruen_prozent": 22.6,
+  "wasser_prozent": 3.1,
+  "strassen_mit_bekanntem_namensgeber": 0
+ },
+ "geschichten": [],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

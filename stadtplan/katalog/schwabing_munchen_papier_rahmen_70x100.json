@@ -1,0 +1,33 @@
+{
+ "titel": "Schwabing",
+ "untertitel": "München",
+ "stil": "papier",
+ "format": "70x100",
+ "layout": "rahmen",
+ "mitte": [
+  48.168926,
+  11.5899503
+ ],
+ "radius_m": 800,
+ "strassennamen_gesetzt": 152,
+ "fakten": {},
+ "geschichten": [
+  {
+   "strasse": "Ungererstraße",
+   "text": "August Ungerer (1860–1921), Besitzer des Ungererbades in München",
+   "mensch": true
+  },
+  {
+   "strasse": "Leopoldstraße",
+   "text": "Leopold von Bayern (1846–1930), deutscher Generalfeldmarschall, Prinz von Bayern",
+   "mensch": true
+  },
+  {
+   "strasse": "Schenkendorfstraße",
+   "text": "Max von Schenkendorf (1783–1817), deutscher Dichter, Liedermacher und Soldat",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}
