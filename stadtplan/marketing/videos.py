@@ -4,6 +4,7 @@
 import subprocess
 import sys
 import tempfile
+import time
 import wave
 from argparse import Namespace
 from pathlib import Path
@@ -292,15 +293,20 @@ if __name__ == "__main__":
     aus.mkdir(parents=True, exist_ok=True)
     alle = [(v, stadt) for v, stadt, _ in M.viertel()] + MEHR
     Z.karte.D.holen = M.HOLEN
-    farben = list(Z.STILE)
+    farben = ["weiss", "schwarz", "salbei", "weiss"]  # "haeuser" wirkt im Video zu blass
     for nummer in [int(x) for x in sys.argv[2:]] or range(1, len(alle) + 1):
         i = nummer - 1
         v, stadt = alle[i]
         ziel = aus / f"video-{nummer:02d}-{M.neu_bilder.handle(v)}.mp4"
-        try:
-            with tempfile.TemporaryDirectory() as tmp:
-                strasse = video(i, v, stadt, farben[i % 4], ziel, tmp)
-        except Exception as e:  # ein Ort ohne Daten soll die anderen nicht aufhalten
-            print("FEHLER", nummer, v, stadt, repr(e), flush=True)
+        for versuch in range(4):  # der Kartendienst bremst bei vielen Anfragen
+            try:
+                with tempfile.TemporaryDirectory() as tmp:
+                    strasse = video(i, v, stadt, farben[i % 4], ziel, tmp)
+                break
+            except (Exception, SystemExit) as e:  # ein Ort ohne Daten soll die anderen nicht aufhalten
+                fehler = e
+                time.sleep(60 * (versuch + 1))
+        else:
+            print("FEHLER", nummer, v, stadt, repr(fehler), flush=True)
             continue
         print(f"OK|{nummer}|{ziel.name}|{strasse}|{stadt}", flush=True)
