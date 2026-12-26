@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""20 Hochformat-Videos (1080x1920, 10 s, leise Musik): Poster im Raum als Einstieg, Strassen leuchten auf,
-Viertelname mit Herz, Poster im Raum mit Preis. Aufruf: python3 marketing/videos.py ZIELORDNER [nummer ...]"""
+"""Hochformat-Videos (1080x1920, 9 s, Musik mit Takt): Karte zoomt zur Strasse, dann zwei echte Raumclips
+(medien/live/, leerer Rahmen) mit dem Poster darauf. Aufruf: python3 marketing/videos.py ZIELORDNER [nummer ...]"""
 import subprocess
 import sys
 import tempfile
@@ -11,6 +11,7 @@ from pathlib import Path
 import cairocffi as cairo
 import numpy as np
 from PIL import Image
+from shapely.geometry import Point
 
 HIER = Path(__file__).resolve().parent
 ROOT = HIER.parent
@@ -18,9 +19,22 @@ sys.path[:0] = [str(HIER), str(ROOT / "generator"), str(ROOT / "shop")]
 import mehr_bilder as M  # noqa: E402
 Z, R = M.Z, M.Z.render
 
-B, H, FPS, DAUER = 1080, 1920, 30, 10.0
-HAKEN = ["Erkennst du das Viertel?", "Hier wohnst du? Dann schau hin", "Findest du deine Straße?",
-         "Welches Viertel ist das?", "Rate mit: welche Stadt?"]
+B, H, FPS, DAUER = 1080, 1920, 30, 9.0
+HAKEN = ["Findest du deine Straße?", "Kennst du diese Straße?", "Ist das deine Straße?",
+         "Welche Straße ist das?", "Rate mit: welche Stadt?"]
+# Leere Flaeche im Rahmen je Clip (links, oben, rechts, unten) in Clip-Pixeln
+CLIPS = {"wand": (365, 349, 882, 1040), "einzug": (357, 326, 880, 1047)}
+MEHR = [("Lindenthal", "Köln"), ("Sülz", "Köln"), ("Deutz", "Köln"), ("Friedrichshain", "Berlin"),
+        ("Neukölln", "Berlin"), ("Charlottenburg", "Berlin"), ("Schöneberg", "Berlin"), ("Altona-Altstadt", "Hamburg"),
+        ("Ottensen", "Hamburg"), ("Sternschanze", "Hamburg"), ("Maxvorstadt", "München"), ("Sendling", "München"),
+        ("Giesing", "München"), ("Connewitz", "Leipzig"), ("Gohlis", "Leipzig"), ("Nordend", "Frankfurt am Main"),
+        ("Bockenheim", "Frankfurt am Main"), ("Heslach", "Stuttgart"), ("Bilk", "Düsseldorf"), ("Oberkassel", "Düsseldorf"),
+        ("Loschwitz", "Dresden"), ("Südstadt", "Hannover"), ("Kreuzviertel", "Münster"), ("Südstadt", "Bonn"),
+        ("Neustadt", "Mainz"), ("Weststadt", "Heidelberg"), ("Wiehre", "Freiburg"), ("Gostenhof", "Nürnberg"),
+        ("Ostertor", "Bremen"), ("Rüttenscheid", "Essen"), ("Kreuzviertel", "Dortmund"), ("Südstadt", "Karlsruhe"),
+        ("Jungbusch", "Mannheim"), ("Paulusviertel", "Halle (Saale)"), ("Südviertel", "Jena"),
+        ("Andreasvorstadt", "Erfurt"), ("Kröpeliner-Tor-Vorstadt", "Rostock"), ("Pontviertel", "Aachen"),
+        ("Gaarden", "Kiel"), ("Lehel", "München")]
 NACHT, CREME, GOLD, ROT = (.055, .075, .11), (.96, .94, .89), (.93, .72, .42), (.90, .22, .24)
 
 
@@ -55,73 +69,111 @@ def text(c, t, y, size, farbe, font="Cormorant Garamond", fett=True, alpha=1.0, 
     R.put(c, t, B / 2, y, 0)
 
 
-def foto_zeigen(c, foto, mitte, hoehe, alpha=1.0):
-    """Ausschnitt (Hoehe in Fotopixeln, um mitte) bildfuellend; bleibt immer innerhalb des Fotos."""
-    fw, fh = foto.get_width(), foto.get_height()
-    hoehe = min(hoehe, fh, fw * H / B)
-    breite = hoehe * B / H
-    x = min(max(mitte[0] - breite / 2, 0), fw - breite)
-    y = min(max(mitte[1] - hoehe / 2, 0), fh - hoehe)
-    c.save()
-    c.scale(H / hoehe, H / hoehe)
-    c.set_source_surface(foto, -x, -y)
-    c.get_source().set_filter(cairo.FILTER_GOOD)
-    c.paint_with_alpha(alpha)
-    c.restore()
+def dichte_mitte(lat, lon):
+    """Verschiebt den Kartenmittelpunkt dorthin, wo im Umkreis die meisten Strassen liegen (kein Park, kein Gleisfeld)."""
+    d, _, _ = Z.daten_holen(lat, lon, 900)
+    linien = [r["line"] for r in d.roads if r["name"]]
+    punkte = [Point(x, y) for x in range(-450, 451, 150) for y in range(-450, 451, 150)]
+    best = max(punkte, key=lambda p: sum(l.intersection(p.buffer(300)).length for l in linien) - .5 * p.distance(Point(0, 0)))
+    return lat + best.y / 111320, lon + best.x / (111320 * np.cos(np.radians(lat)))
 
 
-def karte(c, d, roads, anteil, zoom):
-    """anteil: wie weit sich die Karte von der Mitte aus schon ausgebreitet hat (0..1)."""
+def strasse_waehlen(roads):
+    """Die am besten sichtbare benannte Strasse nahe der Mitte und ihr Punkt, der der Mitte am naechsten ist."""
+    mitte = Point(0, 0)
+    umkreis = mitte.buffer(220)
+    laenge, teile = {}, {}
+    for r in roads:
+        if r["name"] and r["hw"] not in ("footway", "path", "service", "cycleway", "steps"):
+            laenge[r["name"]] = laenge.get(r["name"], 0) + r["line"].intersection(umkreis).length
+            teile.setdefault(r["name"], []).append(r["line"])
+    name = max(laenge, key=laenge.get)
+    linie = min(teile[name], key=lambda l: l.distance(mitte))
+    return name, teile[name], linie.interpolate(linie.project(mitte))
+
+
+def karte(c, d, teile, punkt, zoom, hervor):
+    """Nachtkarte, zentriert auf punkt; hervor (0..1) laesst die gewaehlte Strasse rot aufleuchten."""
     c.set_source_rgb(*NACHT)
     c.paint()
     s = 2.35 * zoom
 
     def xy(p):
-        return B / 2 + p[0] * s, H / 2 - p[1] * s
+        return B / 2 + (p[0] - punkt.x) * s, H / 2 - (p[1] - punkt.y) * s
+
+    def linie(pts):
+        c.move_to(*pts[0])
+        for q in pts[1:]:
+            c.line_to(*q)
 
     c.set_line_cap(cairo.LINE_CAP_ROUND)
     c.set_line_join(cairo.LINE_JOIN_ROUND)
-    for farbe, gs in ((d.green, (.09, .16, .15)), (d.water, (.10, .25, .38))):
-        c.set_source_rgb(*gs)
+    for flaechen, farbe in ((d.green, (.09, .16, .15)), (d.water, (.10, .25, .38))):
+        c.set_source_rgb(*farbe)
         c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
-        for g in farbe:
+        for g in flaechen:
             for p in getattr(g, "geoms", [g]):
                 if p.geom_type != "Polygon":
                     continue
                 for ring in [p.exterior, *p.interiors]:
-                    pts = [xy(q) for q in ring.coords]
-                    c.move_to(*pts[0])
-                    for q in pts[1:]:
-                        c.line_to(*q)
+                    linie([xy(q) for q in ring.coords])
                     c.close_path()
                 c.fill()
-    weite = 1150 * anteil
+    for r in d.roads:
+        gross = Z.BREITE.get(r["hw"], .6) >= 1.4
+        breit = Z.BREITE.get(r["hw"], .6) * 2.6 * min(zoom, 1.7)
+        pts = [xy(q) for q in r["line"].coords]
+        for w, al in (((breit * 4, .16),) if gross else ()) + ((breit, 1.0),):
+            c.set_source_rgba(*(GOLD if gross else CREME), al)
+            c.set_line_width(w)
+            linie(pts)
+            c.stroke()
+    if hervor > 0:
+        for breite, al in ((60, .18), (30, .35), (14, 1.0)):
+            c.set_source_rgba(*ROT, al * hervor)
+            c.set_line_width(breite)
+            for l in teile:
+                linie([xy(q) for q in l.coords])
+            c.stroke()
 
-    def strassen(farbe_fest=None, extra=1.0):
-        for r in roads:
-            gross = Z.BREITE.get(r["hw"], .6) >= 1.4
-            breit = Z.BREITE.get(r["hw"], .6) * 2.6 * zoom * extra
-            pts = [xy(q) for q in r["line"].coords]
-            for w, al in (((breit * 4, .16),) if gross or farbe_fest else ()) + ((breit, 1.0),):
-                c.set_source_rgba(*(farbe_fest or (GOLD if gross else CREME)), al)
-                c.set_line_width(w)
-                c.move_to(*pts[0])
-                for q in pts[1:]:
-                    c.line_to(*q)
-                c.stroke()
 
+def clip_bilder(name, poster, tmp):
+    """Alle Einzelbilder eines Raumclips, das Poster mit dem Licht des Clips in den Rahmen gesetzt, 9:16."""
+    ziel = Path(tmp) / name
+    ziel.mkdir()
+    subprocess.run(["ffmpeg", "-v", "error", "-i", str(HIER / "medien" / "live" / f"{name}.mp4"),
+                    f"{ziel}/%03d.png"], check=True)
+    l, o, r, u = CLIPS[name]
+    w, h = r - l, u - o
+    blatt = Image.open(poster).convert("RGB")
+    grund = blatt.getpixel((4, 4))
+    f = min(w / blatt.width, h / blatt.height)
+    klein = blatt.resize((round(blatt.width * f), round(blatt.height * f)), Image.LANCZOS)
+    blatt = Image.new("RGB", (w, h), grund)
+    blatt.paste(klein, ((w - klein.width) // 2, (h - klein.height) // 2))
+    blatt = np.array(blatt).astype(np.float32)
+    ref, bilder = None, []
+    for datei in sorted(ziel.glob("*.png")):
+        a = np.array(Image.open(datei).convert("RGB")).astype(np.float32)
+        feld = a[o:u, l:r]
+        if ref is None:
+            ref = np.percentile(feld.reshape(-1, 3), 90, axis=0)
+        a[o:u, l:r] = blatt * np.clip(feld / ref, 0, 1.0)
+        breite = round(a.shape[0] * B / H)
+        x = min(max((l + r) // 2 - breite // 2, 0), a.shape[1] - breite)
+        bilder.append(flaeche(Image.fromarray(a[:, x:x + breite].astype(np.uint8)).resize((B, H), Image.LANCZOS)))
+    return bilder
+
+
+def clip_zeigen(c, bilder, t, zoom):
     c.save()
-    c.arc(B / 2, H / 2, weite, 0, 2 * np.pi)
-    c.clip()
-    strassen()
+    c.translate(B / 2, H * .43)
+    c.scale(zoom, zoom)
+    c.translate(-B / 2, -H * .43)
+    c.set_source_surface(bilder[min(int(t * 24), len(bilder) - 1)], 0, 0)
+    c.get_source().set_filter(cairo.FILTER_GOOD)
+    c.paint()
     c.restore()
-    if anteil < 1:  # leuchtender Rand der Ausbreitung
-        c.save()
-        c.arc(B / 2, H / 2, weite, 0, 2 * np.pi)
-        c.arc_negative(B / 2, H / 2, max(0, weite - 90), 2 * np.pi, 0)
-        c.clip()
-        strassen((1.0, .86, .55), 1.5)
-        c.restore()
 
 
 def verlauf(c, y0, y1, alpha):
@@ -151,6 +203,15 @@ def musik(ziel, nummer):
             a = int(k * takt * sr)
             b = min(len(ton), a + len(welle))
             ton[a:b] += welle[:b - a]
+    for k in range(int(DAUER / .5)):  # Takt: Bass-Schlag je Zaehlzeit, leises Klicken dazwischen
+        t = np.arange(int(sr * .22)) / sr
+        schlag = np.sin(2 * np.pi * (48 * t + 3 * (1 - np.exp(-t * 30)))) * np.exp(-t * 18) * 2.2
+        kurz = int(sr * .05)
+        zisch = np.random.default_rng(k).standard_normal(kurz) * np.exp(-np.arange(kurz) / sr * 90) * .25
+        for start, welle in ((k * .5, schlag), (k * .5 + .25, zisch)):
+            a = int(start * sr)
+            b = min(len(ton), a + len(welle))
+            ton[a:b] += welle[:b - a]
     ton *= np.minimum(1, np.linspace(0, DAUER, len(ton)) / .4) * np.minimum(1, np.linspace(DAUER, 0, len(ton)) / 1.0)
     ton = (ton / np.abs(ton).max() * .5 * 32767).astype(np.int16)
     with wave.open(ziel, "wb") as w:
@@ -160,92 +221,86 @@ def musik(ziel, nummer):
         w.writeframes(ton.tobytes())
 
 
-def video(i, v, stadt, farbe, szene, ziel, tmp):
+def video(i, v, stadt, farbe, ziel, tmp):
     t = Z.karte.D._nominatim(f"{v}, {stadt}")[0]
     a = Namespace(lat=float(t["lat"]), lon=float(t["lon"]), radius=450, titel="Zuhause",
-                  namen=M.NAMEN[i % len(M.NAMEN)], zeile=f"{v}  ·  {stadt}")
+                  namen=M.NAMEN[i % len(M.NAMEN)], zeile=stadt)
+    a.lat, a.lon = dichte_mitte(a.lat, a.lon)
     d, _, _ = Z.daten_holen(a.lat, a.lon, a.radius)
+    strasse, teile, punkt = strasse_waehlen(d.roads)
+    a.zeile = f"{strasse}  ·  {stadt}"
     Z.poster(d, a, farbe, f"{tmp}/p.pdf")
     subprocess.run(["pdftoppm", "-png", "-r", "150", "-singlefile", f"{tmp}/p.pdf", f"{tmp}/p"], check=True)
-    nr = M.szenenfoto.NAMEN.index(szene)
-    foto = flaeche(M.szenenfoto.setze(f"{tmp}/p.png", nr, hinweis=False))
-    l, o, r, u = M.szenenfoto.FELDER[nr]
-    poster = ((l + r) / 2, (o + u) / 2)
-    voll = foto.get_height()
+    wand, einzug = (clip_bilder(n, f"{tmp}/p.png", tmp) for n in ("wand", "einzug"))
 
-    roads = d.roads
     musik(f"{tmp}/m.wav", i)
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{B}x{H}",
-                           "-r", str(FPS), "-i", "-", "-i", f"{tmp}/m.wav", "-c:v", "libx264", "-preset", "slow",
-                           "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest",
+                           "-r", str(FPS), "-i", "-", "-i", f"{tmp}/m.wav", "-c:v", "libx264", "-preset", "medium",
+                           "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest",
                            "-movflags", "+faststart", str(ziel)], stdin=subprocess.PIPE)
     bild = cairo.ImageSurface(cairo.FORMAT_ARGB32, B, H)
     c = cairo.Context(bild)
     haken = HAKEN[i % len(HAKEN)]
     dunkel = (.08, .08, .09)
 
-    def anfang(s):
-        k = weich(s / 1.9)
-        nah = (u - o) * 1.05
-        foto_zeigen(c, foto, (poster[0], poster[1] - (u - o) * .08 * (1 - k)), nah + (voll * .9 - nah) * k)
-        text(c, haken, 330, 82, dunkel, feld=(1, 1, 1))
+    def suche(s):
+        zoom = .95 + 1.1 * (1 - min(1.0, s / 2.2)) ** 2.2 + .05 * s
+        hervor = weich((s - 1.2) / .35)
+        karte(c, d, teile, punkt, zoom, hervor)
+        verlauf(c, 0, 620, .95)
+        verlauf(c, H, 1150, .96)
+        text(c, haken, 330, 88, CREME)
+        if hervor > 0:
+            y = H / 2 - 420 * (1 - weich((s - 1.2) / .4))
+            puls = 1 + .3 * max(0, 1 - abs(s - 1.65) / .2)
+            for groesse, ton in ((56, CREME), (43, ROT)):
+                Z.herz(c, B / 2, y, groesse * puls)
+                c.set_source_rgb(*ton)
+                c.fill()
+            text(c, strasse, 1370 + 40 * (1 - hervor), 118, CREME, alpha=hervor)
+            text(c, stadt.upper(), 1475 + 40 * (1 - hervor), 52, GOLD, "Jost", False, alpha=hervor)
 
-    def mitte(s):
-        anteil = .08 + .92 * min(1.0, max(0.0, (s - 1.6) / 4.0)) ** .9
-        karte(c, d, roads, anteil, 1.55 - .5 * weich((s - 1.6) / 4.8) + .04 * max(0, s - 6.4))
-        verlauf(c, 0, 560, .92)
-        verlauf(c, H, 1180, .95)
-        text(c, haken, 330, 80, CREME)
-        k = weich((s - 5.9) / .35)
-        if k > 0:
-            puls = 1 + .35 * max(0, 1 - abs(s - 6.35) / .25)
-            c.set_source_rgba(*NACHT, .55 * k)
-            c.arc(B / 2, H / 2, 85 * puls, 0, 2 * np.pi)
-            c.fill()
-            Z.herz(c, B / 2, H / 2, 48 * k * puls)
-            c.set_source_rgb(*ROT)
-            c.fill()
-            text(c, v, 1390 + 40 * (1 - k), 150, CREME, alpha=k)
-            text(c, stadt.upper(), 1480 + 40 * (1 - k), 52, GOLD, "Jost", False, alpha=k)
+    def an_der_wand(s):
+        t = s - 3.0
+        clip_zeigen(c, wand, t, 1.11 - .1 * weich(t / 2.0) + .008 * t)
+        text(c, "Deine Straße an der Wand", 270, 76, dunkel, feld=(1, 1, 1))
 
-    def ende(s):
-        k = weich((s - 7.6) / 2.4)
-        foto_zeigen(c, foto, (poster[0], poster[1] + (u - o) * .03), voll * (1.0 - .09 * k))
-        text(c, "Dein Zuhause als Poster", 270, 80, dunkel, feld=(1, 1, 1))
-        text(c, "mit deiner Adresse und deinem Namen", 370, 40, dunkel, "Jost", False, feld=(1, 1, 1))
-        text(c, "ab 24 €  ·  mellivo.de", 1575, 58, CREME, "Jost", False, feld=dunkel)
-        text(c, "Beispielbild · Rahmen nicht enthalten", 1665, 28, dunkel, "Jost", False, feld=(1, 1, 1))
+    def angebot(s):
+        t = s - 6.0
+        clip_zeigen(c, einzug, t + .6, 1.0 + .015 * t)
+        text(c, "Dein Zuhause als Poster", 170, 80, dunkel, feld=(1, 1, 1))
+        text(c, "mit deiner Straße und deinem Namen", 265, 40, dunkel, "Jost", False, feld=(1, 1, 1))
+        text(c, "ab 24 €  ·  mellivo.de", 1580, 62, CREME, "Jost", False, feld=dunkel)
+        text(c, "Beispielbild · Rahmen nicht enthalten", 1668, 28, dunkel, "Jost", False, feld=(1, 1, 1))
 
     for f in range(int(DAUER * FPS)):
         s = f / FPS
-        c.set_operator(cairo.OPERATOR_OVER)
-        for start, ende_, zeichne in ((0, 1.9, anfang), (1.6, 7.9, mitte), (7.6, DAUER + 1, ende)):
-            if start <= s < ende_:
-                alpha = weich((s - start) / .3) if start else 1.0
-                if alpha < 1:
-                    c.push_group()
-                    zeichne(s)
-                    c.pop_group_to_source()
-                    c.paint_with_alpha(alpha)
-                else:
-                    zeichne(s)
+        (suche if s < 3.0 else an_der_wand if s < 6.0 else angebot)(s)
+        blitz = max(0.0, 1 - (s % 3.0) / .18) if s >= 3.0 else 0.0  # kurzer Lichtblitz beim Schnitt
+        if blitz:
+            c.set_source_rgba(1, 1, 1, .7 * blitz)
+            c.paint()
         bild.flush()
         ff.stdin.write(bytes(bild.get_data()))
     ff.stdin.close()
     assert ff.wait() == 0
+    return strasse
 
 
 if __name__ == "__main__":
     aus = Path(sys.argv[1])
     aus.mkdir(parents=True, exist_ok=True)
-    alle = list(M.viertel())
+    alle = [(v, stadt) for v, stadt, _ in M.viertel()] + MEHR
     Z.karte.D.holen = M.HOLEN
     farben = list(Z.STILE)
-    nummern = [int(x) for x in sys.argv[2:]] or range(1, 21)
-    for nummer in nummern:
+    for nummer in [int(x) for x in sys.argv[2:]] or range(1, len(alle) + 1):
         i = nummer - 1
-        v, stadt, _ = alle[i]
+        v, stadt = alle[i]
         ziel = aus / f"video-{nummer:02d}-{M.neu_bilder.handle(v)}.mp4"
-        with tempfile.TemporaryDirectory() as tmp:
-            video(i, v, stadt, farben[i % 4], ("wand", "einzug", "wand", "haende")[(i // 4) % 4], ziel, tmp)
-        print(ziel.name, flush=True)
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                strasse = video(i, v, stadt, farben[i % 4], ziel, tmp)
+        except Exception as e:  # ein Ort ohne Daten soll die anderen nicht aufhalten
+            print("FEHLER", nummer, v, stadt, repr(e), flush=True)
+            continue
+        print(f"OK|{nummer}|{ziel.name}|{strasse}|{stadt}", flush=True)
