@@ -99,7 +99,7 @@ def video(i, v, stadt, farbe, ziel):
     dunkel = R.col("#161616")
     text(ce, "Mit deiner Adresse", 180, 92, dunkel)
     text(ce, "und deinen Namen", 265, 50, dunkel, "Jost", False)
-    text(ce, "ab 34 € · mellivo.de", 1780, 60, dunkel, "Jost", False)
+    text(ce, "ab 24 € · mellivo.de", 1780, 60, dunkel, "Jost", False)
 
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{B}x{H}",
                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
