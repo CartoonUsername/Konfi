@@ -3,7 +3,8 @@
 Jeden Tag kommen PRO_TAG Bilder dazu. Kein Zustand noetig: Was im Feed steht,
 ergibt sich allein aus Startdatum und heutigem Datum.
 """
-import datetime as dt, json, os, shutil, time
+import datetime as dt, json, os, re, shutil, time
+import urllib.request
 from email.utils import format_datetime
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -66,6 +67,23 @@ def suchtext(p, titel):
             f"zum Geburtstag oder für alle, die {viertel} lieben. {stadt} Deko für die Wohnung.")
 
 
+def ab_preis(handle, gemerkt):
+    """Guenstigster Preis des Produkts in vollen Euro, direkt aus dem Shop. None, wenn der Shop nicht antwortet."""
+    if handle not in gemerkt:
+        try:
+            anfrage = urllib.request.Request(f"{SHOP}/products/{handle}.js", headers={"User-Agent": "feed-worker"})
+            with urllib.request.urlopen(anfrage, timeout=15) as antwort:
+                gemerkt[handle] = json.load(antwort)["price_min"] // 100
+        except (OSError, ValueError, KeyError):
+            gemerkt[handle] = None
+    return gemerkt[handle]
+
+
+def mit_preis(text, preis):
+    """Ersetzt jedes "ab 34 €" durch den aktuellen Preis."""
+    return text if preis is None else re.sub(r"\b([Aa])b \d+ ?€", rf"\1b {preis} €", text)
+
+
 def baue(jetzt):
     eintraege = []
     erster = start()
@@ -75,12 +93,13 @@ def baue(jetzt):
         if wann <= jetzt:
             eintraege.append((wann, p, datei, titel))
     (ZIEL / "medien").mkdir(parents=True, exist_ok=True)
-    teile = []
+    teile, preise = [], {}
     for wann, p, datei, titel in reversed(eintraege[-NEUESTE:]):
         quelle, datei = datei, datei.name
         shutil.copyfile(quelle, ZIEL / "medien" / datei)
         bild = f"{FEED}/medien/{datei}"
-        kopf, text = suchtext(p, titel)
+        preis = ab_preis(p["handle"], preise)
+        kopf, text = (mit_preis(t, preis) for t in suchtext(p, titel))
         teile.append(
             f"<item><title>{escape(kopf)}</title>"
             f"<link>{SHOP}/products/{p['handle']}</link>"
