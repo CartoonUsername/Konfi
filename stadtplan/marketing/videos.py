@@ -241,12 +241,11 @@ if __name__ == "__main__":
     alle = list(M.viertel())
     Z.karte.D.holen = M.HOLEN
     farben = list(Z.STILE)
-    szenen = M.szenenfoto.NAMEN
     nummern = [int(x) for x in sys.argv[2:]] or range(1, 21)
     for nummer in nummern:
         i = nummer - 1
         v, stadt, _ = alle[i]
         ziel = aus / f"video-{nummer:02d}-{M.neu_bilder.handle(v)}.mp4"
         with tempfile.TemporaryDirectory() as tmp:
-            video(i, v, stadt, farben[i % 4], szenen[(i // 4) % 4], ziel, tmp)
+            video(i, v, stadt, farben[i % 4], ("wand", "einzug", "wand", "haende")[(i // 4) % 4], ziel, tmp)
         print(ziel.name, flush=True)
