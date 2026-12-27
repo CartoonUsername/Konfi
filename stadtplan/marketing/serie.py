@@ -166,7 +166,7 @@ def musik(pfad, saat, schnitte, tippen=()):
             for f in toene[:3]:
                 x = t(schlag * 4)
                 rein(start, np.sin(2 * np.pi * f * x) * np.minimum(1, x * 4) * np.minimum(1, (x[-1] - x) * 4), .045)
-        if start >= 1.9:  # Schlagzeug setzt ein, wenn sich die Strassen aufbauen
+        if start >= 0:  # Schlagzeug ab dem ersten Takt
             if n % 4 == 0 or n % 8 == 5:
                 rein(start, kick, .55)
             if n % 4 == 2:
@@ -183,7 +183,7 @@ def musik(pfad, saat, schnitte, tippen=()):
     ton = ton[:int(sr * DAUER)]
     if tippen:  # Tastatur: Musik solange leiser, damit jeder Anschlag zu hoeren ist
         x = t(DAUER)
-        ton *= 1 - .7 * np.clip((x - .3) / .15, 0, 1) * np.clip((2.0 - x) / .15, 0, 1)
+        ton *= 1 - .7 * np.clip((x - .9) / .15, 0, 1) * np.clip((2.4 - x) / .15, 0, 1)
 
         def taste(start, stark):
             x = t(.05)
@@ -194,7 +194,7 @@ def musik(pfad, saat, schnitte, tippen=()):
 
         for s in tippen:
             taste(s, .75)
-        taste(1.83, 1.0)  # Klick auf "Poster erstellen"
+        taste(2.23, 1.0)  # Klick auf "Poster erstellen"
     ton *= np.minimum(1, (DAUER - t(DAUER)) / .5)
     ton = np.tanh(ton * 1.1)
     with wave.open(pfad, "wb") as w:
@@ -254,14 +254,17 @@ def zuhause(nummer, tmp):
     wege.sort(key=lambda w: w[4])
     nacht = [(34, 34, 40), (28, 42, 66), (34, 52, 42), (60, 32, 38)][nummer % 4]
 
-    def netz(t, rot_t):
+    def netz(t, rot_t, zoom=None, winkel=0):
         fl = cairo.ImageSurface(cairo.FORMAT_ARGB32, B, H)
         c = cairo.Context(fl)
         c.set_source_rgb(*(x / 255 for x in nacht))
         c.paint()
         mass = 1.35 * (4.2 - 2.9 * weich(t / 3.0))
         weit = 180 + 1000 * (t / 2.7) ** 1.25
+        if zoom:  # Einstieg: ganzes Netz steht schon, die Kamera faellt heraus
+            mass, weit = zoom, 2000
         c.translate(B / 2, H * .55)
+        c.rotate(winkel)
         c.set_line_cap(cairo.LINE_CAP_ROUND)
         c.set_line_join(cairo.LINE_JOIN_ROUND)
         for start, br, pts, lang, mein in wege:
@@ -297,38 +300,37 @@ def zuhause(nummer, tmp):
         fl.flush()
         return Image.frombuffer("RGBA", (B, H), bytes(fl.get_data()), "raw", "BGRA", 0, 1).convert("RGB")
 
-    tippen = [.55 + (i + 1) * 1.1 / len(strasse) for i in range(len(strasse))]
+    tippen = [1.15 + (i + 1) * .9 / len(strasse) for i in range(len(strasse))]
 
     def bild(t):
-        if t < .4:
-            b = Image.new("RGB", (B, H), D_)
-            karte(b, bilder[erste], 760, B / 2, 1050)
-            wort(b, cover[0], 260, 116, W_)
-            wort(b, cover[1], 400, 116, W_, grund=ROT)
-            wort(b, "ab 24 €  ·  mit eurer Straße", 1720, 54, W_)
+        if t < 1.0:  # sofort Bewegung: schneller Zoom ueber die Karte, Schlagzeile ab dem ersten Bild
+            k = 1 - (1 - t) ** 3
+            b = netz(.3 + t, 1, zoom=6.5 - 4.9 * k, winkel=(.35 if nummer % 2 else -.35) * (1 - k))
+            wort(b, cover[0], 260, 116, W_, t + .2, grund=D_)
+            wort(b, cover[1], 420, 116, W_, t + .2, grund=ROT)
             return b
-        if t < 2.0:
+        if t < 2.4:
             b = Image.new("RGB", (B, H), nacht)
             d_ = ImageDraw.Draw(b)
             wort(b, frage, 640, 84, W_)
             d_.rounded_rectangle([90, 790, B - 90, 940], 75, fill=W_)
-            tipp = strasse[:int(len(strasse) * min(1, max(0, (t - .55) / 1.1)))]
+            tipp = strasse[:int(len(strasse) * min(1, max(0, (t - 1.15) / .9)))]
             f = schrift(58, False)
             f = schrift(58 * min(1, 800 / d_.textlength(strasse, font=f)), False)
             d_.text((150, 865), tipp, font=f, fill=D_, anchor="lm")
             if int(t * 4) % 2 == 0:
                 x = 156 + d_.textlength(tipp, font=f)
                 d_.rectangle([x, 830, x + 5, 900], fill=ROT)
-            if t > 1.75:
+            if t > 2.15:
                 d_.rounded_rectangle([B / 2 - 250, 1020, B / 2 + 250, 1150], 65, fill=ROT)
                 d_.text((B / 2, 1085), "Poster erstellen", font=schrift(46), fill=W_, anchor="mm")
             return b
         if t < 5.0:
-            s = t - 2.0
-            b = netz(s * 1.1, s - 1.8)
-            wort(b, zeilen[0], 250, 86, W_, s - .2, grund=D_)
-            wort(b, zeilen[1], 380, 86, W_, s - 1.0, grund=D_)
-            wort(b, strasse.upper(), 510, 76, W_, s - 1.85, grund=ROT)
+            s = t - 2.4
+            b = netz(s * 1.27, s - 1.45)
+            wort(b, zeilen[0], 250, 86, W_, s - .1, grund=D_)
+            wort(b, zeilen[1], 380, 86, W_, s - .8, grund=D_)
+            wort(b, strasse.upper(), 510, 76, W_, s - 1.5, grund=ROT)
             return b
         if t < 6.6:
             s = t - 5.0
@@ -359,7 +361,7 @@ def zuhause(nummer, tmp):
         return b
 
     beschreibung = f"{text} Dein Zuhause als Poster mit Straße und Namen: mellivo.de\n\n#stadtplanposter {tags} #{stadt_tag(stadt)}"
-    return bild, beschreibung, [2.0, 5.0, 6.6, 7.2, 7.8, 8.4, 9.0], tippen, f"{kennung}: {strasse}, {stadt}"
+    return bild, beschreibung, [1.0, 2.4, 5.0, 6.6, 7.2, 7.8, 8.4, 9.0], tippen, f"{kennung}: {strasse}, {stadt}"
 
 
 def stadt_tag(stadt):
@@ -411,18 +413,17 @@ def viertel(art, nummer, tmp):
     nah_breit = min(nah.width, nah.height * B / H)
 
     def bild(t):
-        if t < .4:
-            b = Image.new("RGB", (B, H), hinten)
-            karte(b, poster, 780, B / 2, 1060)
-            wort(b, cover, 270, 130, W_)
-            wort(b, "ALS POSTER", 420, 110, W_, grund=ROT)
-            wort(b, "ab 24 €  ·  Versand gratis", 1730, 54, W_)
-            return b
-        if t < 4.0:
-            s = (t - .4) / 3.6
+        if t < 4.0:  # sofort Bewegung: schneller Zoom heraus, danach ruhige Fahrt
             r = 1 if nummer % 2 else -1
-            b = ausschnitt(nah, .5 + r * .08 * (s - .5), .5 + .05 * (s - .5), nah_breit * (.62 + .36 * weich(s)))
-            wort(b, hook, 300, 70, W_, t - .45, grund=D_)
+            k = 1 - (1 - min(1, t / 1.2)) ** 3
+            s = t / 4.0
+            b = ausschnitt(nah, .5 + r * (.16 * (1 - k) + .08 * (s - .5)), .5 + .05 * (s - .5),
+                           nah_breit * (.24 + .50 * k + .24 * weich((t - 1.0) / 3.0)))
+            if t < 1.3:
+                wort(b, cover, 270, 130, W_, t + .2, grund=D_)
+                wort(b, "ALS POSTER", 440, 110, W_, t + .2, grund=ROT)
+            else:
+                wort(b, hook, 300, 70, W_, t - 1.3, grund=D_)
             return b
         if t < 6.0:
             s = t - 4.0
@@ -447,7 +448,7 @@ def viertel(art, nummer, tmp):
 
     beschreibung = (f"{hook} {name} {v} ({stadt}) auf mellivo.de\n\n"
                     f"#stadtplanposter #{stadt_tag(stadt)} #{stadt_tag(v)} #wanddeko #geschenkidee")
-    return bild, beschreibung, [.4, 4.0, 6.0, 9.0], (), f"{art}: {v}, {stadt}"
+    return bild, beschreibung, [1.3, 4.0, 6.0, 9.0], (), f"{art}: {v}, {stadt}"
 
 
 # ---------------------------------------------------------------- Ausgabe und Pruefung
