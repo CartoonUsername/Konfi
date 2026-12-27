@@ -8,6 +8,7 @@ Neben jedem Video liegt eine .json mit Beschreibungstext. Nur Videos, die die Pr
 import io
 import json
 import math
+import os
 import shutil
 import subprocess
 import sys
@@ -155,8 +156,41 @@ def musik(pfad, saat, schnitte, tippen=()):
     klatsch = rausch * (np.exp(-x * 28) + .6 * np.exp(-((x - .018) * 180) ** 2))
     x = t(.06)
     shaker = np.diff(np.diff(z.uniform(-1, 1, len(x) + 2))) * np.exp(-((x - .018) * 110) ** 2)
+    rap = os.environ.get("BEAT") == "rap"
+    if rap:  # eigener Trap-Beat: 808-Bass, schnelle Hi-Hats, Klatscher auf der Drei, dunkle Zupfmelodie
+        viertel_ = 60 / [140, 144, 148][saat % 3]
+        tief = [41.2, 43.65, 36.71, 38.89][saat % 4]
+        laeufe = [(0, 0, -4, -2), (0, 3, -2, -4), (0, -4, 3, -2)][saat % 3]
+        melodie = [(12, None, 15, None, 19, None, 18, 15), (19, None, None, 15, 12, None, 14, 15),
+                   (12, 12, None, 19, None, 17, 15, None)][saat % 3]
+        x = t(.09)
+        hat = np.diff(np.diff(z.uniform(-1, 1, len(x) + 2))) * np.exp(-x * 90)
+        x = t(.22)
+        knall = np.diff(z.uniform(-1, 1, len(x) + 1)) * (np.exp(-x * 20) + .7 * np.exp(-((x - .014) * 200) ** 2))
+
+        def bass(start, f, dauer, gleit=1.0):
+            x = t(dauer)
+            freq = f * gleit ** np.clip((x - dauer * .55) / (dauer * .4), 0, 1) + 90 * np.exp(-x * 45)
+            phase = 2 * np.pi * np.cumsum(freq) / sr
+            huelle = np.exp(-x * 1.6) * np.minimum(1, x * 500) * np.minimum(1, (dauer - x) * 30)
+            rein(start, np.tanh(2.6 * np.sin(phase)) * huelle, .5)
+
+        for takt in range(int(DAUER / (viertel_ * 4)) + 1):
+            a = takt * viertel_ * 4
+            stufe = 2 ** (laeufe[takt % 4] / 12)
+            bass(a, tief * stufe, viertel_ * 1.4)
+            bass(a + viertel_ * 1.5, tief * stufe, viertel_ * .5)
+            bass(a + viertel_ * 2.5, tief * stufe, viertel_ * 1.5, 2 ** (([0, 5, -2, 3][takt % 4]) / 12))
+            rein(a + viertel_ * 2, knall, .5)
+            for n in range(8):
+                rein(a + n * viertel_ / 2, hat, .13 if n % 2 == 0 else .08)
+                if melodie[n] is not None:
+                    rein(a + n * viertel_ / 2, zupf(tief * 4 * stufe * 2 ** (melodie[n] / 12), .5), .13)
+            roll = 6 if takt % 2 else 4  # Hi-Hat-Wirbel am Taktende
+            for n in range(roll):
+                rein(a + viertel_ * 3.5 + n * viertel_ / 2 / roll, hat, .07 + .012 * n)
     muster = [[0, 1, 2, 1, 3, 1, 2, 1], [0, 2, 1, 2, 3, 2, 1, 2], [3, 2, 1, 0, 1, 2, 3, 2]][saat % 3]
-    for n in range(int(DAUER / (schlag / 2)) + 1):
+    for n in range(0 if rap else int(DAUER / (schlag / 2)) + 1):
         start, takt = n * schlag / 2, (n // 8) % 4
         akkord = folge[takt]
         toene = [grund * 2 ** (h / 12) for h in (*akkord, akkord[0] + 12)]
@@ -178,8 +212,9 @@ def musik(pfad, saat, schnitte, tippen=()):
                 rein(start, (np.sin(2 * np.pi * f * x) + .25 * np.sin(4 * np.pi * f * x)) * np.exp(-x * 3) * np.minimum(1, x * 90), .22)
     for s in schnitte:  # heller Anschlag auf jedem Schnitt
         rein(s, zupf(grund * 8, .7), .12)
-    echo = int(sr * schlag * .75)
-    ton[echo:] += ton[:-echo] * .16
+    if not rap:
+        echo = int(sr * schlag * .75)
+        ton[echo:] += ton[:-echo] * .16
     ton = ton[:int(sr * DAUER)]
     if tippen:  # Tastatur: Musik solange leiser, damit jeder Anschlag zu hoeren ist
         x = t(DAUER)
