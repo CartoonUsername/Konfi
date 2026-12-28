@@ -3,6 +3,7 @@
   zuhause:N  Zuhause-Poster: Adresse tippen, Strassen bauen sich auf, Poster mit Namen, vier Farben
   viertel:N  Stadtplan-Poster eines Viertels aus dem Shop
   schrift:N  Schriftkarte eines Viertels aus dem Shop
+  quiz:N chat:N wahl:N  Stadt erraten, Nachrichtenverlauf, Farbe waehlen (formate.py)
 Aufruf: python3 -I marketing/serie.py ZIELORDNER zuhause:0 viertel:3 ...
 Neben jedem Video liegt eine .json mit Beschreibungstext. Nur Videos, die die Pruefung bestehen, werden abgelegt."""
 import io
@@ -510,8 +511,11 @@ def video(auftrag, ziel):
     art, nummer = auftrag.split(":")
     nummer = int(nummer)
     with tempfile.TemporaryDirectory() as tmp:
-        bild, beschreibung, schnitte, tippen, info = (zuhause(nummer, tmp) if art == "zuhause"
-                                                      else viertel(art, nummer, tmp))
+        import formate
+        bauen = {"zuhause": zuhause, **formate.FORMATE}.get(art)
+        bild, beschreibung, schnitte, tippen, info = bauen(nummer, tmp) if bauen else viertel(art, nummer, tmp)
+        # Musik im Wechsel: Trap-Beat und die bisherige, warme Musik
+        os.environ["BEAT"] = "rap" if (nummer + len(art)) % 2 else ""
         musik(f"{tmp}/m.wav", nummer + len(art), schnitte, tippen)
         roh = f"{tmp}/v.mp4"
         p = subprocess.Popen(
