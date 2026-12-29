@@ -19,10 +19,10 @@ def poster(d, a, farbe, tmp):
 
 def schluss_bild(bild_, zeile, s, hinten):
     b = Image.new("RGB", (B, H), hinten)
-    S.karte(b, bild_, int(760 + 20 * s), B / 2, H * .46)
-    S.wort(b, zeile, 180, 68, D_ if S.hell(hinten) else W_, s + .001)
-    S.wort(b, "ab 24 €", 1560, 128, W_, s - .2, grund=ROT)
-    S.wort(b, "Versand gratis · mellivo.de", 1740, 52, D_ if S.hell(hinten) else W_, s - .4)
+    S.karte(b, bild_, int(600 + 16 * s), B / 2, 820)
+    S.wort(b, zeile, 310, 66, D_ if S.hell(hinten) else W_, s + .001)
+    S.wort(b, "ab 24 €", 1340, 118, W_, s - .2, grund=ROT)
+    S.wort(b, "Versand gratis · mellivo.de", 1465, 50, D_ if S.hell(hinten) else W_, s - .4)
     return b
 
 
@@ -52,9 +52,10 @@ def quiz(nummer, tmp):
         c = S.cairo.Context(fl)
         c.set_source_rgb(*(x / 255 for x in papier))
         c.paint()
-        c.arc(B / 2, 820, 500, 0, 2 * math.pi)
+        c.arc(B / 2, 780, 370, 0, 2 * math.pi)
         c.clip()
-        c.translate(B / 2, 820)
+        c.translate(B / 2, 780)
+        zoom *= .74
         c.scale(zoom, zoom)
         c.set_source_rgb(*(x / 255 for x in tinte))
         c.set_line_cap(S.cairo.LINE_CAP_ROUND)
@@ -74,21 +75,21 @@ def quiz(nummer, tmp):
         if zeit < 8.0:
             geloest = zeit >= 5.6
             b = karte_(S.weich((zeit + .5) / 3.0), .95 - .34 * S.weich(zeit / 5.0))
-            S.wort(b, "Erkennst du die Stadt?", 170, 82, W_, zeit + .2, grund=D_)
+            S.wort(b, "Erkennst du die Stadt?", 320, 76, W_, zeit + .2, grund=D_)
             d_ = ImageDraw.Draw(b)
             for i, name in enumerate(wahl):
-                y = 1390 + i * 140
+                y = 1180 + i * 112
                 if zeit < .5 + i * .25:
                     continue
                 richtig = geloest and name == stadt
-                d_.rounded_rectangle([140, y, B - 140, y + 112], 56, fill=(34, 140, 80) if richtig else W_,
+                d_.rounded_rectangle([200, y, B - 200, y + 96], 48, fill=(34, 140, 80) if richtig else W_,
                                      outline=D_, width=4)
-                d_.text((B / 2, y + 56), f"{'ABC'[i]}   {name}", font=S.schrift(52), fill=W_ if richtig else D_, anchor="mm")
+                d_.text((B / 2, y + 48), f"{'ABC'[i]}   {name}", font=S.schrift(46), fill=W_ if richtig else D_, anchor="mm")
             if 2.6 <= zeit < 5.6:
                 rest = 5.6 - zeit
-                S.wort(b, str(int(rest) + 1), 820, 260, W_, 1 - rest % 1 + .001, grund=ROT)
+                S.wort(b, str(int(rest) + 1), 780, 240, W_, 1 - rest % 1 + .001, grund=ROT)
             if geloest:
-                S.wort(b, "Richtig geraten?", 310, 64, W_, zeit - 5.7, grund=ROT)
+                S.wort(b, "Richtig geraten?", 430, 58, W_, zeit - 5.7, grund=ROT)
             return b
         return schluss_bild(bild_, "Und deine Stadt?", zeit - 8.0, ROT)
 
@@ -155,10 +156,10 @@ def chat(nummer, tmp):
         if t >= antwort + 1.1:
             sicht.append(("text", antwort + 1.1, False, ["WO hast du das her"], d_.textlength("WO hast du das her", font=f) + 76, 108))
         hoch = sum(s[5] + 26 for s in sicht)
-        y = 330 - max(0, hoch - 1350)
+        y = 440 - max(0, hoch - 1040)
         for art, z, ich, zeilen, breit, h in sicht:
             k = S.weich((t - z) / .18) if z else 1
-            x = B - 50 - breit if ich else 50
+            x = B - 160 - breit if ich else 50
             yy = y + (1 - k) * 40
             d_.rounded_rectangle([x, yy, x + breit, yy + h], 40, fill=ROT if ich else grau)
             if art == "bild":
@@ -173,10 +174,10 @@ def chat(nummer, tmp):
             for i in range(3):
                 r = 12 + 4 * math.sin(t * 14 - i)
                 d_.ellipse([90 + i * 45 - r, y + 45 - r, 90 + i * 45 + r, y + 45 + r], fill=(140, 140, 150))
-        d_.rectangle([0, 0, B, 250], fill=grau)
-        d_.ellipse([60, 90, 190, 220], fill=ROT)
-        d_.text((125, 155), wer[0], font=S.schrift(60), fill=W_, anchor="mm")
-        d_.text((220, 155), wer, font=S.schrift(56), fill=schwarz, anchor="lm")
+        d_.rectangle([0, 0, B, 400], fill=grau)
+        d_.ellipse([60, 245, 180, 365], fill=ROT)
+        d_.text((120, 305), wer[0], font=S.schrift(60), fill=W_, anchor="mm")
+        d_.text((215, 305), wer, font=S.schrift(56), fill=schwarz, anchor="lm")
         return b
 
     beschreibung = f"{text} Zuhause-Poster mit Straße und Namen: mellivo.de\n\n#stadtplanposter #chatstory {tags}"
@@ -192,7 +193,7 @@ def wahl(nummer, tmp):
     bilder = [poster(d, a, f, tmp) for f in ("weiss", "schwarz", "salbei", "haeuser")]
     grund = [(222, 214, 200), (36, 54, 42), (120, 24, 40), (214, 222, 232)][nummer % 4]
     tinte = D_ if S.hell(grund) else W_
-    orte = [(290, 650), (790, 650), (290, 1330), (790, 1330)]
+    orte = [(320, 660), (740, 660), (320, 1180), (740, 1180)]
 
     def nummer_(b, i, x, y, r=54):
         d_ = ImageDraw.Draw(b)
@@ -206,18 +207,18 @@ def wahl(nummer, tmp):
             for i, (x, y) in enumerate(orte):
                 k = S.weich((s + .25 - i * .12) / .25) if t < 3.0 else 1
                 if k > .05:
-                    S.karte(b, bilder[i], int(430 * (.6 + .4 * k)), x, y)
-                    nummer_(b, i, x - 190, y - 270)
-            S.wort(b, "Welches nimmst du?" if t < 3.0 else "Schreib 1, 2, 3 oder 4 👇".replace(" 👇", ""), 170, 80, tinte, s + .2)
+                    S.karte(b, bilder[i], int(340 * (.6 + .4 * k)), x, y)
+                    nummer_(b, i, x - 150, y - 210)
+            S.wort(b, "Welches nimmst du?" if t < 3.0 else "Schreib 1, 2, 3 oder 4 👇".replace(" 👇", ""), 320, 74, tinte, s + .2)
             if t >= 8.6:
-                S.wort(b, "ab 24 € · mellivo.de", 1780, 60, W_, s - .3, grund=ROT)
+                S.wort(b, "ab 24 € · mellivo.de", 1475, 56, W_, s - .3, grund=ROT)
             return b
         i = min(3, int((t - 3.0) / 1.4))
         s = (t - 3.0) - i * 1.4
         k = 1 - (1 - min(1, s / .35)) ** 3
-        S.karte(b, bilder[i], int(900 + 30 * s), B / 2 + (1 - k) * 900, H * .53)
-        nummer_(b, i, 150, 230, 80)
-        S.wort(b, ["Weiß", "Schwarz", "Salbei", "Mit Häusern"][i], 230, 90, tinte, s + .001)
+        S.karte(b, bilder[i], int(670 + 22 * s), B / 2 + (1 - k) * 900, 990)
+        nummer_(b, i, 150, 340, 68)
+        S.wort(b, ["Weiß", "Schwarz", "Salbei", "Mit Häusern"][i], 340, 86, tinte, s + .001)
         return b
 
     text = (f"1, 2, 3 oder 4? Schreib deine Farbe in die Kommentare 👇 Deine Straße als Poster: mellivo.de\n\n"

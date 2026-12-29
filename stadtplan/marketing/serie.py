@@ -342,8 +342,8 @@ def zuhause(nummer, tmp):
         if t < 1.0:  # sofort Bewegung: schneller Zoom ueber die Karte, Schlagzeile ab dem ersten Bild
             k = 1 - (1 - t) ** 3
             b = netz(.3 + t, 1, zoom=6.5 - 4.9 * k, winkel=(.35 if nummer % 2 else -.35) * (1 - k))
-            wort(b, cover[0], 260, 116, W_, t + .2, grund=D_)
-            wort(b, cover[1], 420, 116, W_, t + .2, grund=ROT)
+            wort(b, cover[0], 360, 116, W_, t + .2, grund=D_)
+            wort(b, cover[1], 510, 116, W_, t + .2, grund=ROT)
             return b
         if t < 2.4:
             b = Image.new("RGB", (B, H), nacht)
@@ -364,16 +364,16 @@ def zuhause(nummer, tmp):
         if t < 5.0:
             s = t - 2.4
             b = netz(s * 1.27, s - 1.45)
-            wort(b, zeilen[0], 250, 86, W_, s - .1, grund=D_)
-            wort(b, zeilen[1], 380, 86, W_, s - .8, grund=D_)
-            wort(b, strasse.upper(), 510, 76, W_, s - 1.5, grund=ROT)
+            wort(b, zeilen[0], 340, 86, W_, s - .1, grund=D_)
+            wort(b, zeilen[1], 470, 86, W_, s - .8, grund=D_)
+            wort(b, strasse.upper(), 600, 76, W_, s - 1.5, grund=ROT)
             return b
         if t < 6.6:
             s = t - 5.0
             b = Image.new("RGB", (B, H), grund)
-            karte(b, bilder[erste], int((870 + 26 * s) * (1 + .9 * (1 - weich(s / .35)))), B / 2, H * .545)
-            wort(b, titel, 170, 92, D_, s - .3)
-            wort(b, satz, 290, 46, D_, s - .6, fett=False)
+            karte(b, bilder[erste], int((700 + 22 * s) * (1 + .9 * (1 - weich(s / .35)))), B / 2, 980)
+            wort(b, titel, 300, 92, D_, s - .3)
+            wort(b, satz, 400, 46, D_, s - .6, fett=False)
             if s < .3:
                 b = Image.blend(netz(3.3, 2), b, weich(s / .3))
             return b
@@ -382,18 +382,18 @@ def zuhause(nummer, tmp):
             s = (t - 6.6) - i * .6
             f, name, hinten, _ = reihenfolge[i]
             b = Image.new("RGB", (B, H), hinten)
-            karte(b, bilder[f], int(860 * (1 + .07 * (1 - weich(s / .15)))), B / 2, H * .545)
-            wort(b, name, 190, 96, D_ if hell(hinten) else W_, s + .001)
+            karte(b, bilder[f], int(690 * (1 + .07 * (1 - weich(s / .15)))), B / 2, 940)
+            wort(b, name, 320, 96, D_ if hell(hinten) else W_, s + .001)
             return b
         s = t - 9.0
         b = Image.new("RGB", (B, H), nacht)
         k = weich(s / .4)
-        karte(b, bilder[reihenfolge[1][0]], 520, B / 2 - 270 * k, H * .50, 9 * k)
-        karte(b, bilder[reihenfolge[2][0]], 520, B / 2 + 270 * k, H * .50, -9 * k)
-        karte(b, bilder[erste], 620, B / 2, H * .50)
-        wort(b, schluss, 290, 72, W_, s - .1)
-        wort(b, "ab 24 €", 1530, 128, W_, s - .3, grund=ROT)
-        wort(b, "Versand gratis · mellivo.de", 1710, 52, W_, s - .5)
+        karte(b, bilder[reihenfolge[1][0]], 430, B / 2 - 250 * k, 850, 9 * k)
+        karte(b, bilder[reihenfolge[2][0]], 430, B / 2 + 250 * k, 850, -9 * k)
+        karte(b, bilder[erste], 540, B / 2, 850)
+        wort(b, schluss, 340, 72, W_, s - .1)
+        wort(b, "ab 24 €", 1340, 118, W_, s - .3, grund=ROT)
+        wort(b, "Versand gratis · mellivo.de", 1465, 50, W_, s - .5)
         return b
 
     beschreibung = f"{text} Dein Zuhause als Poster mit Straße und Namen: mellivo.de\n\n#stadtplanposter {tags} #{stadt_tag(stadt)}"
@@ -456,30 +456,30 @@ def viertel(art, nummer, tmp):
             b = ausschnitt(nah, .5 + r * (.16 * (1 - k) + .08 * (s - .5)), .5 + .05 * (s - .5),
                            nah_breit * (.24 + .50 * k + .24 * weich((t - 1.0) / 3.0)))
             if t < 1.3:
-                wort(b, cover, 270, 130, W_, t + .2, grund=D_)
-                wort(b, "ALS POSTER", 440, 110, W_, t + .2, grund=ROT)
+                wort(b, cover, 340, 130, W_, t + .2, grund=D_)
+                wort(b, "ALS POSTER", 510, 110, W_, t + .2, grund=ROT)
             else:
-                wort(b, hook, 300, 70, W_, t - 1.3, grund=D_)
+                wort(b, hook, 340, 70, W_, t - 1.3, grund=D_)
             return b
         if t < 6.0:
             s = t - 4.0
             b = Image.new("RGB", (B, H), grund)
-            karte(b, poster, int((880 + 24 * s) * (1 + .8 * (1 - weich(s / .35)))), B / 2, H * .545)
-            wort(b, v, 180, 100, D_, s - .3)
-            wort(b, stadt, 300, 50, D_, s - .55, fett=False)
+            karte(b, poster, int((700 + 20 * s) * (1 + .8 * (1 - weich(s / .35)))), B / 2, 970)
+            wort(b, v, 300, 100, D_, s - .3)
+            wort(b, stadt, 400, 50, D_, s - .55, fett=False)
             return b
         if t < 9.0:
             s = (t - 6.0) / 3.0
             b = ausschnitt(poster, .34 + .32 * weich(s), .40, poster.width * .42) if art == "schrift" else ausschnitt(
                 poster, .5, .35 + .5 * weich(s * 1.4), poster.width * (.62 - .06 * s))
-            wort(b, unter, 1580, 54, W_, t - 6.1, grund=D_)
+            wort(b, unter, 1430, 54, W_, t - 6.1, grund=D_)
             return b
         s = t - 9.0
         b = Image.new("RGB", (B, H), hinten)
-        karte(b, poster, int(760 + 20 * s), B / 2, H * .46)
-        wort(b, f"{name} {v}", 180, 68, W_, s + .001)
-        wort(b, "ab 24 €", 1560, 128, W_, s - .25, grund=ROT)
-        wort(b, "Versand gratis · mellivo.de", 1740, 52, W_, s - .45)
+        karte(b, poster, int(600 + 16 * s), B / 2, 820)
+        wort(b, f"{name} {v}", 310, 66, W_, s + .001)
+        wort(b, "ab 24 €", 1340, 118, W_, s - .25, grund=ROT)
+        wort(b, "Versand gratis · mellivo.de", 1465, 50, W_, s - .45)
         return b
 
     beschreibung = (f"{hook} {name} {v} ({stadt}) auf mellivo.de\n\n"
