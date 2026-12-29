@@ -87,7 +87,8 @@ def quiz(nummer, tmp):
                 d_.text((B / 2, y + 48), f"{'ABC'[i]}   {name}", font=S.schrift(46), fill=W_ if richtig else D_, anchor="mm")
             if 2.6 <= zeit < 5.6:
                 rest = 5.6 - zeit
-                S.wort(b, str(int(rest) + 1), 780, 240, W_, 1 - rest % 1 + .001, grund=ROT)
+                d_.ellipse([810, 390, 970, 550], fill=ROT, outline=W_, width=6)  # neben der Karte, nicht darauf
+                d_.text((890, 470), str(int(rest) + 1), font=S.schrift(96), fill=W_, anchor="mm")
             if geloest:
                 S.wort(b, "Richtig geraten?", 430, 58, W_, zeit - 5.7, grund=ROT)
             return b
