@@ -79,7 +79,7 @@ def suchtext(p, titel):
     viertel, stadt = p["ort"].split(", ", 1)
     art = "Straßennamen-Poster" if p["handle"].startswith("schriftkarte") else "Stadtplan Poster"
     return (f"{stadt} {viertel} {art}: {titel}"[:100],
-            f"{art} {viertel} in {stadt}, Wandbild ohne Rahmen ab 34 €. Geschenk zum Einzug, Abschied aus {stadt}, "
+            f"{art} {viertel} in {stadt}, Wandbild ohne Rahmen ab 24 €. Geschenk zum Einzug, Abschied aus {stadt}, "
             f"zum Geburtstag oder für alle, die {viertel} lieben. {stadt} Deko für die Wohnung.")
 
 
@@ -96,7 +96,7 @@ def ab_preis(handle, gemerkt):
 
 
 def mit_preis(text, preis):
-    """Ersetzt jedes "ab 34 €" durch den aktuellen Preis."""
+    """Ersetzt jedes "ab 24 €" durch den aktuellen Preis."""
     return text if preis is None else re.sub(r"\b([Aa])b \d+ ?€", rf"\1b {preis} €", text)
 
 

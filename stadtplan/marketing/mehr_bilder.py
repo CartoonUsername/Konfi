@@ -34,7 +34,7 @@ def karte(bild, kopf, unter, ziel):
     g.paste(p, ((1000 - p.width) // 2, 260 + (1100 - p.height) // 2))
     d.text((500, 110), kopf, font=GROSS, fill=(30, 26, 24), anchor="mm")
     d.text((500, 200), unter, font=KLEIN, fill=(80, 72, 66), anchor="mm")
-    d.text((500, 1430), "ab 34 € · mellivo.de", font=KLEIN, fill=(30, 26, 24), anchor="mm")
+    d.text((500, 1430), "ab 24 € · mellivo.de", font=KLEIN, fill=(30, 26, 24), anchor="mm")
     g.save(ziel, quality=80)
 
 
@@ -98,7 +98,7 @@ if __name__ == "__main__":
                     print("ausgelassen:", v, farbe, e)
                     continue
                 stamm = f"z-{i:02d}-{farbe}"
-                text = "Beispiel für das Adress-Poster: deine Adresse, deine Namen, dein Datum. Ab 34 €, versandkostenfrei in Deutschland."
+                text = "Beispiel für das Adress-Poster: deine Adresse, deine Namen, dein Datum. Ab 24 €, versandkostenfrei in Deutschland."
                 kopf, unter = ANLAESSE[(i + len(zuhause)) % 4][1:]
                 karte(bild, kopf, unter, ZIEL / f"{stamm}.jpg")
                 pin(zuhause, ZIEL / f"{stamm}.jpg", "mit deiner Adresse", "zuhause-poster", f"{kopf}: deine Adresse als Poster, Beispiel {v}", text)
@@ -113,7 +113,7 @@ if __name__ == "__main__":
                 z = ZIEL / f"{h}_{kurz}.jpg"
                 unter = f"{was} {v}, {stadt}"
                 karte(bild, kopf, unter, z)
-                pin(produkte, z, f"{v}, {stadt}", h, f"{kopf}: {v}", f"{unter}: {kopf}. Poster ohne Rahmen, ab 34 €.")
+                pin(produkte, z, f"{v}, {stadt}", h, f"{kopf}: {v}", f"{unter}: {kopf}. Poster ohne Rahmen, ab 24 €.")
     # Motive mischen, damit nicht fuenfmal dasselbe Poster hintereinander kommt
     zuhause.sort(key=lambda p: (p["datei"].count("_"), p["datei"].rsplit("_", 1)[-1], p["datei"]))
     aus = []

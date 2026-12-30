@@ -35,12 +35,12 @@ def zuhause():
             g.paste(p, ((1000 - p.width) // 2, 260 + (1100 - p.height) // 2))
             d.text((500, 110), kopf, font=h, fill=(30, 26, 24), anchor="mm")
             d.text((500, 200), unter, font=k, fill=(80, 72, 66), anchor="mm")
-            d.text((500, 1430), "ab 34 € · mellivo.de", font=k, fill=(30, 26, 24), anchor="mm")
+            d.text((500, 1430), "ab 24 € · mellivo.de", font=k, fill=(30, 26, 24), anchor="mm")
             ziel = PINS / f"zuhause-{farbe}-{kurz}.jpg"
             g.save(ziel, quality=86)
             aus.append({"datei": str(ziel.relative_to(ROOT)), "ort": "mit deiner Adresse", "handle": "zuhause-poster",
                         "titel": f"{kopf}: {unter}",
-                        "text": f"{kopf}: Poster mit eurer Adresse, euren Namen und Datum. Ab 34 €, versandkostenfrei in Deutschland."})
+                        "text": f"{kopf}: Poster mit eurer Adresse, euren Namen und Datum. Ab 24 €, versandkostenfrei in Deutschland."})
     return aus
 
 
