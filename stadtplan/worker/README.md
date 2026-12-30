@@ -1,6 +1,6 @@
 # Mellivo-Worker
 
-Stellt unter https://pins.mellivo.de/feed.xml jeden Tag 50 neue Bild-Pins (bis 30.12.2026 waren es 30) bereit.
+Stellt unter https://pins.mellivo.de/feed.xml jeden Tag 50 neue Bild-Pins (bis 29.12.2026 waren es 30) bereit.
 Pinterest holt sie sich selbst ("Pins automatisch erstellen" per RSS-Feed).
 
 ## Einmalig einrichten

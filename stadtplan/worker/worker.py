@@ -15,7 +15,7 @@ ZIEL = Path(os.environ.get("ZIEL", HIER / "www"))
 SHOP = os.environ.get("SHOP", "https://mellivo.de").rstrip("/")
 FEED = os.environ.get("FEED", "https://pins.mellivo.de").rstrip("/")
 PRO_TAG = int(os.environ.get("PRO_TAG", "50"))
-WECHSEL = dt.date(2026, 12, 31)  # bis hierhin 30 am Tag, damit beim Umstellen kein Rueckstau entsteht
+WECHSEL = dt.date(2026, 12, 30)  # bis hierhin 30 am Tag, damit beim Umstellen kein Rueckstau entsteht
 VORHER = 30
 NEUESTE = 100  # so viele Einträge stehen im Feed; ältere hat Pinterest längst geholt
 
