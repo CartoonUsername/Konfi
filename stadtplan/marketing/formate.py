@@ -91,12 +91,12 @@ def quiz(nummer, tmp):
                 d_.text((B / 2, y + 48), f"{'ABC'[i]}   {name}", font=S.schrift(46), fill=W_ if richtig else D_, anchor="mm")
             if 2.6 <= zeit < 5.6:
                 rest = 5.6 - zeit
-                d_.ellipse([810, 390, 970, 550], fill=ROT, outline=W_, width=6)  # neben der Karte, nicht darauf
+                d_.ellipse([810, 390, 970, 550], fill=S.TINTE, outline=S.PAPIER, width=4)  # neben der Karte, nicht darauf
                 d_.text((890, 470), str(int(rest) + 1), font=S.schrift(96), fill=W_, anchor="mm")
             if geloest:
                 S.wort(b, "Richtig geraten?", 430, 58, W_, zeit - 5.7, grund=ROT)
             return b
-        return schluss_bild(bild_, "Und deine Stadt?", zeit - 8.0, ROT)
+        return schluss_bild(bild_, "Und deine Stadt?", zeit - 8.0, S.ROT_RUHIG)
 
     text = (f"Erkennst du die Stadt? Schreib A, B oder C, bevor die Zeit um ist 👇 Deine Stadt als Poster: mellivo.de\n\n"
             f"#stadtquiz #errätstdu #stadtplanposter #wanddeko")
@@ -286,7 +286,7 @@ def wahl(nummer, tmp):
 
     def nummer_(b, i, x, y, r=54):
         d_ = ImageDraw.Draw(b)
-        d_.ellipse([x - r, y - r, x + r, y + r], fill=ROT, outline=W_, width=6)
+        d_.ellipse([x - r, y - r, x + r, y + r], fill=S.TINTE, outline=S.PAPIER, width=4)
         d_.text((x, y), str(i + 1), font=S.schrift(r), fill=W_, anchor="mm")
 
     def bild(t):
@@ -300,7 +300,7 @@ def wahl(nummer, tmp):
                     nummer_(b, i, x - 150, y - 210)
             S.wort(b, "Welches nimmst du?" if t < 3.0 else "Schreib 1, 2, 3 oder 4 👇".replace(" 👇", ""), 320, 74, tinte, s + .2)
             if t >= 8.6:
-                S.wort(b, "ab 24 € · mellivo.de", 1475, 56, W_, s - .3, grund=ROT)
+                S.wort(b, "ab 24 € · mellivo.de", 1442, 56, W_, s - .3, grund=ROT)
             return b
         i = min(3, int((t - 3.0) / 1.4))
         s = (t - 3.0) - i * 1.4

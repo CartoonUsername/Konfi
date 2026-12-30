@@ -54,7 +54,7 @@ LISTEN = [
 def liste(nummer, tmp):
     kopf, dinge, tag = LISTEN[nummer % len(LISTEN)]
     bild_, strasse, stadt = adresse_poster(nummer, tmp, "Zuhause", "Für dich", FARBEN[nummer % 4], 83)
-    grund = [(250, 204, 46), (28, 30, 38), (233, 110, 76), (46, 92, 148)][nummer % 4]
+    grund = [(232, 226, 216), (28, 30, 38), (150, 82, 62), (44, 66, 88)][nummer % 4]
     tinte = D_ if S.hell(grund) else W_
 
     def bild(t):
@@ -70,11 +70,11 @@ def liste(nummer, tmp):
                     continue
                 y = 600 + i * 210
                 x = -700 * (1 - S.weich(s / .2))
-                d_.rounded_rectangle([110 + x, y, B - 170 + x, y + 150], 30, fill=W_)
+                d_.rounded_rectangle([110 + x, y, B - 170 + x, y + 150], 8, fill=S.PAPIER)
                 d_.text((510 + x, y + 75), ding, font=S.schrift(68), fill=D_, anchor="mm")
                 if s > .55:
                     k = S.weich((s - .55) / .25)
-                    d_.line([(160, y + 115), (160 + 620 * k, y + 115 - 80 * k)], fill=ROT, width=22)
+                    d_.line([(160, y + 115), (160 + 620 * k, y + 115 - 80 * k)], fill=S.ROT_RUHIG, width=14)
         else:
             s = t - 5.6
             S.wort(b, "Und jetzt was Eigenes:", 360, 62, tinte, s + .1)

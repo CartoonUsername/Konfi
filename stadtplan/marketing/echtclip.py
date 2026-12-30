@@ -84,14 +84,21 @@ def holen(nr):
 
 
 def schreiben(b, text, y, gr):
-    """Weisse Schrift mit dunklem Rand, wie in der App getippt."""
+    """Weisse Serifenschrift mit weichem Schatten, ohne harten Rand."""
     d = ImageDraw.Draw(b)
-    for i, zeile in enumerate(text.split("\n")):
-        g = gr
-        while d.textlength(zeile, font=S.schrift(g)) > 940:
-            g -= 2
-        d.text((B / 2, y + i * gr * 1.28), zeile, font=S.schrift(g), fill="white", anchor="mm", stroke_width=5,
-               stroke_fill=(0, 0, 0))
+    zeilen = text.split("\n")
+    g = int(gr * 1.2)
+    while max(d.textlength(z, font=S.serif(g)) for z in zeilen) > 940:
+        g -= 2
+    orte = [(B / 2, y + i * g * 1.16) for i in range(len(zeilen))]
+    schatten = Image.new("L", b.size, 0)
+    s = ImageDraw.Draw(schatten)
+    for ort, z in zip(orte, zeilen):
+        s.text(ort, z, font=S.serif(g), fill=255, anchor="mm", stroke_width=10, stroke_fill=255)
+    schatten = schatten.filter(ImageFilter.GaussianBlur(22)).point(lambda v: v * 165 // 255)
+    b.paste((0, 0, 0), (0, 0), schatten)
+    for ort, z in zip(orte, zeilen):
+        d.text(ort, z, font=S.serif(g), fill=(255, 253, 248), anchor="mm")
 
 
 def video(auftrag, ziel):

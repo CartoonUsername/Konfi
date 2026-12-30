@@ -40,8 +40,11 @@ def motiv(nummer, tmp):
         S.karte(b, c.poster("weiss"), 480, 290, 700, 4)
         S.karte(b, c.poster("schwarz"), 480, 790, 740, -4)
     d = ImageDraw.Draw(b)
-    A.txt(d, 540, 115, KOEPFE[nummer % len(KOEPFE)], 72, tinte, breit=960)
-    A.txt(d, 540, 1285, f"Mit eurer Adresse · ab 24 € · mellivo.de", 40, tinte, fett=False, breit=960)
+    kopf, g = KOEPFE[nummer % len(KOEPFE)], 92
+    while d.textlength(kopf, font=S.serif(g)) > 940:
+        g -= 2
+    d.text((540, 115), kopf, font=S.serif(g), fill=tinte, anchor="mm")
+    A.txt(d, 540, 1285, "Mit eurer Adresse · ab 24 € · mellivo.de", 46, tinte, fett=False, breit=960)
     text = (f"{KOEPFE[nummer % len(KOEPFE)]}. {FRAGEN[nummer % len(FRAGEN)]} 👇\n\nDein Zuhause als Poster: Link im Profil "
             f"(mellivo.de)\n\n#stadtplanposter #geschenkidee #wanddeko #zuhause #{S.stadt_tag(c.stadt)}")
     return b, text, f"foto {nummer}: {c.strasse}, {c.stadt}"

@@ -437,6 +437,8 @@ def rendern(a):
 
 def poster(a, haus):
     (hx, hy), eigen, eigentyp, marken = haus
+    if a.ohne_namen:
+        marken = []
     s = seite(a)
     modell = Image.open(a.out + "_modell.png").convert("RGBA")
     pw = modell.width
@@ -532,6 +534,7 @@ if __name__ == "__main__":
     p.add_argument("--klinker", action="store_true")
     p.add_argument("--dach", help="nur wenn das Luftbild nicht passt")
     p.add_argument("--name", help="Schild am eigenen Haus (sonst der Name aus der Karte)")
+    p.add_argument("--ohne-namen", action="store_true", help="keine Schilder fremder Läden (für Werbebilder)")
     p.add_argument("--weiss", default="", help='weiße Häuser, z. B. "Kirchstraße 3,Hauptstraße 5"')
     p.add_argument("--titel", help="sonst: Mitten in <Ort>")
     p.add_argument("--zeile", required=True)

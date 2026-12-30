@@ -92,23 +92,40 @@ def weich(x):
     return x * x * (3 - 2 * x)
 
 
+# Ruhiger Stil wie bei den Pins: Serifenschrift fuer Schlagzeilen, Jost fuer alles Kleine, Papier und Tinte statt Knallbalken
+PAPIER, TINTE, ROT_RUHIG = (250, 248, 243), (26, 24, 22), (164, 28, 48)
+
+
 def schrift(gr, fett=True):
-    return ImageFont.truetype(str(SCHRIFTEN / f"montserrat-{700 if fett else 400}-normal.ttf"), max(8, int(gr)))
+    return ImageFont.truetype(str(SCHRIFTEN / f"jost-{700 if fett else 400}-normal.ttf"), max(8, int(gr)))
+
+
+def serif(gr):
+    return ImageFont.truetype(str(SCHRIFTEN / "cormorant-garamond-600-normal.ttf"), max(8, int(gr)))
 
 
 def wort(b, text, y, gr, farbe, seit=1.0, grund=None, fett=True):
-    """Zeile, die beim Erscheinen kurz groesser ist und sich setzt; bleibt immer innerhalb des Bildes."""
+    """Zeile, die weich einblendet und leicht aufsteigt; bleibt immer innerhalb des Bildes."""
     if seit <= 0:
         return
+    bauen = serif if fett else (lambda g: schrift(g, False))
+    gr = max(min(gr * (1.16 if fett else 1.0), 108), 54)
     d = ImageDraw.Draw(b)
-    breite = d.textlength(text, font=schrift(gr, fett))
-    gr = gr * min(1.0, (B - 150) / breite)
-    k = 1 + .08 * (1 - weich(seit / .16))
-    f = schrift(gr * k, fett)
+    gr = gr * min(1.0, (B - 170) / d.textlength(text, font=bauen(gr)))
+    f = bauen(gr)
     w = d.textlength(text, font=f)
+    da = weich(seit / .3)
+    y = y + 18 * (1 - da)
+    ebene = Image.new("RGBA", (B, int(gr * 2.2)), (0, 0, 0, 0))
+    e = ImageDraw.Draw(ebene)
+    m = ebene.height / 2
     if grund:
-        d.rounded_rectangle([B / 2 - w / 2 - 34, y - gr * k * .82, B / 2 + w / 2 + 34, y + gr * k * .82], 16, fill=grund)
-    d.text((B / 2, y), text, font=f, fill=farbe, anchor="mm")
+        flaeche, farbe = {ROT: (ROT_RUHIG, PAPIER), W_: (PAPIER, TINTE), D_: (PAPIER, TINTE)}.get(grund, (grund, farbe))
+        e.rounded_rectangle([B / 2 - w / 2 - 40, m - gr * .66, B / 2 + w / 2 + 40, m + gr * .66], 6, fill=(*flaeche, 255))
+    e.text((B / 2, m), text, font=f, fill=(*farbe, 255), anchor="mm")
+    if da < 1:
+        ebene.putalpha(ebene.getchannel("A").point(lambda v: int(v * da)))
+    b.paste(ebene, (0, int(y - m)), ebene)
 
 
 def karte(b, bild, breite, mx, my, winkel=0):
@@ -240,7 +257,7 @@ def zuhause(nummer, tmp):
             b = Image.new("RGB", (B, H), nacht)
             d_ = ImageDraw.Draw(b)
             wort(b, frage, 640, 84, W_)
-            d_.rounded_rectangle([90, 790, B - 90, 940], 75, fill=W_)
+            d_.rounded_rectangle([90, 790, B - 90, 940], 8, fill=PAPIER)
             tipp = strasse[:int(len(strasse) * min(1, max(0, (t - 1.15) / .9)))]
             f = schrift(58, False)
             f = schrift(58 * min(1, 800 / d_.textlength(strasse, font=f)), False)
@@ -249,7 +266,7 @@ def zuhause(nummer, tmp):
                 x = 156 + d_.textlength(tipp, font=f)
                 d_.rectangle([x, 830, x + 5, 900], fill=ROT)
             if t > 2.15:
-                d_.rounded_rectangle([B / 2 - 250, 1020, B / 2 + 250, 1150], 65, fill=ROT)
+                d_.rounded_rectangle([B / 2 - 250, 1020, B / 2 + 250, 1150], 8, fill=ROT_RUHIG)
                 d_.text((B / 2, 1085), "Poster erstellen", font=schrift(46), fill=W_, anchor="mm")
             return b
         if t < 5.0:
@@ -403,11 +420,11 @@ ARTEN = ["zuhause", "viertel", "schrift", "quiz", "chat", "wahl", "liste", "lebe
 
 def link_zeile():
     """Feste Zeile unten in jedem Video; anklickbar ist nur der Link im Profil."""
-    f, text = schrift(40), "Link im Profil  ·  mellivo.de"
-    z = Image.new("RGBA", (int(f.getlength(text)) + 70, 76), (0, 0, 0, 0))
+    f, text = schrift(42, False), "mellivo.de  ·  Link im Profil"
+    z = Image.new("RGBA", (int(f.getlength(text)) + 80, 78), (0, 0, 0, 0))
     d = ImageDraw.Draw(z)
-    d.rounded_rectangle([0, 0, z.width - 1, z.height - 1], 38, fill=(255, 255, 255, 255), outline=(*ROT, 255), width=5)
-    d.text((z.width / 2, z.height / 2), text, font=f, fill=(*D_, 255), anchor="mm")
+    d.rounded_rectangle([0, 0, z.width - 1, z.height - 1], 6, fill=(*PAPIER, 255))
+    d.text((z.width / 2, z.height / 2), text, font=f, fill=(*TINTE, 255), anchor="mm")
     return z
 
 
