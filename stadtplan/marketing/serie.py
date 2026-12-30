@@ -136,7 +136,7 @@ def ort_laden(nummer, tmp):
             for pause in (0, 20, 45, 90):
                 time.sleep(pause)
                 try:
-                    t = Z.karte.D._nominatim(f"{v}, {stadt}" if v else stadt)[0]
+                    t = Z.karte.D._nominatim((f"{v}, {stadt}" if v else stadt) + ", Deutschland")[0]
                     lat, lon = V.dichte_mitte(float(t["lat"]), float(t["lon"]))
                     zufall = np.random.default_rng(nummer)  # jedes Video eine andere Ecke, also andere Strasse
                     lat += zufall.uniform(-.005, .005)

@@ -38,6 +38,16 @@ LISTEN = [
     ("Zum Richtfest bitte nicht", ["Brot und Salz", "Gartenzwerg", "Fußmatte", "Türkranz"], "#richtfest"),
     ("Zum Abitur schenkt jeder", ["Geldschein", "Sektflasche", "Glücksklee", "Füller"], "#abitur"),
     ("Zur Rente gibt es immer", ["Liegestuhl-Gutschein", "Wanduhr", "Präsentkorb", "Kreuzworträtsel"], "#ruhestand"),
+    ('Zur Verlobung bitte nicht', ['Sektflasche', 'Ratgeber', 'Herzkissen', 'Tassen-Set'], '#verlobung'),
+    ('Zur Geburt kommen immer', ['Strampler', 'Rassel', 'Kuscheltier', 'Lätzchen'], '#geburt'),
+    ('Zum Abschied vom Verein', ['Pokal', 'Urkunde', 'Wimpel', 'Bierkrug'], '#verein'),
+    ('Deiner Lehrerin reicht es mit', ['Apfel-Deko', 'Kaffeetasse', 'Pralinen', 'Kerze'], '#lehrergeschenk'),
+    ('Für die neue Nachbarschaft nicht', ['Fertigkuchen', 'Untersetzer', 'Duftkerze', 'Zimmerpflanze'], '#nachbarn'),
+    ('Zum 50. nur bitte keine', ['Lesebrille', 'Stützstrümpfe', 'Scherzurkunde', 'Weinflasche'], '#50geburtstag'),
+    ('Zum 18. nicht schon wieder', ['Geldschein', 'Kondomtorte', 'Bierpong', 'Gutschein'], '#18geburtstag'),
+    ('Zum 60. liegt immer da', ['Obstkorb', 'Likör', 'Rätselheft', 'Blumenstrauß'], '#60geburtstag'),
+    ('Zur Silberhochzeit bitte keine', ['Silbergabel', 'Fotorahmen', 'Sektkühler', 'Vase'], '#silberhochzeit'),
+    ('Zum Auszug der Kinder nicht', ['Wärmflasche', 'Kochbuch', 'Besteck', 'Waschpulver'], '#ausziehen'),
 ]
 
 
