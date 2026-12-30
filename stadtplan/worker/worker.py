@@ -14,7 +14,9 @@ MARKETING = Path(os.environ.get("MARKETING", HIER.parent / "marketing"))
 ZIEL = Path(os.environ.get("ZIEL", HIER / "www"))
 SHOP = os.environ.get("SHOP", "https://mellivo.de").rstrip("/")
 FEED = os.environ.get("FEED", "https://pins.mellivo.de").rstrip("/")
-PRO_TAG = int(os.environ.get("PRO_TAG", "30"))
+PRO_TAG = int(os.environ.get("PRO_TAG", "50"))
+WECHSEL = dt.date(2026, 12, 31)  # bis hierhin 30 am Tag, damit beim Umstellen kein Rueckstau entsteht
+VORHER = 30
 NEUESTE = 100  # so viele Einträge stehen im Feed; ältere hat Pinterest längst geholt
 
 
@@ -29,10 +31,24 @@ def start():
     return dt.date.fromisoformat(merker.read_text().strip())
 
 
-def uhrzeit(slot):
-    """PRO_TAG Zeitpunkte gleichmäßig zwischen 7 und 21 Uhr UTC."""
-    minuten = 7 * 60 + slot * (14 * 60) // PRO_TAG
+def uhrzeit(slot, anzahl):
+    """anzahl Zeitpunkte gleichmäßig zwischen 7 und 21 Uhr UTC."""
+    minuten = 7 * 60 + slot * (14 * 60) // anzahl
     return dt.time(minuten // 60, minuten % 60)
+
+
+def termin(i, erster):
+    """Zeitpunkt des i-ten Pins."""
+    tage_vorher = max((WECHSEL - erster).days, 0)
+    if i < tage_vorher * VORHER:
+        tag, slot = divmod(i, VORHER)
+        anzahl = VORHER
+    else:
+        tag, slot = divmod(i - tage_vorher * VORHER, PRO_TAG)
+        tag += tage_vorher
+        anzahl = PRO_TAG
+    return dt.datetime.combine(erster + dt.timedelta(days=tag), uhrzeit(slot, anzahl), dt.timezone.utc)
+
 
 def pins():
     """Alle Bild-Pins als (Produkt, Bilddatei, Titel) aus pins_extra.json und produkte.json.
@@ -88,8 +104,7 @@ def baue(jetzt):
     eintraege = []
     erster = start()
     for i, (p, datei, titel) in enumerate(pins()):
-        tag, slot = divmod(i, PRO_TAG)
-        wann = dt.datetime.combine(erster + dt.timedelta(days=tag), uhrzeit(slot), dt.timezone.utc)
+        wann = termin(i, erster)
         if wann <= jetzt:
             eintraege.append((wann, p, datei, titel))
     (ZIEL / "medien").mkdir(parents=True, exist_ok=True)
