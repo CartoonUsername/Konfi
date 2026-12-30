@@ -16,7 +16,6 @@ import sys
 import tempfile
 import time
 import urllib.request
-import wave
 from argparse import Namespace
 from pathlib import Path
 
@@ -27,6 +26,7 @@ from shapely.geometry import Point
 
 HIER = Path(__file__).resolve().parent
 sys.path.insert(0, str(HIER))
+import musik_echt  # noqa: E402
 import videos as V  # noqa: E402
 Z = V.Z
 
@@ -125,119 +125,6 @@ def karte(b, bild, breite, mx, my, winkel=0):
 
 def hell(farbe):
     return sum(farbe) > 450
-
-
-# ---------------------------------------------------------------- Musik (selbst erzeugt, keine fremden Rechte)
-def musik(pfad, saat, schnitte, tippen=()):
-    sr = 44100
-    z = np.random.default_rng(saat + 7)
-    ton = np.zeros(int(sr * DAUER) + sr)
-    schlag = 60 / [104, 110, 116, 100, 122][saat % 5]
-    grund = [261.63, 293.66, 329.63, 349.23, 392.0, 440.0][saat % 6] / 2
-    folge = [[(0, 4, 7), (7, 11, 14), (9, 12, 16), (5, 9, 12)], [(0, 4, 7), (9, 12, 16), (5, 9, 12), (7, 11, 14)],
-             [(5, 9, 12), (7, 11, 14), (4, 7, 11), (9, 12, 16)], [(0, 4, 7), (5, 9, 12), (9, 12, 16), (7, 11, 14)]][saat % 4]
-
-    def rein(start, welle, stark=1.0):
-        i = int(start * sr)
-        if 0 <= i < len(ton):
-            ton[i:i + len(welle)] += welle[:len(ton) - i] * stark
-
-    def t(dauer):
-        return np.arange(int(sr * dauer)) / sr
-
-    def zupf(f, dauer=.42):  # weicher Holzklang
-        x = t(dauer)
-        return (np.sin(2 * np.pi * f * x) + .45 * np.sin(2 * np.pi * 2 * f * x) * np.exp(-x * 9)
-                + .2 * np.sin(2 * np.pi * 3.01 * f * x) * np.exp(-x * 16)) * np.exp(-x * 7.5) * np.minimum(1, x * 300)
-
-    x = t(.24)
-    kick = np.sin(2 * np.pi * np.cumsum(48 + 95 * np.exp(-x * 30)) / sr) * np.exp(-x * 13)
-    x = t(.16)
-    rausch = np.diff(z.uniform(-1, 1, len(x) + 1))
-    klatsch = rausch * (np.exp(-x * 28) + .6 * np.exp(-((x - .018) * 180) ** 2))
-    x = t(.06)
-    shaker = np.diff(np.diff(z.uniform(-1, 1, len(x) + 2))) * np.exp(-((x - .018) * 110) ** 2)
-    rap = os.environ.get("BEAT") == "rap"
-    if rap:  # eigener Trap-Beat: 808-Bass, schnelle Hi-Hats, Klatscher auf der Drei, dunkle Zupfmelodie
-        viertel_ = 60 / [140, 144, 148][saat % 3]
-        tief = [41.2, 43.65, 36.71, 38.89][saat % 4]
-        laeufe = [(0, 0, -4, -2), (0, 3, -2, -4), (0, -4, 3, -2)][saat % 3]
-        melodie = [(12, None, 15, None, 19, None, 18, 15), (19, None, None, 15, 12, None, 14, 15),
-                   (12, 12, None, 19, None, 17, 15, None)][saat % 3]
-        x = t(.09)
-        hat = np.diff(np.diff(z.uniform(-1, 1, len(x) + 2))) * np.exp(-x * 90)
-        x = t(.22)
-        knall = np.diff(z.uniform(-1, 1, len(x) + 1)) * (np.exp(-x * 20) + .7 * np.exp(-((x - .014) * 200) ** 2))
-
-        def bass(start, f, dauer, gleit=1.0):
-            x = t(dauer)
-            freq = f * gleit ** np.clip((x - dauer * .55) / (dauer * .4), 0, 1) + 90 * np.exp(-x * 45)
-            phase = 2 * np.pi * np.cumsum(freq) / sr
-            huelle = np.exp(-x * 1.6) * np.minimum(1, x * 500) * np.minimum(1, (dauer - x) * 30)
-            rein(start, np.tanh(2.6 * np.sin(phase)) * huelle, .5)
-
-        for takt in range(int(DAUER / (viertel_ * 4)) + 1):
-            a = takt * viertel_ * 4
-            stufe = 2 ** (laeufe[takt % 4] / 12)
-            bass(a, tief * stufe, viertel_ * 1.4)
-            bass(a + viertel_ * 1.5, tief * stufe, viertel_ * .5)
-            bass(a + viertel_ * 2.5, tief * stufe, viertel_ * 1.5, 2 ** (([0, 5, -2, 3][takt % 4]) / 12))
-            rein(a + viertel_ * 2, knall, .5)
-            for n in range(8):
-                rein(a + n * viertel_ / 2, hat, .13 if n % 2 == 0 else .08)
-                if melodie[n] is not None:
-                    rein(a + n * viertel_ / 2, zupf(tief * 4 * stufe * 2 ** (melodie[n] / 12), .5), .13)
-            roll = 6 if takt % 2 else 4  # Hi-Hat-Wirbel am Taktende
-            for n in range(roll):
-                rein(a + viertel_ * 3.5 + n * viertel_ / 2 / roll, hat, .07 + .012 * n)
-    muster = [[0, 1, 2, 1, 3, 1, 2, 1], [0, 2, 1, 2, 3, 2, 1, 2], [3, 2, 1, 0, 1, 2, 3, 2]][saat % 3]
-    for n in range(0 if rap else int(DAUER / (schlag / 2)) + 1):
-        start, takt = n * schlag / 2, (n // 8) % 4
-        akkord = folge[takt]
-        toene = [grund * 2 ** (h / 12) for h in (*akkord, akkord[0] + 12)]
-        if start >= .4:
-            rein(start, zupf(toene[muster[n % 8]] * 2), .20)
-        if n % 8 == 0:
-            for f in toene[:3]:
-                x = t(schlag * 4)
-                rein(start, np.sin(2 * np.pi * f * x) * np.minimum(1, x * 4) * np.minimum(1, (x[-1] - x) * 4), .045)
-        if start >= 0:  # Schlagzeug ab dem ersten Takt
-            if n % 4 == 0 or n % 8 == 5:
-                rein(start, kick, .55)
-            if n % 4 == 2:
-                rein(start, klatsch, .30)
-            rein(start, shaker, .10 if n % 2 else .06)
-            if n % 2 == 0:
-                x = t(schlag * .8)
-                f = toene[0] / 2
-                rein(start, (np.sin(2 * np.pi * f * x) + .25 * np.sin(4 * np.pi * f * x)) * np.exp(-x * 3) * np.minimum(1, x * 90), .22)
-    for s in schnitte:  # heller Anschlag auf jedem Schnitt
-        rein(s, zupf(grund * 8, .7), .12)
-    if not rap:
-        echo = int(sr * schlag * .75)
-        ton[echo:] += ton[:-echo] * .16
-    ton = ton[:int(sr * DAUER)]
-    if tippen:  # Tastatur: Musik solange leiser, damit jeder Anschlag zu hoeren ist
-        x = t(DAUER)
-        ton *= 1 - .7 * np.clip((x - .9) / .15, 0, 1) * np.clip((2.4 - x) / .15, 0, 1)
-
-        def taste(start, stark):
-            x = t(.05)
-            anschlag = np.convolve(z.uniform(-1, 1, len(x)), np.ones(4) / 4, "same") * np.exp(-x * 190)
-            koerper = np.sin(2 * np.pi * z.uniform(170, 260) * x) * np.exp(-x * 110)
-            rein(start, anschlag * 1.5 + koerper * .8, stark * z.uniform(.8, 1.1))
-            rein(start + .032, anschlag[:int(sr * .012)], stark * .35)  # Loslassen
-
-        for s in tippen:
-            taste(s, .75)
-        taste(2.23, 1.0)  # Klick auf "Poster erstellen"
-    ton *= np.minimum(1, (DAUER - t(DAUER)) / .5)
-    ton = np.tanh(ton * 1.1)
-    with wave.open(pfad, "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(sr)
-        w.writeframes((ton / np.abs(ton).max() * 29000).astype(np.int16).tobytes())
 
 
 # ---------------------------------------------------------------- Zuhause-Poster
@@ -507,6 +394,9 @@ def pruefen(video):
     return maengel, laut
 
 
+ARTEN = ["zuhause", "viertel", "schrift", "quiz", "chat", "wahl"]
+
+
 def video(auftrag, ziel):
     art, nummer = auftrag.split(":")
     nummer = int(nummer)
@@ -514,9 +404,9 @@ def video(auftrag, ziel):
         import formate
         bauen = {"zuhause": zuhause, **formate.FORMATE}.get(art)
         bild, beschreibung, schnitte, tippen, info = bauen(nummer, tmp) if bauen else viertel(art, nummer, tmp)
-        # Musik im Wechsel: Trap-Beat und die bisherige, warme Musik
-        os.environ["BEAT"] = "rap" if (nummer + len(art)) % 2 else ""
-        musik(f"{tmp}/m.wav", nummer + len(art), schnitte, tippen)
+        saat = nummer * 6 + ARTEN.index(art)  # aufeinanderfolgende Videos bekommen verschiedene Lieder
+        musik_echt.musik(f"{tmp}/m.wav", saat, DAUER, tippen)
+        beschreibung += "\n\n" + musik_echt.nachweis(saat)
         roh = f"{tmp}/v.mp4"
         p = subprocess.Popen(
             ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{B}x{H}", "-r", str(FPS),
