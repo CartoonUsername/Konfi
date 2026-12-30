@@ -54,7 +54,7 @@ def bilder(poster, haus):
         if s < 3.2:
             kopf(bild, "Welches ist euer Haus?", "Euer Viertel als 3D-Modell")
         else:
-            kopf(bild, "Haus für Haus echt", "aus amtlichen Gebäudedaten")
+            kopf(bild, "Euer Viertel in 3D", "nach amtlichen Gebäudedaten")
         yield bild
     rand = poster.copy()
     ImageDraw.Draw(rand).rectangle((0, 0, pw - 1, ph - 1), outline=PAPIER, width=14)
