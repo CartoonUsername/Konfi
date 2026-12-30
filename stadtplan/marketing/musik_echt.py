@@ -16,11 +16,7 @@ ABLAGE = Path.home() / ".cache" / "mellivo-musik"
 SR = 44100
 
 TITEL = [
-    "Voxel Revolution", "Newer Wave", "Aerosol of my Love", "Paradise Found", "Realizer", "Raving Energy",
-    "Laserpack", "Loopster", "Fantasia Fantasia", "Werq", "Street Party", "Verano Sensual", "Tech Live",
-    "Island Meet and Greet", "Cheery Monday", "Android Sock Hop", "Space Jazz", "Backbay Lounge",
-    "Samba Isobel", "Moonlight Beach", "Jazz Brunch", "Blippy Trance", "Funkorama", "Life of Riley",
-    "Carefree", "Wallpaper", "Cipher", "Getting it Done", "Hep Cats", "Disco con Tutti",
+"Voxel Revolution", "Newer Wave", "Aerosol of my Love", "Paradise Found", "Realizer", "Raving Energy", "Laserpack", "Loopster", "Fantasia Fantasia", "Werq", "Street Party", "Verano Sensual", "Tech Live", "Island Meet and Greet", "Cheery Monday", "Android Sock Hop", "Space Jazz", "Backbay Lounge", "Samba Isobel", "Moonlight Beach", "Jazz Brunch", "Blippy Trance", "Funkorama", "Life of Riley", "Carefree", "Wallpaper", "Cipher", "Getting it Done", "Hep Cats", "Disco con Tutti", "Evening", "Guzheng City", "On Hold for You", "Canon In D Interstellar Mix", "Adding the Sun", "Still Pickin", "Del Rio Bravo", "Aquarium", "Fuzzball Parade", "Almost Bliss", "Glitter Blast", "Onion Capers", "Derp Nugget", "Club Seamus", "Crinoline Dreams", "Industrious Ferret", "Balloon Game", "Zazie", "Bummin on Tremelo", "Angel Share", "Wepa", "Galway", "Doobly Doo", "Funin and Sunin", "Digital Lemonade", "Mischief Maker", "March of the Spoons", "Village Consort", "Pookatori and Friends", "Special Spotlight", "Shenyang", "Rainbows", "On My Way", "Delightful D", "Salty Ditty", "Nowhere Land", "Bit Shift", "Nonstop", "Super Power Cool Dude", "Fife and Drum", "Carpe Diem", "Inspired", "Blue Ska", "Mighty Like Us", "Christmas Rap", "Fretless", "Bit Quest", "Groundwork", "Kings of Tara", "The Show Must Be Go", "Kawai Kitsune", "Funky Chunk", "In Your Arms", "Disco Medusae", "Bumba Crossing", "Daily Beetle", "Destiny Day", "Zanzibar", "Two Finger Johnny", "Sunflower Dance Party", "Allada", "Electro Cabello", "Crunk Knight", "Master of the Feast", "Montauk Point", "Aurea Carmina", "Gonna Start v2", "Pamgaea", "River Valley Breakdown", "Move Forward", "Happy Bee - Surf", "Happy Bee", "Local Forecast", "New Friendly", "Batty McFaddin - Slower", "Sidewalk Shade - slower", "Sidewalk Shade", "Fig Leaf Times Two", "Americana", "Moon Lounge Omicron Prime", "Electrodoodle", "Who Likes to Party", "Reunited", "Brittle Rille", "Music to Delight", "Beachfront Celebration", "Got Funk", "Overcast", "Jingle Bells", "Bicycle", "Leblon", "Lagoa v2", "Lagoa v1", "Our Story Begins", "Chipper Doodle v2", "Heroic Age", "Presenterator", "Funk Game Loop", "Quasi Motion", "Pixel Peeker Polka - slower", "Arcane", "Super Friendly", "Melodie Victoria", "Comin Round the Mountain", "Airport Lounge", "Motivator", "Hustle", "Silly Fun", "Fluffing a Duck", "The Forest and the Trees", "Autumn Day", "Itty Bitty 8 Bit", "Aces High", "Honey Bee", "Sneaky", "Pinball Spring", "Merry Go Slower - Distressed", "Merry Go Slower", "Court of the Queen", "Thatched Villagers"
 ]
 
 
@@ -28,8 +24,8 @@ def titel(saat):
     return TITEL[saat % len(TITEL)]
 
 
-def nachweis(saat):
-    return f"Musik: „{titel(saat)}“ – Kevin MacLeod (incompetech.com), CC BY 4.0"
+def nachweis(name):
+    return f"Musik: „{name}“ – Kevin MacLeod (incompetech.com), CC BY 4.0"
 
 
 def _laden(name):
@@ -61,7 +57,14 @@ def _einstieg(ton, laenge):
 
 
 def musik(pfad, saat, dauer, tippen=()):
-    lied = _laden(titel(saat))
+    for k in range(5):  # ein Lied, das gerade nicht laedt, wird uebersprungen
+        name = titel(saat + k * 37)
+        try:
+            lied = _laden(name)
+            break
+        except (OSError, subprocess.CalledProcessError):
+            if k == 4:
+                raise
     n = int(SR * dauer)
     start = _einstieg(lied, dauer)
     ton = lied[start:start + n].copy()
@@ -83,3 +86,4 @@ def musik(pfad, saat, dauer, tippen=()):
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes((ton / max(1, np.abs(ton).max()) * 29000).astype(np.int16).tobytes())
+    return name

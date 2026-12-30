@@ -7,9 +7,9 @@ import sys
 from pathlib import Path
 
 STAND = Path(__file__).resolve().parent / "serie_stand.json"
-# je 30 Videos; viertel und schrift seltener, weil es dafuer nur eine begrenzte Zahl Orte gibt
-MIX = ["zuhause", "quiz", "chat", "wahl", "zuhause", "viertel", "quiz", "chat", "wahl", "zuhause",
-       "quiz", "chat", "wahl", "zuhause", "schrift"] * 2
+# viertel und schrift nur einmal je Runde, weil es dafuer eine begrenzte Zahl Orte gibt
+MIX = ["zuhause", "quiz", "liste", "wand", "chat", "duell", "wahl", "leben", "zuhause", "viertel",
+       "quiz", "liste", "wand", "chat", "duell", "wahl", "leben", "schrift"]
 
 
 def plan(anzahl):

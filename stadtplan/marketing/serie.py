@@ -81,6 +81,7 @@ ORTE = [(v, s) for v, s in V.MEHR] + [
     ("Innenstadt", "Ulm"), ("Innenstadt", "Trier"), ("Innenstadt", "Koblenz"), ("Mitte", "Bielefeld"),
     ("Innenstadt", "Braunschweig"), ("Sudenburg", "Magdeburg"), ("Babelsberg", "Potsdam"), ("Innenstadt", "Konstanz"),
     ("Innenstadt", "Bamberg"), ("Mitte", "Meppen"), ("Innenstadt", "Lingen (Ems)"), ("Innenstadt", "Cloppenburg")]
+ORTE += [("", s) for s in """Aachen Augsburg Bielefeld Bochum Bonn Bottrop Braunschweig Bremerhaven Celle Chemnitz Coburg Cottbus Darmstadt Delmenhorst Dessau Detmold Dorsten Duisburg Düren Emden Erlangen Essen Esslingen Flensburg Fulda Fürth Gelsenkirchen Gera Gießen Gladbeck Goslar Gütersloh Hagen Halberstadt Hamm Hanau Hattingen Heilbronn Herford Herne Hildesheim Ingolstadt Iserlohn Jena Kaiserslautern Karlsruhe Kempten Kiel Krefeld Landshut Leer Leverkusen Lippstadt Ludwigsburg Ludwigshafen Lüneburg Lünen Marburg Marl Minden Moers Mönchengladbach Neumünster Neuss Neuwied Nordhorn Offenbach Offenburg Papenburg Passau Pforzheim Pirmasens Plauen Ratingen Ravensburg Recklinghausen Remscheid Reutlingen Rheine Rosenheim Rostock Saarbrücken Salzgitter Schweinfurt Schwerin Siegen Sindelfingen Solingen Speyer Stade Stralsund Straubing Tübingen Velbert Viersen Villingen-Schwenningen Weimar Wesel Wetzlar Wiesbaden Wilhelmshaven Witten Wolfenbüttel Wolfsburg Worms Zwickau Aurich Cuxhaven Verden Nienburg Hameln Peine Gifhorn Uelzen Soltau Vechta Coesfeld Borken Ahlen Beckum Warendorf Unna Kamen Arnsberg Olpe Euskirchen Bergheim Kerpen Frechen Hürth Brühl Troisdorf Siegburg Andernach Mayen Idstein Friedberg Bensheim Weinheim Bruchsal Rastatt Lahr Singen Biberach Memmingen Kaufbeuren Freising Dachau Erding Ansbach Bayreuth Hof Amberg""".split()]
 FARBEN = [("weiss", "Weiß", ROT, W_), ("schwarz", "Schwarz", (214, 201, 178), D_),
           ("salbei", "Salbei", (36, 54, 42), W_), ("haeuser", "Mit Häusern", (27, 42, 70), W_)]
 GRUENDE = [CREME, (222, 230, 224), (236, 222, 214), (219, 226, 236), (238, 232, 205)]
@@ -135,8 +136,11 @@ def ort_laden(nummer, tmp):
             for pause in (0, 20, 45, 90):
                 time.sleep(pause)
                 try:
-                    t = Z.karte.D._nominatim(f"{v}, {stadt}")[0]
+                    t = Z.karte.D._nominatim(f"{v}, {stadt}" if v else stadt)[0]
                     lat, lon = V.dichte_mitte(float(t["lat"]), float(t["lon"]))
+                    zufall = np.random.default_rng(nummer)  # jedes Video eine andere Ecke, also andere Strasse
+                    lat += zufall.uniform(-.005, .005)
+                    lon += zufall.uniform(-.008, .008)
                     d, _, _ = Z.daten_holen(lat, lon, 450)
                     break
                 except OSError:
@@ -394,7 +398,17 @@ def pruefen(video):
     return maengel, laut
 
 
-ARTEN = ["zuhause", "viertel", "schrift", "quiz", "chat", "wahl"]
+ARTEN = ["zuhause", "viertel", "schrift", "quiz", "chat", "wahl", "liste", "leben", "wand", "duell"]
+
+
+def link_zeile():
+    """Feste Zeile unten in jedem Video; anklickbar ist nur der Link im Profil."""
+    f, text = schrift(40), "Link im Profil  ·  mellivo.de"
+    z = Image.new("RGBA", (int(f.getlength(text)) + 70, 76), (0, 0, 0, 0))
+    d = ImageDraw.Draw(z)
+    d.rounded_rectangle([0, 0, z.width - 1, z.height - 1], 38, fill=(255, 255, 255, 255), outline=(*ROT, 255), width=5)
+    d.text((z.width / 2, z.height / 2), text, font=f, fill=(*D_, 255), anchor="mm")
+    return z
 
 
 def video(auftrag, ziel):
@@ -402,11 +416,13 @@ def video(auftrag, ziel):
     nummer = int(nummer)
     with tempfile.TemporaryDirectory() as tmp:
         import formate
-        bauen = {"zuhause": zuhause, **formate.FORMATE}.get(art)
+        import formate2
+        bauen = {"zuhause": zuhause, **formate.FORMATE, **formate2.FORMATE}.get(art)
         bild, beschreibung, schnitte, tippen, info = bauen(nummer, tmp) if bauen else viertel(art, nummer, tmp)
-        saat = nummer * 6 + ARTEN.index(art)  # aufeinanderfolgende Videos bekommen verschiedene Lieder
-        musik_echt.musik(f"{tmp}/m.wav", saat, DAUER, tippen)
-        beschreibung += "\n\n" + musik_echt.nachweis(saat)
+        saat = nummer * 7 + ARTEN.index(art)  # aufeinanderfolgende Videos bekommen verschiedene Lieder
+        lied = musik_echt.musik(f"{tmp}/m.wav", saat, DAUER, tippen)
+        beschreibung += "\n\nLink im Profil: mellivo.de\n" + musik_echt.nachweis(lied)
+        zeile = link_zeile()
         roh = f"{tmp}/v.mp4"
         p = subprocess.Popen(
             ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{B}x{H}", "-r", str(FPS),
@@ -416,7 +432,9 @@ def video(auftrag, ziel):
              "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000", "-c:a", "aac", "-b:a", "192k", "-shortest",
              "-movflags", "+faststart", roh], stdin=subprocess.PIPE)
         for i in range(int(DAUER * FPS)):
-            p.stdin.write(bild(i / FPS).tobytes())
+            b = bild(i / FPS)
+            b.paste(zeile, ((B - zeile.width) // 2, 1512), zeile)
+            p.stdin.write(b.tobytes())
         p.stdin.close()
         if p.wait():
             raise RuntimeError("ffmpeg ist gescheitert")
