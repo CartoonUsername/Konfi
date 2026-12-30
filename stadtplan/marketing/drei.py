@@ -32,7 +32,17 @@ def kopf(bild, gross, klein):
     d.text((W / 2, 260), klein, font=ImageFont.truetype(str(F / "jost-400-normal.ttf"), 46), fill=ROT, anchor="ms")
 
 
-def bilder(poster, haus):
+HAKEN = (("Welches ist euer Haus?", "Euer Viertel als 3D-Modell"),
+         ("Hier wohnt ihr.", "und so sieht eure Straße aus"),
+         ("Findet ihr euch wieder?", "euer Viertel in 3D"),
+         ("Da hat alles angefangen", "eure Straße als 3D-Poster"),
+         ("Ein Herz über eurem Dach", "das 3D-Viertel-Poster"),
+         ("Kennt ihr diese Straße?", "Häuser aus amtlichen Daten"),
+         ("Oma, guck mal!", "dein Haus als 3D-Poster"),
+         ("Unser Haus. Unsere Straße.", "als 3D-Poster"))
+
+
+def bilder(poster, haus, haken=HAKEN[0]):
     pw, ph = poster.size
     hx, hy = haus[0] * pw, haus[1] * ph
     feld_h = H - 330
@@ -52,7 +62,7 @@ def bilder(poster, haus):
         s = i / FPS
         bild = ansicht(weich((s - 1.2) / 3.8))
         if s < 3.2:
-            kopf(bild, "Welches ist euer Haus?", "Euer Viertel als 3D-Modell")
+            kopf(bild, *haken)
         else:
             kopf(bild, "Euer Viertel in 3D", "nach amtlichen Gebäudedaten")
         yield bild
@@ -93,7 +103,7 @@ if __name__ == "__main__":
                               "-r", str(FPS), "-i", "-", "-i", f"{tmp}/m.wav", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
                               "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", a.ziel],
                              stdin=subprocess.PIPE)
-        for bild in bilder(poster, [float(v) for v in a.haus.split(",")]):
+        for bild in bilder(poster, [float(v) for v in a.haus.split(",")], HAKEN[a.saat % len(HAKEN)]):
             f.stdin.write(bild.tobytes())
         f.stdin.close()
         assert f.wait() == 0
