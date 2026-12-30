@@ -32,7 +32,7 @@ STAEDTE = ["Hamburg", "München", "Köln", "Berlin", "Frankfurt am Main", "Leipz
            "Düsseldorf", "Dortmund", "Essen", "Duisburg", "Bochum", "Wuppertal", "Bielefeld", "Bonn", "Mannheim",
            "Karlsruhe", "Augsburg", "Wiesbaden", "Braunschweig", "Kiel", "Chemnitz", "Aachen", "Magdeburg", "Mainz",
            "Rostock", "Kassel", "Potsdam", "Oldenburg", "Osnabrück", "Regensburg", "Würzburg", "Göttingen", "Ulm",
-           "Trier", "Koblenz", "Jena", "Konstanz", "Bamberg", "Paderborn"]
+           "Trier", "Koblenz", "Jena", "Konstanz", "Bamberg", "Paderborn", "Lüneburg"]
 
 
 def quiz(nummer, tmp):
