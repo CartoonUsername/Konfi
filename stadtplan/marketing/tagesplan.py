@@ -7,9 +7,13 @@ import sys
 from pathlib import Path
 
 STAND = Path(__file__).resolve().parent / "serie_stand.json"
-# viertel und schrift nur einmal je Runde, weil es dafuer eine begrenzte Zahl Orte gibt
-MIX = ["zuhause", "quiz", "liste", "wand", "chat", "duell", "wahl", "leben", "zuhause", "viertel",
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from arten import FORMATE as NEU  # noqa: E402
+
+# abwechselnd eine Serien-Art und eine neue Art; viertel und schrift selten, weil es dafuer begrenzt Orte gibt
+ALT = ["zuhause", "quiz", "liste", "wand", "chat", "duell", "wahl", "leben", "zuhause", "viertel",
        "quiz", "liste", "wand", "chat", "duell", "wahl", "leben", "schrift"]
+MIX = [art for i, neu in enumerate(NEU) for art in (ALT[i % len(ALT)], neu)]
 
 
 def plan(anzahl):
@@ -18,8 +22,8 @@ def plan(anzahl):
     auftraege = []
     for i in range(anzahl):
         art = MIX[(zeiger + i) % len(MIX)]
-        auftraege.append(f"{art}:{stand[art]}")
-        stand[art] += 1
+        auftraege.append(f"{art}:{stand.get(art, 0)}")
+        stand[art] = stand.get(art, 0) + 1
     stand["zeiger"] = (zeiger + anzahl) % len(MIX)
     STAND.write_text(json.dumps(stand) + "\n")
     return auftraege

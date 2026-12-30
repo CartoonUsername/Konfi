@@ -417,9 +417,10 @@ def video(auftrag, ziel):
     with tempfile.TemporaryDirectory() as tmp:
         import formate
         import formate2
-        bauen = {"zuhause": zuhause, **formate.FORMATE, **formate2.FORMATE}.get(art)
+        import arten
+        bauen = {"zuhause": zuhause, **formate.FORMATE, **formate2.FORMATE, **arten.FORMATE}.get(art)
         bild, beschreibung, schnitte, tippen, info = bauen(nummer, tmp) if bauen else viertel(art, nummer, tmp)
-        saat = nummer * 7 + ARTEN.index(art)  # aufeinanderfolgende Videos bekommen verschiedene Lieder
+        saat = nummer * 101 + (ARTEN.index(art) if art in ARTEN else 10 + list(arten.FORMATE).index(art))  # aufeinanderfolgende Videos bekommen verschiedene Lieder
         lied = musik_echt.musik(f"{tmp}/m.wav", saat, DAUER, tippen)
         beschreibung += "\n\nLink im Profil: mellivo.de\n" + musik_echt.nachweis(lied)
         zeile = link_zeile()
