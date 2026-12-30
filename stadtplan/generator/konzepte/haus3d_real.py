@@ -16,7 +16,7 @@ import numpy as np
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
-from shapely.geometry import Point, box
+from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
 import haus3d_bunt as bunt
@@ -342,7 +342,7 @@ def rendern(a):
     fuss, f = held
     wand_held = mauer(a.wand, "kh") if a.klinker else echt.material("ph", a.wand, 0.95)
     typ, namen = gebaeudetyp.bestimmen(fuss, funk, orte)
-    haus("held", f, wand_held, echt.material("dh", a.dach or dachfarbe(fuss, rgb, r), 0.8), typ, fuss)
+    haus("held", f, wand_held, echt.material("dh", a.dach or ("#D6102F" if a.herz else dachfarbe(fuss, rgb, r)), 0.8), typ, fuss)
     print("eigenes Gebäude:", typ, namen, flush=True)
     trauf += [rs[0] for rs in f["Roof"]]
     bunt.kanten("trauf", trauf, 0.11, leiste)
@@ -407,6 +407,8 @@ def rendern(a):
     szene.cycles.use_denoising = True
     szene.render.film_transparent = True
     szene.view_settings.view_transform = "Standard"
+    if a.herz:
+        ballon_oben = herzballon(Vector((mitte.x, mitte.y, max(q[2] for rs in held[1]["Roof"] for q in rs[0]))), ko.rotation_euler)
 
     pw = 1100 if a.vorschau else a.pixel
     ph = round(pw * s_["schirm"] / s_["breite"])
@@ -432,7 +434,41 @@ def rendern(a):
         if 0.05 < bx < 0.95 and 0.04 < by < 0.96 and len(marken) < 16:
             marken.append((bx, by, gebaeudetyp.kurz(name), typ_))
     eigen = a.name if a.name is not None else " · ".join(namen)
-    return bild(mitte, hoch(f) + 2), gebaeudetyp.kurz(eigen), typ, marken
+    spitze = bild(mitte, hoch(f) + 2)
+    if a.herz:  # nach dem Rendern bekannt: oberster Punkt des Ballons
+        q = world_to_camera_view(szene, ko, ballon_oben)
+        spitze = (q.x, 1 - q.y)
+    return spitze, gebaeudetyp.kurz(eigen), typ, marken
+
+
+def herzballon(dach, drehung, breit=21.0, schnur=8.0):
+    """Großes glänzendes Herz an einer Schnur, zur Kamera gedreht. Gibt den obersten Punkt zurück."""
+    achsen = drehung.to_matrix()
+    hoch_, vorn = achsen @ Vector((0, 1, 0)), achsen @ Vector((0, 0, 1))
+    k = breit / 32
+    kurve = bpy.data.curves.new("herz", "CURVE")
+    kurve.dimensions, kurve.fill_mode = "2D", "BOTH"
+    kurve.extrude, kurve.bevel_depth, kurve.bevel_resolution = breit * 0.04, breit * 0.08, 8
+    t = [2 * math.pi * i / 160 for i in range(160)]
+    form = Polygon([(16 * math.sin(w) ** 3, 13 * math.cos(w) - 5 * math.cos(2 * w) - 2 * math.cos(3 * w) - math.cos(4 * w) + 2.5) for w in t])
+    # Spitze und Kerbe abrunden, sonst sticht die abgerundete Kante dort heraus
+    form = form.buffer(2.4).buffer(-4.4).buffer(2.0)
+    rand = list(form.exterior.coords)[:-1]
+    linie = kurve.splines.new("POLY")
+    linie.points.add(len(rand) - 1)
+    for punkt, (px, py) in zip(linie.points, rand):
+        punkt.co = (px * k * 0.9, py * k * 0.9, 0, 1)
+    linie.use_cyclic_u = True
+    herz = bpy.data.objects.new("herz", kurve)
+    mitte = dach + Vector((0, 0, schnur)) + hoch_ * (breit * 0.45)
+    herz.location, herz.rotation_euler = mitte, drehung
+    herz.data.materials.append(echt.material("ballon", "#E0112F", 0.18))
+    bpy.context.collection.objects.link(herz)
+    unten = mitte - hoch_ * (breit * 0.47)
+    quer = hoch_.cross(vorn).normalized() * 0.22
+    netz("schnur", [[[tuple(dach - quer), tuple(dach + quer), tuple(unten + quer), tuple(unten - quer)]]],
+         echt.material("schnur", "#FFFFFF", 0.6))
+    return mitte + hoch_ * (breit * 0.47)
 
 
 def poster(a, haus):
@@ -534,6 +570,7 @@ if __name__ == "__main__":
     p.add_argument("--klinker", action="store_true")
     p.add_argument("--dach", help="nur wenn das Luftbild nicht passt")
     p.add_argument("--name", help="Schild am eigenen Haus (sonst der Name aus der Karte)")
+    p.add_argument("--herz", action="store_true", help="rotes Dach und Herzballon über dem eigenen Haus")
     p.add_argument("--ohne-namen", action="store_true", help="keine Schilder fremder Läden (für Werbebilder)")
     p.add_argument("--weiss", default="", help='weiße Häuser, z. B. "Kirchstraße 3,Hauptstraße 5"')
     p.add_argument("--titel", help="sonst: Mitten in <Ort>")
