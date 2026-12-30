@@ -1,4 +1,4 @@
-"""Foto-Beitraege (1080x1350) fuer Instagram: fuenf Layouts im Wechsel.
+"""Foto-Beitraege (1080x1350) fuer Instagram: vier Layouts im Wechsel.
 
 Aufruf: python3 -I foto.py ZIELORDNER NUMMER...  -> foto-NNN.jpg und foto-NNN.json {"text","info"}
 """
@@ -23,7 +23,7 @@ FRAGEN = ["Welche Straße wäre deine?", "Wem würdest du das schenken?", "Welch
 
 def motiv(nummer, tmp):
     c = A.Kontext(nummer, tmp, 400)
-    layout = nummer % 5
+    layout = (0, 1, 3, 4)[nummer % 4]  # ohne das gezeichnete Sofa
     bg = GRUENDE[nummer % len(GRUENDE)]
     tinte = A.D if S.hell(bg) else A.W
     b = Image.new("RGB", (B, H), bg)
@@ -32,14 +32,6 @@ def motiv(nummer, tmp):
     elif layout == 1:  # drei Farben
         for farbe, x, y, w in (("schwarz", 285, 720, 7), ("salbei", 795, 720, -7), ("weiss", 540, 700, 0)):
             S.karte(b, c.poster(farbe), 440, x, y, w)
-    elif layout == 2:  # an der Wand ueber dem Sofa
-        d = ImageDraw.Draw(b)
-        c.lege(b, 560, 540, 620)
-        sofa = A.TANNE if bg != A.TANNE else A.SENF
-        A.box(d, 130, 1060, 950, 1170, fill=sofa, r=60)
-        A.box(d, 90, 1100, 990, 1210, fill=sofa, r=50)
-        for x in (160, 900):
-            d.rectangle([x, 1205, x + 24, 1240], fill=A.BRAUN)
     elif layout == 3:  # Ausschnitt ganz nah
         gross = c.klein(1900)
         cx, cy = 950, 1100

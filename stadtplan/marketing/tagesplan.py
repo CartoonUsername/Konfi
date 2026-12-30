@@ -7,13 +7,12 @@ import sys
 from pathlib import Path
 
 STAND = Path(__file__).resolve().parent / "serie_stand.json"
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from arten import FORMATE as NEU  # noqa: E402
 
-# abwechselnd eine Serien-Art und eine neue Art; viertel und schrift selten, weil es dafuer begrenzt Orte gibt
+# viertel und schrift selten, weil es dafuer begrenzt Orte gibt
 ALT = ["zuhause", "quiz", "liste", "wand", "chat", "duell", "wahl", "leben", "zuhause", "viertel",
        "quiz", "liste", "wand", "chat", "duell", "wahl", "leben", "schrift"]
-MIX = [art for i, neu in enumerate(NEU) for art in (ALT[i % len(ALT)], neu)]
+# die neuen Arten aus arten.py sind raus: dem Nutzer sehen die gezeichneten Szenen zu kuenstlich aus (30.12.)
+MIX = ALT
 
 
 def plan(anzahl):
