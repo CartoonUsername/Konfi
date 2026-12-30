@@ -20,6 +20,7 @@ from shapely.geometry import Point, Polygon, box
 from shapely.ops import unary_union
 
 import haus3d_bunt as bunt
+import fassaden
 import gebaeudetyp
 import haus3d_echt as echt
 from basis import cairo, farbe, text
@@ -252,8 +253,14 @@ def rendern(a):
     glatt = [echt.material(f"g{i}", c, 0.9) for i, c in enumerate(["#D9D4CB", "#CBC6BE", "#E3DED4"])]
     pfosten = echt.material("pfosten", "#9B9893", 0.6)
 
-    def haus(i, f, wand_mat, dach_mat, typ, fuss):
+    teile = {k: [] for k in ("stuck", "glas", "vorhang", "tuer", "sockel", "schornstein")}
+    laeden = [echt.material(f"laden{i}", c, 0.7) for i, c in enumerate(fassaden.LAEDEN)]
+    laden_teile = [[] for _ in laeden]
+
+    def haus(i, f, wand_mat, dach_mat, typ, fuss, nr=0, stil=None):
         dach = netz(f"d{i}", f["Roof"], dach_mat)
+        if stil and typ != "dach":
+            teile["schornstein"] += fassaden.schornsteine(f["Roof"], nr)
         if typ == "dach":  # Überdachung: nur Dach auf Stützen
             unten = min(q[2] for rs in f["Roof"] for q in rs[0])
             for px, py in list(fuss.minimum_rotated_rectangle.buffer(-0.5, join_style=2).exterior.coords)[:-1]:
@@ -264,10 +271,11 @@ def rendern(a):
         vorn = gebaeudetyp.eingangswand(f["Wall"], strassen)
         if typ in ("wohnhaus", "gastro", "laden", "oeffentlich"):
             for w in f["Wall"]:
-                if w is vorn and typ in ("gastro", "laden"):
+                laden_unten = w is vorn and typ in ("gastro", "laden")
+                if laden_unten:
                     ladenfront(w, typ)
-                else:
-                    bunt.fenster(w, rahmen_l, glas_l, tuer_l, 1.0, w is vorn)
+                je = {**teile, "laden": laden_teile[nr % len(laeden)]}
+                fassaden.schmuecken(w, je, stil or "sprossen", nr, w is vorn and not laden_unten, 2.9 if laden_unten else 0.0)
         elif typ in ("markt", "halle", "neben", "kirche"):
             breit = {"markt": 7.0, "halle": 3.5, "neben": 2.4, "kirche": 2.0}[typ]
             tor(vorn, breit, glas_l if typ == "markt" else tuer_l)
@@ -302,10 +310,6 @@ def rendern(a):
         u = Vector((-nv.y, nv.x, 0)).normalized()
         us = [q.dot(u) for q in p]
         lang, mid, z0 = max(us) - min(us), (max(us) + min(us)) / 2, min(q.z for q in p)
-        oben = [[], [], []]
-        bunt.fenster(w, oben[0], oben[1], oben[2], 1.0, False)
-        for liste, teile in ((rahmen_l, oben[0]), (glas_l, oben[1])):
-            liste += [t_ for t_ in teile if min(q[2] for q in t_[0]) > z0 + 3.0]
         if lang < 3 or max(q.z for q in p) - z0 < 2.8:
             return
         ebene = p[0].dot(nv)
@@ -331,10 +335,18 @@ def rendern(a):
             return mauern[0]
         return z.choice(mauern)
 
+    vergeben, stilwahl = [], random.Random(11)
     for i, (grund, f) in enumerate(haeuser):
         typ, namen = gebaeudetyp.bestimmen(grund, funk, orte)
-        wand = putz if any(grund.buffer(1).contains(p) for p in weisse) else wand_fuer(typ)
-        haus(i, f, wand, echt.material(f"dk{i}", dachfarbe(grund, rgb, r), 0.85), typ, grund)
+        stil = stilwahl.choice(fassaden.STILE)
+        if any(grund.buffer(1).contains(p) for p in weisse):
+            wand = putz
+        elif typ in ("markt", "halle", "neben", "kirche"):
+            wand = wand_fuer(typ)
+        else:
+            c_, stein = fassaden.farbwahl(stilwahl, grund, vergeben)
+            wand = mauer(c_, f"w_{i}") if stein else echt.material(f"w_{i}", c_, 0.92)
+        haus(i, f, wand, echt.material(f"dk{i}", dachfarbe(grund, rgb, r), 0.85), typ, grund, i + 1, stil)
         if namen:
             schilder += [(grund.representative_point(), max(q[2] for rs in f["Roof"] for q in rs[0]), nm, grund.area, typ) for nm in namen]
         if typ != "dach":
@@ -342,12 +354,21 @@ def rendern(a):
     fuss, f = held
     wand_held = mauer(a.wand, "kh") if a.klinker else echt.material("ph", a.wand, 0.95)
     typ, namen = gebaeudetyp.bestimmen(fuss, funk, orte)
-    haus("held", f, wand_held, echt.material("dh", a.dach or ("#D6102F" if a.herz else dachfarbe(fuss, rgb, r)), 0.8), typ, fuss)
+    haus("held", f, wand_held, echt.material("dh", a.dach or ("#D6102F" if a.herz else dachfarbe(fuss, rgb, r)), 0.8), typ, fuss, 9999, "altbau")
     print("eigenes Gebäude:", typ, namen, flush=True)
     trauf += [rs[0] for rs in f["Roof"]]
     bunt.kanten("trauf", trauf, 0.11, leiste)
     netz("rahmen", rahmen_l, weiss)
     netz("glas", glas_l, glas)
+    netz("stuck", teile["stuck"], echt.material("stuck", "#EFE9DC", 0.8))
+    netz("fensterglas", teile["glas"], glas)
+    netz("vorhang", teile["vorhang"], echt.material("vorhang", "#C9BFA8", 0.3))
+    netz("haustuer", teile["tuer"], tuer)
+    netz("sockel", teile["sockel"], echt.material("sockel", "#6E655E", 0.9))
+    netz("schornstein", teile["schornstein"], echt.material("schornstein", "#7A4A3C", 0.9))
+    for i_, liste in enumerate(laden_teile):
+        if liste:
+            netz(f"fensterladen{i_}", liste, laeden[i_])
     netz("tueren", tuer_l, tuer)
     markierung = fuss.buffer(2.0).difference(fuss.buffer(1.45))
     netz("marke", list(echt.flaechen(markierung, 0.15)), echt.material("marke", "#E5303F", 0.5))
