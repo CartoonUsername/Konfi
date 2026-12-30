@@ -28,11 +28,15 @@ def schluss_bild(bild_, zeile, s, hinten):
 
 # ---------------------------------------------------------------- Quiz
 STAEDTE = ["Hamburg", "München", "Köln", "Berlin", "Frankfurt am Main", "Leipzig", "Dresden", "Münster",
-           "Freiburg im Breisgau", "Bremen", "Nürnberg", "Stuttgart", "Hannover", "Heidelberg", "Lübeck", "Erfurt"]
+           "Freiburg im Breisgau", "Bremen", "Nürnberg", "Stuttgart", "Hannover", "Heidelberg", "Lübeck", "Erfurt",
+           "Düsseldorf", "Dortmund", "Essen", "Duisburg", "Bochum", "Wuppertal", "Bielefeld", "Bonn", "Mannheim",
+           "Karlsruhe", "Augsburg", "Wiesbaden", "Braunschweig", "Kiel", "Chemnitz", "Aachen", "Magdeburg", "Mainz",
+           "Rostock", "Kassel", "Potsdam", "Oldenburg", "Osnabrück", "Regensburg", "Würzburg", "Göttingen", "Ulm",
+           "Trier", "Koblenz", "Jena", "Konstanz", "Bamberg", "Paderborn"]
 
 
 def quiz(nummer, tmp):
-    stadt = STAEDTE[(nummer * 5) % len(STAEDTE)]
+    stadt = STAEDTE[(nummer * 7) % len(STAEDTE)]
     t = S.Z.karte.D._nominatim(stadt)[0]
     lat, lon = float(t["lat"]), float(t["lon"])
     d, _, _ = S.Z.daten_holen(lat, lon, 900)
@@ -42,7 +46,7 @@ def quiz(nummer, tmp):
     mitte_y = sorted(p[1] for p in xs)[len(xs) // 2]
     wege = [(S.Z.BREITE.get(r["hw"], .6), [(x - mitte_x, mitte_y - y) for x, y in r["line"].coords]) for r in d.roads]
     wege.sort(key=lambda w: math.hypot(*w[1][0]))
-    falsch = [STAEDTE[(nummer * 5 + k) % len(STAEDTE)] for k in (3, 7)]
+    falsch = [STAEDTE[(nummer * 7 + k) % len(STAEDTE)] for k in (3, 11)]
     wahl = [falsch[0], falsch[1]]
     wahl.insert(nummer % 3, stadt)
     papier, tinte = [((246, 241, 230), (25, 28, 40)), ((20, 34, 60), (240, 232, 210)), ((238, 226, 220), (90, 20, 34))][nummer % 3]
@@ -114,6 +118,50 @@ CHATS = [
     ("WG-Gruppe", [(False, "Max zieht aus 😢"), (True, "Abschiedsgeschenk?"), (False, "Bierkasten"),
                    (True, "der ist Sonntag leer"), (False, "stimmt"), (True, "ich hab was")],
      "Unsere WG", "Max, Ben & Ida", "Für die Person, die aus eurer WG auszieht 👇", "#wgleben #abschied"),
+    ('Lea', [(False, 'Papa hat Samstag Geburtstag'), (False, 'schon wieder Socken?'), (True, 'nein'), (False, 'Werkzeug?'), (True, 'er hat drei Bohrer'), (True, 'warte kurz')],
+     'Daheim', 'Familie Wolf', 'Schick das deiner Schwester 👇', '#geschenkfürpapa #geburtstag'),
+    ('Mama', [(False, 'kommst du Weihnachten heim?'), (True, 'klar'), (False, 'weißt du noch den Weg? 😬'), (True, 'Mama'), (False, 'du warst lange nicht da'), (True, 'ich bring was mit')],
+     'Zuhause', 'Familie Schulz', 'Für alle, die zu selten zu Hause sind 👇', '#heimat #geschenkfürmama'),
+    ('Tom', [(False, 'sie zieht zu mir'), (True, 'WAS'), (False, 'Samstag'), (True, 'und dein Sofa?'), (False, 'bleibt'), (True, 'dann brauch ich ein Geschenk')],
+     'Unser Nest', 'Tom & Nele', 'Markier das Paar, das gerade zusammenzieht 👇', '#zusammenziehen #einzugsgeschenk'),
+    ('Kollegen', [(False, 'Sabine hört Freitag auf'), (True, 'Blumenstrauß?'), (False, 'hatte Jens auch'), (True, 'Tasse?'), (False, 'sie hat 40 Tassen'), (True, 'ich habe eine Idee')],
+     'Unser Büro', 'Danke, Sabine', 'Für die Kollegin, die geht 👇', '#abschiedsgeschenk #kollegin'),
+    ('Anna', [(False, 'Jahrestag ist morgen'), (True, 'morgen??'), (False, 'ja, morgen 😬'), (True, 'ich dachte nächste Woche'), (False, 'also hast du nichts'), (True, 'ich habe noch nichts Schlechtes')],
+     'Seit damals', 'Anna & Ali', 'Markier die Person, die das Datum vergisst 👇', '#jahrestag #paare'),
+    ('Oma', [(False, 'Kind, kommst du Sonntag?'), (True, 'ja Oma'), (False, 'bring nichts mit'), (True, 'gar nichts?'), (False, 'ich habe alles'), (True, 'das hier hast du nicht')],
+     'Bei Oma', 'Oma Helga', 'Schick das an deine Geschwister 👇', '#omageschenk #familie'),
+    ('Finn', [(False, 'erster eigener Mietvertrag!'), (True, 'glückwunsch'), (False, 'Wände sind komplett leer'), (True, 'wie leer'), (False, 'Echo leer'), (True, 'ich regel das')],
+     'Erste Wohnung', 'Finn', 'Für alle, die gerade ausgezogen sind 👇', '#erstewohnung #einzug'),
+    ('Geschwister', [(False, 'Eltern verkaufen das Haus 😢'), (True, 'was'), (False, 'im Sommer'), (True, 'unser Haus?'), (False, 'ja'), (True, 'dann schenken wir ihnen was davon')],
+     'Unser Elternhaus', '1996 bis heute', 'Für alle, deren Elternhaus Geschichte ist 👇', '#elternhaus #erinnerung'),
+    ('Mara', [(False, 'er sagt er will nichts'), (True, 'sagen alle'), (False, 'diesmal ernst'), (True, 'Gutschein?'), (False, 'unpersönlich'), (True, 'dann was mit eurer Straße')],
+     'Wir zwei', 'Mara & Luis', 'Speicher dir das für seinen Geburtstag 👇', '#geschenkfürihn #paargeschenk'),
+    ('Trauzeugin', [(False, 'Hochzeit in 3 Wochen'), (True, 'Toaster?'), (False, 'haben sie'), (True, 'Geldbaum?'), (False, 'macht schon Tante Ute'), (True, 'ok ich hab was Besseres')],
+     'Ja gesagt', 'Julia & Max', 'Markier die Trauzeugin 👇', '#hochzeitsgeschenk #trauzeugin'),
+    ('Nachbarin', [(False, 'wir ziehen weg'), (True, 'nein oder'), (False, 'nach Hamburg'), (True, 'und wer gießt meine Blumen'), (False, 'du selbst'), (True, 'warte, du kriegst was mit')],
+     'Gute Nachbarn', 'Haus Nr. 12', 'Für die beste Nachbarschaft 👇', '#nachbarn #abschied'),
+    ('Ben', [(False, 'ich hab den Ort gefunden'), (True, 'welchen'), (False, 'wo ich sie gefragt habe'), (True, 'und?'), (False, 'ich will ihn verschenken'), (True, 'den Parkplatz?'), (False, 'JA den Parkplatz')],
+     'Hier sagte sie Ja', 'Ben & Cora', 'Wo hast du gefragt? Schreib es 👇', '#verlobung #liebe'),
+    ('Studi-Gruppe', [(False, 'letzte Klausur vorbei'), (True, 'und jetzt ziehen alle weg'), (False, 'leider'), (True, 'wir brauchen was für jeden'), (False, 'bezahlbar bitte'), (True, 'ab 24 Euro')],
+     'Unsere Uni-Zeit', 'Die Lerngruppe', 'Markier deine Lerngruppe 👇', '#studium #abschiedsgeschenk'),
+    ('Jan', [(False, 'meine Freundin vermisst ihre Stadt'), (True, 'wie lange weg'), (False, 'zwei Jahre'), (True, 'fahrt ihr bald hin?'), (False, 'erst im Sommer'), (True, 'dann hol die Stadt her')],
+     'Heimweh', 'Für Sophie', 'Für die Person mit Heimweh 👇', '#heimweh #fernbeziehung'),
+    ('Lisa', [(False, 'Fernbeziehung, Jahr zwei'), (True, 'tapfer'), (False, 'was schenkt man da'), (True, 'ein Foto?'), (False, 'hat er 800'), (True, 'seine Straße. oder deine')],
+     'Bis bald', 'Lisa & Omar', 'Schick das an deine Fernbeziehung 👇', '#fernbeziehung #vermissen'),
+    ('Papa', [(False, 'bist du gut angekommen?'), (True, 'ja Papa'), (False, 'wie ist die Wohnung'), (True, 'klein aber meins'), (False, 'schick mal ein Bild'), (True, 'komm vorbei, da hängt was')],
+     'Angekommen', 'Emma', 'Schick das deinen Eltern 👇', '#ausziehen #familie'),
+    ('Chef-Gruppe', [(False, '10 Jahre im Laden'), (True, 'Feier?'), (False, 'und ein Geschenk'), (True, 'Budget?'), (False, 'klein'), (True, 'unsere Straße als Poster')],
+     'Seit 10 Jahren', 'Unser Laden', 'Für das Jubiläum im Team 👇', '#jubiläum #team'),
+    ('Sina', [(False, 'Patenkind wird getauft'), (True, 'Silberlöffel?'), (False, 'bitte nein'), (True, 'Kuscheltier?'), (False, 'er hat 30'), (True, 'der Ort, wo alles anfängt')],
+     'Hier beginnt es', 'Theo', 'Für Patentanten und Patenonkel 👇', '#taufgeschenk #patenkind'),
+    ('Kumpel', [(False, 'Junggesellenabschied steht'), (True, 'Geschenk auch?'), (False, 'nein'), (True, 'Ernsthaft'), (False, 'hast du was?'), (True, 'die Straße wo er nachts immer stand')],
+     'Legendär', 'Die Jungs', 'Markier den Kumpel 👇', '#jga #bestefreunde'),
+    ('Mia', [(False, 'ich hab Mamas alte Adresse gefunden'), (True, 'wo sie als Kind war?'), (False, 'ja'), (True, 'davon redet sie ständig'), (False, 'nächste Woche hat sie Geburtstag'), (True, 'dann weißt du was zu tun ist')],
+     'Ihre Kindheit', 'Für Mama', 'Weißt du, wo deine Mama groß wurde? 👇', '#muttertag #kindheit'),
+    ('Verein', [(False, 'Trainer hört auf 😢'), (True, 'nach 15 Jahren'), (False, 'was schenken wir'), (True, 'Trikot?'), (False, 'hat er'), (True, 'die Straße vom Sportplatz')],
+     'Unser Platz', 'Danke, Coach', 'Markier deinen Verein 👇', '#verein #trainer'),
+    ('Kim', [(False, 'wir haben das Haus!'), (True, 'WIRKLICH'), (False, 'Schlüssel am Ersten'), (True, 'was braucht ihr'), (False, 'alles'), (True, 'fang ich mit der Wand an')],
+     'Unser Haus', 'Kim & Sam', 'Markier die neuen Hausbesitzer 👇', '#eigenheim #richtfest'),
 ]
 
 
