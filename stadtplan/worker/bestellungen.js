@@ -43,7 +43,9 @@ function variante(titel) {
 }
 
 // Poster ohne Rahmen in den urspruenglichen Groessen der ersten 10 Viertel druckt die Gelato-App selbst
+const von_hand = (p) => /^3D-/.test(p.title); // 3D-Viertel-Poster wird von Hand gerendert
 const druckeIch = (p, fertig) => {
+  if (von_hand(p)) return false;
   if (!fertig) return Boolean(eigenschaften(p).Adresse && eigenschaften(p)['PLZ Ort']);
   const v = variante(p.variantTitle);
   return !(fertig.gelato && v.ausfuehrung === 'Ohne Rahmen' && [30, 50, 70].includes(v.breite));
@@ -250,6 +252,12 @@ async function durchlauf() {
   for (const o of await bestellungen(`financial_status:paid AND created_at:>=${stand.seit}`)) {
     if (stand.fertig[o.id] || o.cancelledAt || o.displayFinancialStatus !== 'PAID' || (o.test && env.TESTS !== '1')) continue;
     const liste = listeLesen();
+    stand.hand ||= {};
+    if (!stand.hand[o.id] && o.lineItems.nodes.some((p) => p.currentQuantity > 0 && von_hand(p))) {
+      log('PRUEFUNG', o.name, '3D-Poster von Hand rendern und bei Gelato bestellen');
+      stand.hand[o.id] = o.name;
+      speichern();
+    }
     const posten = o.lineItems.nodes.filter((p) => p.currentQuantity > 0 && druckeIch(p, liste[p.title]));
     if (!posten.length) continue;
     try {
