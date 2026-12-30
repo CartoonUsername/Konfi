@@ -414,6 +414,9 @@ def link_zeile():
 def video(auftrag, ziel):
     art, nummer = auftrag.split(":")
     nummer = int(nummer)
+    if art == "clip":  # echte Aufnahmen, eigener Aufbau
+        import echtclip
+        return echtclip.video(auftrag, ziel)
     with tempfile.TemporaryDirectory() as tmp:
         import formate
         import formate2

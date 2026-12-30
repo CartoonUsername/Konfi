@@ -12,7 +12,7 @@ STAND = Path(__file__).resolve().parent / "serie_stand.json"
 ALT = ["zuhause", "quiz", "liste", "wand", "chat", "duell", "wahl", "leben", "zuhause", "viertel",
        "quiz", "liste", "wand", "chat", "duell", "wahl", "leben", "schrift"]
 # die neuen Arten aus arten.py sind raus: dem Nutzer sehen die gezeichneten Szenen zu kuenstlich aus (30.12.)
-MIX = ALT
+MIX = [art for alt in ALT for art in ("clip", alt)]  # jedes zweite Reel mit echter Aufnahme
 
 
 def plan(anzahl):

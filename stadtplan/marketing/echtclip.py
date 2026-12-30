@@ -20,14 +20,49 @@ import musik_echt  # noqa: E402
 
 B, H, FPS, DAUER, WECHSEL = S.B, S.H, S.FPS, S.DAUER, 6.6
 ABLAGE = Path.home() / ".cache" / "mellivo-clips"
-# Clip-Nummer, Startsekunde, Bildmitte (Anteil der Breite) am Anfang und am Ende, erster Text, zweiter Text
+# Clip-Nummer, Thema, Bildmitte (Anteil der Breite) am Anfang und am Ende
 CLIPS = [
-    (144, 2.0, .30, .34, "„Was wünschst du dir?“\n„Nix.“", "Dann schenk was,\nwomit keiner rechnet"),
-    (2305, 1.0, .39, .66, "Unsere erste Wohnung.\nWeißt du noch?", "Die Adresse\nvergisst man nie"),
-    (4858, 1.0, .45, .50, "POV: Ihr sucht seit\n2 Stunden ein Geschenk", "Dabei liegt es\nso nah"),
-    (8753, 1.0, .55, .55, "Neue Wohnung,\nnoch alles kahl?", "Fang mit dem an,\nwas euch gehört"),
-    (40519, 1.0, .53, .57, "Zusammengezogen.\nUnd jetzt?", "Ein Bild, das nur\nzu euch passt"),
+    (144, "handy", .30, .34), (2305, "paar", .39, .66), (4858, "paar", .45, .50), (8753, "einzug", .55, .55),
+    (40519, "paar", .53, .57), (4725, "geschenk", .40, .46), (2307, "einzug", .40, .46), (4949, "ruhe", .42, .50),
+    (43270, "handy", .48, .52), (43247, "freunde", .42, .58), (2298, "einzug", .34, .40), 
+    (42262, "paar", .50, .60), (31218, "einzug", .55, .55), (43474, "ruhe", .48, .52), (1711, "handy", .48, .55),
+    (42130, "geschenk", .32, .40), (4905, "handy", .46, .56), (43248, "freunde", .36, .46),
+    (236, "ruhe", .48, .52), (2302, "einzug", .36, .46), (10445, "handy", .55, .58), (41875, "freunde", .42, .54),
+    (4548, "ruhe", .58, .70), (31155, "geschenk", .30, .40), (5254, "erinnerung", .36, .44), (52075, "einzug", .42, .58),
+    (816, "ruhe", .48, .52), (223, "ruhe", .52, .58), 
+    (4866, "ruhe", .55, .65), 
 ]
+# je Thema: (Einstieg, zweiter Text)
+TEXTE = {
+    "geschenk": [("Das Geschenk, mit dem\nkeiner rechnet", "Kein Gutschein.\nKeine Socken."),
+                 ("Zum Einzug\nnur Blumen?", "Schenk was,\ndas bleibt"),
+                 ("Wenn das Paket\nnicht für dich ist", "Aber du genau weißt,\nwie sie gucken werden"),
+                 ("Was schenkt man Leuten,\ndie alles haben?", "Etwas, das es\nnur einmal gibt")],
+    "einzug": [("Neue Wohnung,\nnoch alles kahl?", "Fang mit dem an,\nwas euch gehört"),
+               ("Streichen, schleppen,\nstreiten, lachen", "Diese Adresse\nhabt ihr euch verdient"),
+               ("Tag 1 in der\nneuen Wohnung", "An die Wand kommt\nzuerst die Adresse"),
+               ("Umzug geschafft.\nUnd jetzt?", "Jetzt darf es\nnach euch aussehen")],
+    "paar": [("Unsere erste Wohnung.\nWeißt du noch?", "Die Adresse\nvergisst man nie"),
+             ("Jahrestag\nund keine Idee?", "Da, wo alles\nangefangen hat"),
+             ("Zusammengezogen.\nUnd jetzt?", "Ein Bild, das nur\nzu euch passt"),
+             ("Wo habt ihr euch\nkennengelernt?", "Häng es auf")],
+    "handy": [("„Was wünschst du dir?“\n„Nix.“", "Dann schenk was,\nwomit keiner rechnet"),
+              ("POV: Ihr sucht seit\n2 Stunden ein Geschenk", "Dabei liegt es\nso nah"),
+              ("Schick mir mal\ndeine alte Adresse", "Frag nicht, warum"),
+              ("Schon wieder ein\nGeburtstag vergessen?", "Diesmal wird es\nwirklich gut")],
+    "freunde": [("Die erste WG\nvergisst keiner", "Schenk euch\ndie Adresse"),
+                ("Deine beste Freundin\nzieht weg?", "Gib ihr die alte\nStraße mit"),
+                ("„Weißt du noch,\nunsere alte Straße?“", "Jetzt hängt sie\nbei mir"),
+                ("Wer aus der Gruppe\nzieht als Nächstes um?", "Schick es\nder Person")],
+    "ruhe": [("Endlich\nzu Hause", "Und so sieht\nman es auch"),
+             ("Sonntagmorgen.\nNirgendwo sonst.", "Dein Ort\nan deiner Wand"),
+             ("Wo fühlst du dich\nwirklich daheim?", "Genau diese\nStraße"),
+             ("Kleine Wohnung,\ngroßes Gefühl", "Ein Poster,\ndas nach dir aussieht")],
+    "erinnerung": [("Manche Orte\nbleiben für immer", "Auch wenn man\nlängst weg ist"),
+                   ("Elternhaus.\nJeder Winkel.", "Zum Aufhängen"),
+                   ("Für Mama und Papa:\ndort, wo ich groß wurde", "Das rührt\nanders"),
+                   ("Alte Fotos angeschaut\nund Heimweh bekommen?", "Hol dir die\nStraße zurück")],
+}
 
 
 def holen(nr):
@@ -61,7 +96,10 @@ def schreiben(b, text, y, gr):
 
 def video(auftrag, ziel):
     nummer = int(auftrag.split(":")[1])
-    nr, start, x0, x1, erster, zweiter = CLIPS[nummer % len(CLIPS)]
+    nr, thema, x0, x1 = CLIPS[nummer % len(CLIPS)]
+    paare = TEXTE[thema]
+    erster, zweiter = paare[(nummer + nummer // len(CLIPS)) % len(paare)]
+    start = 1.0
     quelle = holen(nr)
     with tempfile.TemporaryDirectory() as tmp:
         c = A.Kontext(nummer, tmp, 600)
