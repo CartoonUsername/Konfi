@@ -91,6 +91,17 @@ def schmuecken(wand, teile, stil, saat, mit_tuer=False, ab=0.0):
                         for seite in (-1, 1):
                             viereck("laden", um_ + seite * (breite / 2 + .36), z0, .46, hoch, .12)
                     viereck("stuck", um_, z0 - .28, breite + .4, .15, .2)  # Fensterbank
+                    if stil in ("breit", "paare", "altbau") and etage and (i + saat) % 2 == 0:
+                        b2, tief, h0 = breite / 2 + .35, 1.1, boden + .12
+
+                        def ort(a_, vor, hoehe_):
+                            return tuple(u * a_ + n * (ebene + vor) + Vector((0, 0, hoehe_)))
+
+                        for name, ecken in (("stuck", [(um_ - b2, 0, h0), (um_ + b2, 0, h0), (um_ + b2, tief, h0), (um_ - b2, tief, h0)]),
+                                            ("gelaender", [(um_ - b2, tief, h0), (um_ + b2, tief, h0), (um_ + b2, tief, h0 + 1.0), (um_ - b2, tief, h0 + 1.0)]),
+                                            ("gelaender", [(um_ - b2, 0, h0), (um_ - b2, tief, h0), (um_ - b2, tief, h0 + 1.0), (um_ - b2, 0, h0 + 1.0)]),
+                                            ("gelaender", [(um_ + b2, 0, h0), (um_ + b2, tief, h0), (um_ + b2, tief, h0 + 1.0), (um_ + b2, 0, h0 + 1.0)])):
+                            teile[name].append([[ort(*e) for e in ecken]])
         etage += 1
     if passt(mitte, oben - .5, lang * .9, .3):
         viereck("stuck", mitte, oben - .3, lang, .3, .18)  # Traufgesims
@@ -113,3 +124,44 @@ def schornsteine(dach, saat):
             aus.append([[(x1, y1, c.z - .6), (x2, y2, c.z - .6), (x2, y2, c.z + 1.3), (x1, y1, c.z + 1.3)]])
         aus.append([[(x, y, c.z + 1.3) for x, y in ecken]])
     return aus
+
+
+AUTOFARBEN = ["#C8102E", "#1F4E8C", "#F2F2EE", "#23262B", "#E0A21B", "#3C7A5A", "#9AA3AD", "#6E2C5C"]
+
+
+def autos(strassen, frei, saat=5):
+    """Parkende Autos entlang der Fahrbahnränder. Gibt je Farbe eine Flächenliste zurück."""
+    z = random.Random(saat)
+    aus = [[] for _ in AUTOFARBEN]
+    glas = []
+    for teil in getattr(strassen, "geoms", [strassen]):
+        if teil.geom_type != "Polygon":
+            continue
+        for ring in [teil.exterior, *teil.interiors]:
+            d = z.uniform(0, 6)
+            while d < ring.length - 3:
+                a, b = ring.interpolate(d), ring.interpolate(d + 1.5)
+                d += z.uniform(5.6, 7.5)
+                richtung = Vector((b.x - a.x, b.y - a.y, 0))
+                if richtung.length < 1 or z.random() < .45:
+                    continue
+                richtung.normalize()
+                quer = Vector((-richtung.y, richtung.x, 0))
+                m = Vector((a.x, a.y, 0)) + quer * 1.25
+                if not teil.contains(Point(m.x, m.y).buffer(.9)):
+                    m = Vector((a.x, a.y, 0)) - quer * 1.25
+                if not teil.contains(Point(m.x, m.y).buffer(.9)) or frei.intersects(Point(m.x, m.y).buffer(2)):
+                    continue
+
+                def kasten(liste, lang, breit, z0, z1, vor=0.0):
+                    c = m + richtung * vor
+                    e = [c + richtung * (sx * lang / 2) + quer * (sy * breit / 2) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+                    for p, q in zip(e, e[1:] + e[:1]):
+                        liste.append([[(p.x, p.y, z0), (q.x, q.y, z0), (q.x, q.y, z1), (p.x, p.y, z1)]])
+                    liste.append([[(p.x, p.y, z1) for p in e]])
+
+                farbe_ = z.randrange(len(AUTOFARBEN))
+                kasten(aus[farbe_], 4.3, 1.9, .35, 1.05)
+                kasten(glas, 2.3, 1.75, 1.05, 1.6, -.25)
+                kasten(aus[farbe_], 1.9, 1.7, 1.6, 1.7, -.25)
+    return aus, glas

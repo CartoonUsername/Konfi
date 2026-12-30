@@ -40,7 +40,7 @@ def seite(a):
     if a.quer:
         w, h = h, w
     u, v = 500 * w / min(w, h), 500 * h / min(w, h)
-    breite = w * METER_JE_MM
+    breite = w * a.massstab
     schirm = breite * (v - FUSS) / u
     tiefe = schirm / math.sin(math.radians(a.hoehe))
     return dict(u=u, v=v, breite=breite, schirm=schirm, tiefe=tiefe, r=math.hypot(breite / 2, tiefe / 2) + 8,
@@ -253,7 +253,7 @@ def rendern(a):
     glatt = [echt.material(f"g{i}", c, 0.9) for i, c in enumerate(["#D9D4CB", "#CBC6BE", "#E3DED4"])]
     pfosten = echt.material("pfosten", "#9B9893", 0.6)
 
-    teile = {k: [] for k in ("stuck", "glas", "vorhang", "tuer", "sockel", "schornstein")}
+    teile = {k: [] for k in ("stuck", "glas", "vorhang", "tuer", "sockel", "schornstein", "gelaender")}
     laeden = [echt.material(f"laden{i}", c, 0.7) for i, c in enumerate(fassaden.LAEDEN)]
     laden_teile = [[] for _ in laeden]
 
@@ -362,7 +362,16 @@ def rendern(a):
     netz("glas", glas_l, glas)
     netz("stuck", teile["stuck"], echt.material("stuck", "#EFE9DC", 0.8))
     netz("fensterglas", teile["glas"], glas)
-    netz("vorhang", teile["vorhang"], echt.material("vorhang", "#C9BFA8", 0.3))
+    warm = echt.material("vorhang", "#FFC766", 0.3)  # in manchen Fenstern brennt Licht
+    bsdf = warm.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Emission Color"].default_value = (1.0, 0.55, 0.16, 1)
+    bsdf.inputs["Emission Strength"].default_value = 0.9
+    netz("vorhang", teile["vorhang"], warm)
+    netz("gelaender", teile["gelaender"], echt.material("gelaender", "#3A3D42", 0.5))
+    lack, scheiben = fassaden.autos(strassen, unary_union([h[0] for h in haeuser] + [held[0]]))
+    for i_, liste in enumerate(lack):
+        netz(f"auto{i_}", liste, echt.material(f"auto{i_}", fassaden.AUTOFARBEN[i_], 0.25))
+    netz("autoglas", scheiben, glas)
     netz("haustuer", teile["tuer"], tuer)
     netz("sockel", teile["sockel"], echt.material("sockel", "#6E655E", 0.9))
     netz("schornstein", teile["schornstein"], echt.material("schornstein", "#7A4A3C", 0.9))
@@ -413,15 +422,15 @@ def rendern(a):
     ko.rotation_euler = richtung.to_track_quat("Z", "Y").to_euler()
     szene.camera = ko
     sonne = bpy.data.lights.new("s", "SUN")
-    sonne.energy, sonne.angle, sonne.color = 2.2, math.radians(9), (1.0, 0.94, 0.85)
+    sonne.energy, sonne.angle, sonne.color = 3.6, math.radians(4), (1.0, 0.86, 0.66)
     so = bpy.data.objects.new("s", sonne)
-    so.rotation_euler = (math.radians(50), 0, math.radians(a.dreh - 55))
+    so.rotation_euler = (math.radians(60), 0, math.radians(a.dreh - 55))
     szene.collection.objects.link(so)
     welt = bpy.data.worlds.new("w")
     welt.use_nodes = True
     hg = welt.node_tree.nodes["Background"]
-    hg.inputs["Color"].default_value = (0.86, 0.88, 0.95, 1)
-    hg.inputs["Strength"].default_value = 0.65
+    hg.inputs["Color"].default_value = (0.66, 0.74, 0.96, 1)
+    hg.inputs["Strength"].default_value = 0.6
     szene.world = welt
     szene.render.engine = "CYCLES"
     szene.cycles.samples = 10 if a.vorschau else a.proben
@@ -499,6 +508,15 @@ def poster(a, haus):
     s = seite(a)
     modell = Image.open(a.out + "_modell.png").convert("RGBA")
     pw = modell.width
+    mh = modell.height
+    weich = modell.filter(ImageFilter.GaussianBlur(pw / 420))  # Miniatur-Wirkung: oben und unten unscharf
+    maske = Image.linear_gradient("L").resize((1, 256)).point(lambda v: 0)
+    maske.putdata([int(255 * min(1, max(0, (abs(i / 255 - .48) - .27) / .2))) for i in range(256)])
+    modell = Image.composite(weich, modell, maske.resize((pw, mh), Image.BILINEAR))
+    alpha = modell.getchannel("A")
+    rgb_ = ImageEnhance.Contrast(ImageEnhance.Color(modell.convert("RGB")).enhance(1.18)).enhance(1.08)
+    modell = rgb_.convert("RGBA")
+    modell.putalpha(alpha)
     n = pw / s["u"]
     ph = round(s["v"] * n)
     karte_h = modell.height
@@ -592,6 +610,7 @@ if __name__ == "__main__":
     p.add_argument("--dach", help="nur wenn das Luftbild nicht passt")
     p.add_argument("--name", help="Schild am eigenen Haus (sonst der Name aus der Karte)")
     p.add_argument("--herz", action="store_true", help="rotes Dach und Herzballon über dem eigenen Haus")
+    p.add_argument("--massstab", type=float, default=METER_JE_MM, help="Meter je Millimeter; kleiner = näher dran")
     p.add_argument("--ohne-namen", action="store_true", help="keine Schilder fremder Läden (für Werbebilder)")
     p.add_argument("--weiss", default="", help='weiße Häuser, z. B. "Kirchstraße 3,Hauptstraße 5"')
     p.add_argument("--titel", help="sonst: Mitten in <Ort>")
