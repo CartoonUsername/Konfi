@@ -6,6 +6,7 @@ from argparse import Namespace
 
 from PIL import Image, ImageDraw
 
+import chatui as U
 import serie as S
 
 B, H, W_, D_, ROT = S.B, S.H, S.W_, S.D_, S.ROT
@@ -210,67 +211,83 @@ def chat(nummer, tmp):
     d, lat, lon, stadt, strasse, _ = S.ort_laden(nummer + 31, tmp)
     a = Namespace(lat=lat, lon=lon, radius=450, titel=titel, namen=namen, zeile=f"{strasse}  ·  {stadt}")
     bild_ = poster(d, a, ["weiss", "schwarz", "salbei", "haeuser"][nummer % 4], tmp)
-    mini = bild_.resize((400, round(400 * bild_.height / bild_.width)), Image.LANCZOS)
-    dunkel = nummer % 2 == 0
-    grund, grau, schwarz = ((16, 18, 24), (44, 48, 58), W_) if dunkel else ((242, 240, 236), W_, D_)
-    zeiten = [0.0] + [.75 + i * .85 for i in range(len(verlauf) - 1)]  # erste Nachricht steht sofort da
-    antwort = zeiten[-1] + .9  # danach kommt das Posterbild
-    f = S.schrift(48, False)
+    mini = bild_.resize((420, round(420 * bild_.height / bild_.width)), Image.LANCZOS)
+    stil = ["gruen", "insta", "snap", "gruen_dunkel"][nummer % 4]
+    s = U.STILE[stil]
+    rund = [(214, 96, 77), (86, 120, 180), (72, 145, 110), (150, 96, 160)][nummer % 4]
+    zeiten = [0.0] + [.9 + i * .95 for i in range(len(verlauf) - 1)]  # erste Nachricht steht sofort da
+    zeiten = [z * min(1, 6.4 / zeiten[-1]) for z in zeiten]
+    antwort = zeiten[-1] + .85  # danach kommt das Posterbild
+    ende = max(8.6, antwort + 1.9)
 
-    def umbrechen(s):
-        d_ = ImageDraw.Draw(Image.new("RGB", (1, 1)))
-        zeilen = [""]
-        for w in s.split(" "):
-            probe = (zeilen[-1] + " " + w).strip()
-            if d_.textlength(probe.replace("😬", "").replace("😢", ""), font=f) > 640 and zeilen[-1]:
-                zeilen.append(w)
-            else:
-                zeilen[-1] = probe
-        return [z.replace("😬", "").replace("😢", "").strip() for z in zeilen]
+    # eigene Nachrichten werden vorher sichtbar getippt
+    tippen, fenster = [], []
+    for i, (ich, satz) in enumerate(verlauf):
+        if ich and i:
+            start = max(zeiten[i - 1] + .1, zeiten[i] - .75)
+            schritt = (zeiten[i] - .08 - start) / max(1, len(satz))
+            fenster.append((start, zeiten[i], satz, schritt))
+            tippen += [start + (k + 1) * schritt for k in range(len(satz))]
 
-    blasen = [(z, ich, umbrechen(s)) for z, (ich, s) in zip(zeiten, verlauf)]
+    def nachricht(ich, satz, k):
+        e = U.blase(s, stil, ich, satz, f"21:{14 + k // 3:02d}")
+        if stil == "snap" and not ich:  # Name ueber der Nachricht
+            d_ = ImageDraw.Draw(e)
+            d_.rectangle([40, 0, 700, 36], fill=(0, 0, 0, 0))
+            d_.text((44, 16), wer.upper(), font=U.f(30, "Bold"), fill=s["du"], anchor="lm")
+        return e
+
+    blasen = [(z, ich, nachricht(ich, satz, i)) for i, (z, (ich, satz)) in enumerate(zip(zeiten, verlauf))]
+
+    foto = Image.new("RGBA", (B if stil == "snap" else mini.width + 40, mini.height + (64 if stil == "snap" else 20)))
+    fd = ImageDraw.Draw(foto)
+    if stil == "snap":
+        fd.text((44, 16), "ICH", font=U.f(30, "Bold"), fill=s["ich"], anchor="lm")
+        fd.rounded_rectangle([44, 42, 52, foto.height - 4], 4, fill=s["ich"])
+        foto.paste(mini, (76, 50))
+    else:
+        fd.rounded_rectangle([10, 0, mini.width + 29, mini.height + 19], 30, fill=s["ich"])
+        foto.paste(mini, (20, 10))
+    blasen.append((antwort, True, foto))
+    blasen.append((antwort + 1.0, False, nachricht(False, "WO hast du das her", 9)))
 
     def bild(t):
-        if t >= 8.6:
-            return schluss_bild(bild_, f"{strasse}, {stadt}", t - 8.6, grund)
-        b = Image.new("RGB", (B, H), grund)
+        if t >= ende:
+            return schluss_bild(bild_, f"{strasse}, {stadt}", t - ende, s["grund"])
+        b = Image.new("RGB", (B, H), s["grund"])
+        sicht = [x for x in blasen if t >= x[0]]
+        naechste = next((x for x in blasen if x[0] > t), None)
+        tippt = bool(naechste) and not naechste[1] and naechste[0] - t < .55
+        abstand = [18 if i and sicht[i - 1][1] != x[1] else 6 for i, x in enumerate(sicht)]
+        if stil == "snap":
+            abstand = [22] * len(sicht)
+        hoch = sum(x[2].height + a_ for x, a_ in zip(sicht, abstand)) + (110 if tippt and stil != "snap" else 0)
+        y = min(U.OBEN + 90, U.UNTEN - 20 - hoch)
         d_ = ImageDraw.Draw(b)
-        sicht = []
-        for z, ich, zeilen in blasen:
-            if t >= z:
-                breit = max(d_.textlength(x, font=f) for x in zeilen) + 76
-                sicht.append(("text", z, ich, zeilen, breit, 62 * len(zeilen) + 46))
-        if t >= antwort:
-            sicht.append(("bild", antwort, True, None, mini.width + 32, mini.height + 32))
-        if t >= antwort + 1.1:
-            sicht.append(("text", antwort + 1.1, False, ["WO hast du das her"], d_.textlength("WO hast du das her", font=f) + 76, 108))
-        hoch = sum(s[5] + 26 for s in sicht)
-        y = 440 - max(0, hoch - 1040)
-        for art, z, ich, zeilen, breit, h in sicht:
-            k = S.weich((t - z) / .18) if z else 1
-            x = B - 160 - breit if ich else 50
-            yy = y + (1 - k) * 40
-            d_.rounded_rectangle([x, yy, x + breit, yy + h], 40, fill=ROT if ich else grau)
-            if art == "bild":
-                b.paste(mini, (int(x + 16), int(yy + 16)))
-            else:
-                for i, zeile in enumerate(zeilen):
-                    d_.text((x + 38, yy + 54 + i * 62), zeile, font=f, fill=W_ if ich else schwarz, anchor="lm")
-            y += h + 26
-        naechste = next(((z, ich) for z, ich, _ in blasen if z > t), None)
-        if naechste and not naechste[1] and naechste[0] - t < .5:  # Gegenueber tippt
-            d_.rounded_rectangle([50, y, 230, y + 90], 40, fill=grau)
+        d_.text((B / 2, y - 45), "Heute", font=U.f(30, "Medium"), fill=s["leise"], anchor="mm")
+        for (z, ich, e), a_ in zip(sicht, abstand):
+            y += a_
+            k = S.weich((t - z) / .16) if z else 1
+            x = 0 if stil == "snap" else B - e.width - 24 if ich else 24
+            b.paste(e, (int(x), int(y + (1 - k) * 34)), e)
+            y += e.height
+        if tippt and stil != "snap":
+            d_.rounded_rectangle([34, y + 18, 204, y + 100], 40, fill=s["du"])
             for i in range(3):
-                r = 12 + 4 * math.sin(t * 14 - i)
-                d_.ellipse([90 + i * 45 - r, y + 45 - r, 90 + i * 45 + r, y + 45 + r], fill=(140, 140, 150))
-        d_.rectangle([0, 0, B, 400], fill=grau)
-        d_.ellipse([60, 245, 180, 365], fill=ROT)
-        d_.text((120, 305), wer[0], font=S.schrift(60), fill=W_, anchor="mm")
-        d_.text((215, 305), wer, font=S.schrift(56), fill=schwarz, anchor="lm")
+                r = 11 + 3 * math.sin(t * 14 - i)
+                d_.ellipse([74 + i * 45 - r, y + 59 - r, 74 + i * 45 + r, y + 59 + r], fill=s["leise"])
+        getippt, taste = "", ""
+        for start, z, satz, schritt in fenster:
+            if start <= t < z:
+                n = min(len(satz), int((t - start) / schritt))
+                getippt, taste = satz[:n], satz[n - 1:n]
+        U.tastatur(b, s, stil.split("_")[0], getippt, taste)
+        U.kopf(b, s, stil, wer, tippt, rund)
         return b
 
+    bild.ohne_zeile_bis = ende
     beschreibung = f"{text} Zuhause-Poster mit Straße und Namen: mellivo.de\n\n#stadtplanposter #chatstory {tags}"
-    return bild, beschreibung, zeiten[1:] + [antwort, antwort + 1.1, 8.6], (), f"chat {wer}: {strasse}, {stadt}"
+    return bild, beschreibung, zeiten[1:] + [antwort, antwort + 1.0, ende], tippen, f"chat {wer}: {strasse}, {stadt}"
 
 
 # ---------------------------------------------------------------- Farbwahl

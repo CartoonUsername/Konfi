@@ -452,9 +452,11 @@ def video(auftrag, ziel):
              "-bufsize", "40M", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
              "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000", "-c:a", "aac", "-b:a", "192k", "-shortest",
              "-movflags", "+faststart", roh], stdin=subprocess.PIPE)
+        ohne_zeile = getattr(bild, "ohne_zeile_bis", 0)  # Chat: Schild erst im Schlussbild, sonst liegt es auf der Tastatur
         for i in range(int(DAUER * FPS)):
             b = bild(i / FPS)
-            b.paste(zeile, ((B - zeile.width) // 2, 1512), zeile)
+            if i / FPS >= ohne_zeile:
+                b.paste(zeile, ((B - zeile.width) // 2, 1512), zeile)
             p.stdin.write(b.tobytes())
         p.stdin.close()
         if p.wait():
