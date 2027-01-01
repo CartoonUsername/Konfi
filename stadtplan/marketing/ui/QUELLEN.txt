@@ -1,0 +1,2 @@
+Icons: Google Material Icons (Apache 2.0)
+Schrift: TikTok Sans (SIL OFL 1.1)

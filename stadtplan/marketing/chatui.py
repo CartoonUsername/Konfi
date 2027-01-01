@@ -5,9 +5,9 @@ import functools
 from PIL import Image, ImageDraw, ImageFont
 
 B, H = 1080, 1920
-OBEN, UNTEN = 340, 1215          # sichtbarer Verlauf
-FELD = 1225                      # Eingabezeile
-TASTEN = 1360                    # Tastatur
+OBEN, UNTEN = 340, 1115          # sichtbarer Verlauf
+FELD = 1125                      # Eingabezeile
+TASTEN = 1230                    # Tastatur
 EMOJI = "😬😢🎉🥹😳🥺❤😂🤫📷🥲😍✋📸👀🙄✔👇"
 
 
@@ -73,16 +73,8 @@ STILE = {
 
 
 def statusleiste(b, s, uhr):
-    d = ImageDraw.Draw(b)
-    c = s["schrift"]
-    d.text((90, 52), uhr, font=f(38, "SemiBold"), fill=c, anchor="lm")
-    for i in range(4):  # Empfang
-        d.rounded_rectangle([830 + i * 15, 62 - 8 - i * 6, 840 + i * 15, 64], 2, fill=c)
-    for r in (26, 17, 8):  # WLAN
-        d.arc([920 - r, 62 - r, 920 + r, 62 + r], 225, 315, fill=c, width=6)
-    d.rounded_rectangle([955, 38, 1025, 68], 8, outline=c, width=3)
-    d.rounded_rectangle([960, 43, 1005, 63], 4, fill=c)
-    d.rectangle([1028, 47, 1033, 59], fill=c)
+    import ios
+    ios.statusleiste(b, uhr, s["schrift"])
 
 
 def kopf(b, s, stil, wer, tippt, farbe_rund):
@@ -101,9 +93,8 @@ def kopf(b, s, stil, wer, tippt, farbe_rund):
     # Anruf und Video
     d.rounded_rectangle([850, y - 22, 908, y + 22], 9, outline=pfeil, width=5)
     d.polygon([(912, y - 6), (938, y - 22), (938, y + 22), (912, y + 6)], outline=pfeil, width=5)
-    d.line([(984, y - 17), (990, y + 2), (1002, y + 15), (1019, y + 21)], fill=pfeil, width=6, joint="curve")  # Hoerer
-    d.line([(980, y - 21), (991, y - 13)], fill=pfeil, width=13)
-    d.line([(1013, y + 14), (1023, y + 23)], fill=pfeil, width=13)
+    import ios
+    ios.setze(b, "call", 1002, y, 62, pfeil)
     statusleiste(b, s, "21:14")
     d.line([(0, OBEN - 2), (B, OBEN - 2)], fill=tuple((a + b_) // 2 for a, b_ in zip(s["kopf"], s["leise"])), width=1)
 
@@ -150,26 +141,8 @@ def tastatur(b, s, stil, getippt, gedrueckt):
             d.rounded_rectangle([974, y - 28, 1002, y + 8], 14, outline=s["akzent"], width=5)
             d.arc([962, y - 22, 1014, y + 26], 0, 180, fill=s["akzent"], width=5)
             d.line([(988, y + 26), (988, y + 38)], fill=s["akzent"], width=5)
-    d.rectangle([0, TASTEN, B, H], fill=s["tastengrund"])
-    letzte = gedrueckt.lower()
-    ks = f(46)
-
-    def taste(x, yy, breit, text, font=ks):
-        an = text == letzte or (text == "Leerzeichen" and letzte == " ")
-        d.rounded_rectangle([x, yy, x + breit, yy + 112], 14, fill=s["leise"] if an else s["taste"])
-        d.text((x + breit / 2, yy + 54), text, font=font, fill=c, anchor="mm")
-
-    for reihe, (zeichen, x0) in enumerate((("qwertzuiopü", 8), ("asdfghjklöä", 8), ("yxcvbnm", 158))):
-        for i, z in enumerate(zeichen):
-            taste(x0 + i * 97.4 + (i * 9 if reihe == 2 else 0), TASTEN + 16 + reihe * 132, 86, z)
-    d.rounded_rectangle([8, TASTEN + 280, 130, TASTEN + 392], 14, fill=s["taste"])
-    d.polygon([(69, TASTEN + 308), (99, TASTEN + 340), (39, TASTEN + 340)], outline=c, width=4)
-    d.rounded_rectangle([950, TASTEN + 280, 1072, TASTEN + 392], 14, fill=s["taste"])
-    d.text((1011, TASTEN + 334), "⌫", font=ks, fill=c, anchor="mm")
-    taste(8, TASTEN + 412, 200, "123", f(38))
-    taste(222, TASTEN + 412, 636, "Leerzeichen", f(38))
-    taste(872, TASTEN + 412, 200, "Senden", f(38))
-    d.rounded_rectangle([360, 1895, 720, 1907], 6, fill=c)
+    import ios
+    ios.tastatur(b, TASTEN, gedrueckt)
 
 
 def blase(s, stil, ich, text, uhr):

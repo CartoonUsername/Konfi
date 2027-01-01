@@ -8,6 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 import chatui as U
+import ios as I
 import serie as S
 from formate import poster, schluss_bild
 
@@ -16,22 +17,12 @@ HIER = Path(__file__).resolve().parent
 
 
 def etikett(b, text, y, gr=64, seit=1.0):
-    """Aufkleber-Schrift wie in der App: weisse Kaesten, fette schwarze Schrift."""
-    zeilen = text.split("\n")
-    while max(U.laenge(z, U.f(gr, "ExtraBold")) for z in zeilen) > 900:
-        gr -= 2
-    font = U.f(gr, "ExtraBold")
+    """TikTok-Textkasten, springt beim Erscheinen kurz auf."""
     k = 1 + .18 * (1 - S.weich(seit / .22))
-    e = Image.new("RGBA", (B, int(gr * 1.75) * len(zeilen) + 20))
-    d = ImageDraw.Draw(e)
-    for i, z in enumerate(zeilen):
-        w = U.laenge(z, font) + 56
-        oben = i * int(gr * 1.55)
-        d.rounded_rectangle([(B - w) / 2, oben, (B + w) / 2, oben + gr * 1.6], 22, fill=(255, 255, 255))
-        U.schreibe(e, (B - w) / 2 + 28, oben + gr * .8, z, font, (12, 12, 14))
+    e = I.kasten(text, gr)
     if k > 1.001:
         e = e.resize((int(e.width * k), int(e.height * k)), Image.BICUBIC)
-    b.paste(e, ((B - e.width) // 2, int(y)), e)
+    b.paste(e, ((B - e.width) // 2, int(y - 20)), e)
 
 
 def eigenes(nummer, tmp, titel, namen, farbe=None):
@@ -74,20 +65,6 @@ def sperre(nummer, tmp):
     auf = 4.9  # Foto oeffnet sich
     ende = 8.4
 
-    def karte_(wer, satz):
-        e = Image.new("RGBA", (1000, 170))
-        d = ImageDraw.Draw(e)
-        d.rounded_rectangle([0, 0, 999, 169], 46, fill=(240, 240, 244, 232))
-        d.rounded_rectangle([28, 38, 122, 132], 22, fill=(52, 199, 89))
-        d.ellipse([46, 60, 104, 106], fill=(255, 255, 255))
-        d.polygon([(54, 96), (52, 118), (74, 104)], fill=(255, 255, 255))
-        U.schreibe(e, 148, 58, wer, U.f(40, "SemiBold"), (18, 18, 20))
-        d.text((968, 58), "jetzt", font=U.f(32), fill=(100, 100, 108), anchor="rm")
-        U.schreibe(e, 148, 114, satz, U.f(40), (30, 30, 34))
-        return e
-
-    karten = [karte_(*x) for x in reihe]
-
     def bild(t):
         if t >= ende:
             return schluss_bild(bild_, f"{strasse}, {stadt}", t - ende, (18, 20, 28))
@@ -98,18 +75,17 @@ def sperre(nummer, tmp):
             etikett(b, "Unsere Straße. Als Poster." if nummer % 2 else "Genau UNSERE Straße 🥹", 230, 58, t - auf - .3)
             return b
         d = ImageDraw.Draw(b)
-        U.statusleiste(b, dict(schrift=(255, 255, 255)), "")
-        d.text((B / 2, 300), "Freitag, 1. Januar", font=U.f(46, "Medium"), fill=(235, 235, 240), anchor="mm")
-        d.text((B / 2, 440), "3:12" if "3:12" in hook else "23:07", font=U.f(220, "Bold"), fill=(255, 255, 255),
+        I.statusleiste(b, "")
+        d.text((B / 2, 235), "Freitag, 1. Januar", font=U.f(50, "SemiBold"), fill=(235, 235, 240), anchor="mm")
+        d.text((B / 2, 400), "3:12" if "3:12" in hook else "23:07", font=U.f(250, "SemiBold"), fill=(255, 255, 255),
                anchor="mm")
         da = [i for i, z in enumerate(zeiten) if t >= z]
-        for platz, i in enumerate(reversed(da)):  # neueste oben
+        for platz, i in enumerate(reversed(da)):  # neueste oben, aeltere rutschen weich nach unten
             alt = t - zeiten[i]
-            k = S.weich(alt / .2)
-            ruckeln = math.sin(alt * 70) * 14 * max(0, 1 - alt / .35) if platz == 0 else 0
-            vor = S.weich((t - zeiten[da[-1]]) / .2) if platz else 1
-            y = 900 + (platz - 1 + vor) * 190 if platz else 900 - (1 - k) * 60
-            b.paste(karten[i], (int(40 + ruckeln), int(y)), karten[i])
+            vor = S.weich((t - zeiten[da[-1]]) / .25)
+            y = 960 + (platz - 1 + vor) * 174 if platz else 960 - (1 - S.weich(alt / .25)) * 70
+            I.mitteilung(b, int(y), *reihe[i])
+        I.unten_sperre(b)
         etikett(b, hook, 620, 62, t + .3)
         return b
 
@@ -151,7 +127,7 @@ def suche(nummer, tmp):
             etikett(b, "Gefunden. Eure eigene Straße 😍", 240, 52, t - tipp_ - .3)
             return b
         d = ImageDraw.Draw(b)
-        U.statusleiste(b, s, "23:41")
+        I.statusleiste(b, "23:41", s["schrift"])
         d.rounded_rectangle([40, 120, 1040, 240], 60, fill=s["feld"] if dunkel else (240, 241, 243))
         d.ellipse([80, 154, 122, 196], outline=s["leise"], width=6)
         d.line([(117, 191), (136, 212)], fill=s["leise"], width=7)
@@ -169,8 +145,7 @@ def suche(nummer, tmp):
                     d.ellipse([70, y - 18, 106, y + 18], outline=s["leise"], width=5)
                     d.text((150, y), v, font=U.f(44, "Medium"), fill=s["schrift"], anchor="lm")
             taste = sicht[-1:] if n < len(frage) else ""
-            U.tastatur(b, s, "gruen", "", taste)
-            d.rectangle([0, U.FELD - 10, B, U.TASTEN - 2], fill=grund)
+            I.tastatur(b, 1230, taste)
             etikett(b, "Ich so um 23:41 Uhr,\nkurz vorm Geburtstag 🥲", 820, 68, t + .3)
         else:
             d.text((56, 320), "Ungefähr 4 Ergebnisse", font=U.f(34), fill=s["leise"], anchor="lm")
@@ -276,12 +251,13 @@ def notiz(nummer, tmp):
             etikett(b, "Endlich abgehakt ✔", 240, 58, t - zeig - .3)
             return b
         d = ImageDraw.Draw(b)
-        U.statusleiste(b, s, "18:02")
+        I.statusleiste(b, "18:02", (0, 0, 0))
         gelb = (226, 160, 0)
         d.line([(60, 150), (36, 174), (60, 198)], fill=gelb, width=7)
         d.text((82, 174), "Notizen", font=U.f(44), fill=gelb, anchor="lm")
         d.text((1020, 174), "Fertig", font=U.f(44, "SemiBold"), fill=gelb, anchor="rm")
-        U.schreibe(b, 56, 320, kopf, U.f(66 if len(kopf) < 24 else 52, "Bold"), (20, 20, 22))
+        d.text((B / 2, 250), "1. Januar 2027 um 18:02", font=U.f(34), fill=(140, 140, 146), anchor="mm")
+        U.schreibe(b, 56, 340, kopf, U.f(66 if len(kopf) < 24 else 52, "Bold"), (20, 20, 22))
         for i, z in enumerate(liste):
             if t < zeiten[i]:
                 continue
@@ -299,8 +275,7 @@ def notiz(nummer, tmp):
             y = 450 + len(liste) * 105
             d.ellipse([60, y - 24, 108, y + 24], fill=gelb)
             U.schreibe(b, 136, y, letzte[:n], U.f(52, "SemiBold"), (20, 20, 22))
-        U.tastatur(b, s, "gruen", "", letzte[n - 1:n] if start <= t and n < len(letzte) else "")
-        d.rectangle([0, U.FELD - 10, B, U.TASTEN - 2], fill=(255, 253, 247))
+        I.tastatur(b, 1230, letzte[n - 1:n] if start <= t and n < len(letzte) else "")
         etikett(b, "Wenn man ALLES\nschon verschenkt hat 🙄" if t < start else "Moment mal …", 960, 68, t + .3 if t < start else t - start)
         return b
 
@@ -326,12 +301,6 @@ def anruf(nummer, tmp):
                                     .crop((540, 300, 1620, 2220)).filter(ImageFilter.GaussianBlur(40))).enhance(.35)
     ab, zeig, ende = 2.0, 6.2, 8.5
 
-    def knopf(d, x, y, farbe, r, text, auf=False):
-        d.ellipse([x - r, y - r, x + r, y + r], fill=farbe)
-        w = (255, 255, 255)
-        d.arc([x - 44, y - (26 if auf else 2), x + 44, y + (62 if auf else 86)], 215, 325, fill=w, width=22)
-        d.text((x, y + r + 45), text, font=U.f(36), fill=w, anchor="mm")
-
     def bild(t):
         if t >= ende:
             return schluss_bild(bild_, f"{strasse}, {stadt}", t - ende, (18, 20, 28))
@@ -342,28 +311,26 @@ def anruf(nummer, tmp):
             etikett(b, "Deswegen 👇\nEure Straße als Poster", 200, 56, t - zeig - .2)
             return b
         d = ImageDraw.Draw(b)
-        U.statusleiste(b, dict(schrift=(255, 255, 255)), "19:46")
-        ruckeln = math.sin(t * 60) * 10 if t < ab and (t % .8) < .5 else 0
-        d.ellipse([400 + ruckeln, 250, 680 + ruckeln, 530], fill=(142, 142, 150))
-        d.text((540 + ruckeln, 388), wer[0], font=U.f(130, "SemiBold"), fill=(255, 255, 255), anchor="mm")
-        U.schreibe(b, (B - U.laenge(wer, U.f(76, "SemiBold"))) / 2, 620, wer, U.f(76, "SemiBold"), (255, 255, 255))
+        I.statusleiste(b, "19:46")
+        oben = "Mobil" if t < ab else f"00:{int(t - ab) + 1:02d}"
+        d.text((B / 2, 230), oben, font=U.f(44), fill=(190, 190, 196), anchor="mm")
+        U.schreibe(b, (B - U.laenge(wer, U.f(88, "SemiBold"))) / 2, 322, wer, U.f(88, "SemiBold"), (255, 255, 255))
         if t < ab:
-            d.text((540, 700), "Mobil …", font=U.f(40), fill=(200, 200, 206), anchor="mm")
-            for r in range(3):  # Klingelwellen
-                v = (t * 1.6 + r / 3) % 1
-                d.ellipse([540 - 145 - v * 60, 390 - 145 - v * 60, 540 + 145 + v * 60, 390 + 145 + v * 60],
-                          outline=tuple(int(150 * (1 - v)) + 40 for _ in range(3)), width=4)
-            knopf(d, 240, 1580, (255, 59, 48), 100, "Ablehnen")
-            knopf(d, 840, 1580, (52, 199, 89), int(100 + 10 * math.sin(t * 12)), "Annehmen", auf=True)
+            for x, name, text in ((225, "alarm", "Erinnern"), (855, "message", "Nachricht")):
+                I.setze(b, name, x, 1440, 62)
+                ImageDraw.Draw(b).text((x, 1500), text, font=U.f(33), fill=(255, 255, 255), anchor="mm")
+            puls = 1 + .04 * math.sin(t * 11)
+            I.rundknopf(b, 225, 1670, 90, "call_end", "Ablehnen", (255, 59, 48))
+            I.rundknopf(b, 855, 1670, int(90 * puls), "call", "Annehmen", (48, 209, 88))
         else:
-            d.text((540, 700), f"00:{int(t - ab) + 1:02d}", font=U.f(44), fill=(220, 220, 226), anchor="mm")
-            for i in range(28):  # Stimme
-                h = 14 + 80 * abs(math.sin(t * 9 + i * .7) * math.sin(t * 3.1 + i))
-                d.rounded_rectangle([162 + i * 27, 830 - h / 2, 176 + i * 27, 830 + h / 2], 7, fill=(235, 235, 240))
+            for x, y, name, text, farbe in ((225, 1390, "volume", "Lautsprecher", None), (540, 1390, "video", "FaceTime", None),
+                                            (855, 1390, "mic", "Stumm", None), (225, 1680, "add", "Hinzufügen", None),
+                                            (540, 1680, "call_end", "Beenden", (255, 59, 48)),
+                                            (855, 1680, "dialpad", "Ziffernblock", None)):
+                I.rundknopf(b, x, y, 92, name, text, farbe)
             i = min(len(saetze) - 1, int((t - ab) / 1.4))
-            etikett(b, f"„{saetze[i]}“", 960, 62, t - ab - i * 1.4)
-            knopf(d, 540, 1580, (255, 59, 48), 100, "Beenden")
-        etikett(b, hook, 1190, 60, t + .3)
+            etikett(b, f"„{saetze[i]}“", 640, 60, t - ab - i * 1.4)
+        etikett(b, hook, 960, 64, t + .3)
         return b
 
     bild.ohne_zeile_bis = ende
