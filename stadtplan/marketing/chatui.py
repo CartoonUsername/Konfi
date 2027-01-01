@@ -82,7 +82,8 @@ def kopf(b, s, stil, wer, tippt, farbe_rund):
     d.rectangle([0, 0, B, OBEN - 2], fill=s["kopf"])
     c, y = s["schrift"], 255
     pfeil = s["akzent"] if stil.startswith("gruen") else c
-    d.line([(62, y - 24), (38, y), (62, y + 24)], fill=pfeil, width=7, joint="curve")
+    import ios
+    ios.setze(b, "zurueck", 52, y, 76, pfeil)
     d.ellipse([95, y - 52, 199, y + 52], fill=farbe_rund)
     d.text((147, y), wer[0], font=f(50, "SemiBold"), fill=(255, 255, 255), anchor="mm")
     unter = {"gruen": "schreibt …" if tippt else "online", "insta": "schreibt …" if tippt else "Aktiv jetzt",
@@ -91,10 +92,8 @@ def kopf(b, s, stil, wer, tippt, farbe_rund):
     if unter:
         d.text((228, y + 30), unter, font=f(30), fill=s["leise"], anchor="lm")
     # Anruf und Video
-    d.rounded_rectangle([850, y - 22, 908, y + 22], 9, outline=pfeil, width=5)
-    d.polygon([(912, y - 6), (938, y - 22), (938, y + 22), (912, y + 6)], outline=pfeil, width=5)
-    import ios
-    ios.setze(b, "call", 1002, y, 62, pfeil)
+    ios.setze(b, "videorand", 880, y, 80, pfeil)
+    ios.setze(b, "telefonrand", 1000, y, 66, pfeil)
     statusleiste(b, s, "21:14")
     d.line([(0, OBEN - 2), (B, OBEN - 2)], fill=tuple((a + b_) // 2 for a, b_ in zip(s["kopf"], s["leise"])), width=1)
 
@@ -103,21 +102,20 @@ def tastatur(b, s, stil, getippt, gedrueckt):
     d = ImageDraw.Draw(b)
     d.rectangle([0, FELD - 10, B, H], fill=s["kopf"])
     c, y = s["schrift"], FELD + 55
+    import ios
     links, rechts = 110, 900
+    weiss = (255, 255, 255)
     if stil == "snap":
         d.ellipse([28, y - 42, 112, y + 42], fill=s["feld"])
-        d.rounded_rectangle([46, y - 18, 94, y + 22], 9, outline=c, width=5)
-        d.ellipse([60, y - 8, 80, y + 12], outline=c, width=4)
+        ios.setze(b, "kamera", 70, y, 58, c)
         links = 135
     elif stil == "insta":
         d.rounded_rectangle([28, y - 52, 1052, y + 52], 52, fill=s["feld"])
         d.ellipse([42, y - 40, 122, y + 40], fill=s["akzent"])
-        d.rounded_rectangle([60, y - 17, 104, y + 19], 9, outline=(255, 255, 255), width=5)
-        d.ellipse([73, y - 8, 91, y + 10], outline=(255, 255, 255), width=4)
+        ios.setze(b, "kamera", 82, y, 54, weiss)
         links = 140
     else:
-        d.line([(34, y), (78, y)], fill=s["akzent"], width=6)
-        d.line([(56, y - 22), (56, y + 22)], fill=s["akzent"], width=6)
+        ios.setze(b, "plus", 56, y, 76, s["akzent"])
     if stil != "insta":
         d.rounded_rectangle([links, y - 46, rechts, y + 46], 46, fill=s["feld"])
     font = f(42)
@@ -132,15 +130,12 @@ def tastatur(b, s, stil, getippt, gedrueckt):
             d.text((1015, y), "Senden", font=f(40, "SemiBold"), fill=s["akzent"], anchor="rm")
         else:
             d.ellipse([948, y - 42, 1032, y + 42], fill=s["akzent"])
-            d.polygon([(970, y + 4), (990, y - 24), (1010, y + 4), (996, y + 4), (996, y + 22), (984, y + 22),
-                       (984, y + 4)], fill=(255, 255, 255))
+            ios.setze(b, "senden", 990, y, 66, weiss)
     else:
         d.text((links + 34, y), {"insta": "Nachricht …", "snap": "Chat senden"}.get(stil, "Nachricht"),
                font=font, fill=s["leise"], anchor="lm")
         if stil != "insta":
-            d.rounded_rectangle([974, y - 28, 1002, y + 8], 14, outline=s["akzent"], width=5)
-            d.arc([962, y - 22, 1014, y + 26], 0, 180, fill=s["akzent"], width=5)
-            d.line([(988, y + 26), (988, y + 38)], fill=s["akzent"], width=5)
+            ios.setze(b, "diktat", 990, y, 72, s["akzent"])
     import ios
     ios.tastatur(b, TASTEN, gedrueckt)
 
@@ -196,6 +191,8 @@ def blase(s, stil, ich, text, uhr):
         x = 10 + breit - (78 if ich else 24)
         d.text((x, h - 24), uhr, font=f(26), fill=s["leise"], anchor="rm")
         if ich:
+            import ios
             for v in (0, 14):
-                d.line([(x + 16 + v, h - 24), (x + 24 + v, h - 15), (x + 44 + v, h - 36)], fill=s["akzent"], width=4)
+                h_ = ios.symbol("haken", 40, s["akzent"])
+                e.paste(h_, (int(x + 10 + v), h - 45), h_)
     return e

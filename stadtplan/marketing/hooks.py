@@ -129,8 +129,7 @@ def suche(nummer, tmp):
         d = ImageDraw.Draw(b)
         I.statusleiste(b, "23:41", s["schrift"])
         d.rounded_rectangle([40, 120, 1040, 240], 60, fill=s["feld"] if dunkel else (240, 241, 243))
-        d.ellipse([80, 154, 122, 196], outline=s["leise"], width=6)
-        d.line([(117, 191), (136, 212)], fill=s["leise"], width=7)
+        I.setze(b, "lupe", 104, 181, 62, s["leise"])
         n = max(schon, min(len(frage), schon + int((t - .05) / schritt)))
         sicht = frage[:n]
         while U.laenge(sicht, U.f(44)) > 840:
@@ -253,7 +252,9 @@ def notiz(nummer, tmp):
         d = ImageDraw.Draw(b)
         I.statusleiste(b, "18:02", (0, 0, 0))
         gelb = (226, 160, 0)
-        d.line([(60, 150), (36, 174), (60, 198)], fill=gelb, width=7)
+        I.setze(b, "zurueck", 50, 174, 72, gelb)
+        I.setze(b, "teilen", 770, 170, 68, gelb)
+        I.setze(b, "mehr", 870, 174, 66, gelb)
         d.text((82, 174), "Notizen", font=U.f(44), fill=gelb, anchor="lm")
         d.text((1020, 174), "Fertig", font=U.f(44, "SemiBold"), fill=gelb, anchor="rm")
         d.text((B / 2, 250), "1. Januar 2027 um 18:02", font=U.f(34), fill=(140, 140, 146), anchor="mm")

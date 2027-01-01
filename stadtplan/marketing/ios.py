@@ -103,9 +103,8 @@ def app_nachrichten(gr=94):
         v = y / g
         e.putpixel((0, y), (int(95 - 83 * v), int(247 - 60 * v), int(119 - 85 * v)))
     e = e.resize((g, g)).convert("RGBA")
-    d = ImageDraw.Draw(e)
-    d.ellipse([g * .18, g * .21, g * .82, g * .72], fill=WEISS)
-    d.polygon([(g * .27, g * .62), (g * .22, g * .80), (g * .43, g * .70)], fill=WEISS)
+    z = symbol("nachricht", int(g * .80))
+    e.paste(z, (int(g * .10), int(g * .11)), z)
     maske = Image.new("L", (g, g))
     ImageDraw.Draw(maske).rounded_rectangle([0, 0, g - 1, g - 1], g * .23, fill=255)
     e.putalpha(maske)
@@ -138,7 +137,7 @@ def rundknopf(b, x, y, r, name, text, farbe=None, symbol_farbe=WEISS):
         b.paste(k, (int(x - r), int(y - r)), k)
     else:
         glas(b, [x - r, y - r, x + r, y + r], int(r), WEISS, .16)
-    setze(b, name, x, y, int(r * 1.05), symbol_farbe)
+    setze(b, name, x, y, int(r * 1.12), symbol_farbe)
     if text:
         ImageDraw.Draw(b).text((x, y + r + 38), text, font=U.f(33), fill=WEISS, anchor="mm")
 
@@ -165,18 +164,14 @@ def tastatur(b, oben, getippt_zeichen=""):
             d.text((x + breit / 2, y + reihe * 134 + 48), z, font=U.f(56), fill=schwarz, anchor="mm")
     yy = y + 268
     taste(8, yy, 132, hell=False)  # Umschalten
-    d.line([(70, yy + 28), (43, yy + 56), (57, yy + 56), (57, yy + 75), (83, yy + 75), (83, yy + 56),
-            (97, yy + 56), (70, yy + 28)], fill=schwarz, width=5, joint="curve")
-    taste(940, yy, 1072, hell=False)  # Loeschen
-    d.line([(964, yy + 52), (988, yy + 30), (1046, yy + 30), (1046, yy + 74), (988, yy + 74), (964, yy + 52)],
-           fill=schwarz, width=5, joint="curve")
-    d.line([(1000, yy + 40), (1024, yy + 64)], fill=schwarz, width=5)
-    d.line([(1024, yy + 40), (1000, yy + 64)], fill=schwarz, width=5)
+    setze(b, "umschalt", 70, yy + 52, 76, schwarz)
+    taste(940, yy, 1072, hell=False)
+    setze(b, "loeschen", 1006, yy + 52, 78, schwarz)
     yy = y + 402
     taste(8, yy, 140, hell=False)
     d.text((74, yy + 51), "123", font=U.f(43), fill=schwarz, anchor="mm")
     taste(155, yy, 270, hell=False)
-    setze(b, "emoji", 212, yy + 52, 58, schwarz)
+    setze(b, "emoji", 212, yy + 52, 64, schwarz)
     taste(285, yy, 812, aktiv=an == " ")
     d.text((548, yy + 51), "Leerzeichen", font=U.f(41), fill=schwarz, anchor="mm")
     taste(827, yy, 1072, hell=False)
