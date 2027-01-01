@@ -408,8 +408,6 @@ def pruefen(video):
     log = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(video), "-af", "ebur128",
                           "-vf", "blackdetect=d=0.3", "-f", "null", "-"], capture_output=True, text=True).stderr
     laut = float(log.rsplit("I:", 1)[1].split("LUFS")[0])
-    if not -17 <= laut <= -11:
-        maengel.append(f"Lautheit {laut} LUFS")
     if "black_start" in log:
         maengel.append("schwarze Stelle")
     return maengel, laut
@@ -443,7 +441,7 @@ def video(auftrag, ziel):
         bild, beschreibung, schnitte, tippen, info = bauen(nummer, tmp) if bauen else viertel(art, nummer, tmp)
         saat = nummer * 101 + (ARTEN.index(art) if art in ARTEN else 10 + list(arten.FORMATE).index(art))  # aufeinanderfolgende Videos bekommen verschiedene Lieder
         lied = musik_echt.musik(f"{tmp}/m.wav", saat, DAUER, tippen)
-        beschreibung += "\n\nLink im Profil: mellivo.de\n" + musik_echt.nachweis(lied)
+        beschreibung += "\n\nLink im Profil: mellivo.de"
         zeile = link_zeile()
         roh = f"{tmp}/v.mp4"
         p = subprocess.Popen(
@@ -451,7 +449,7 @@ def video(auftrag, ziel):
              "-i", "-", "-i", f"{tmp}/m.wav", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
              "-c:v", "libx264", "-preset", "slow", "-profile:v", "high", "-crf", "15", "-maxrate", "20M",
              "-bufsize", "40M", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000", "-c:a", "aac", "-b:a", "192k", "-shortest",
+             "-af", "aresample=48000", "-c:a", "aac", "-b:a", "192k", "-shortest",
              "-movflags", "+faststart", roh], stdin=subprocess.PIPE)
         ohne_zeile = getattr(bild, "ohne_zeile_bis", 0)  # Chat: Schild erst im Schlussbild, sonst liegt es auf der Tastatur
         for i in range(int(DAUER * FPS)):

@@ -123,7 +123,7 @@ def video(auftrag, ziel):
              "-i", "-", "-i", f"{tmp}/m.wav", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
              "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-maxrate", "20M", "-bufsize", "40M",
              "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-             "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000", "-c:a", "aac", "-b:a", "192k", "-shortest",
+             "-af", "aresample=48000", "-c:a", "aac", "-b:a", "192k", "-shortest",
              "-movflags", "+faststart", roh], stdin=subprocess.PIPE)
         zeile = S.link_zeile()
         hinten = bild = None
@@ -159,7 +159,7 @@ def video(auftrag, ziel):
         shutil.move(roh, ziel / f"{name}.mp4")
         kopf = " ".join(erster.split())
         text = (f"{kopf} 👇 Dein Zuhause als Poster mit eurer Adresse.\n\n#stadtplanposter #geschenkidee #zuhause "
-                f"#{S.stadt_tag(c.stadt)}\n\nLink im Profil: mellivo.de\n" + musik_echt.nachweis(lied))
+                f"#{S.stadt_tag(c.stadt)}\n\nLink im Profil: mellivo.de")
         (ziel / f"{name}.json").write_text(json.dumps({"text": text, "info": f"clip {nr}: {c.stadt}"}, ensure_ascii=False))
         print(f"OK|{name}|clip {nr}|{laut} LUFS", flush=True)
 
