@@ -56,6 +56,13 @@ def _einstieg(ton, laenge):
     return int(a + np.argmax(anstieg[a:b])) * block  # auf einem Schlag einsetzen
 
 
+def _geraeusch(name):
+    """Echte Handy-Geraeusche aus ui/ (siehe ui/QUELLEN.txt), auf volle Lautstaerke gebracht."""
+    with wave.open(str(Path(__file__).with_name("ui") / f"{name}.wav")) as w:
+        a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64)
+    return a / (np.abs(a).max() or 1)
+
+
 def musik(pfad, saat, dauer, tippen=()):
     for k in range(5):  # ein Lied, das gerade nicht laedt, wird uebersprungen
         name = titel(saat + k * 37)
@@ -71,15 +78,23 @@ def musik(pfad, saat, dauer, tippen=()):
     ton = np.pad(ton, (0, n - len(ton)))
     ton *= .9 / (np.abs(ton).max() or 1)
     x = np.arange(n) / SR
-    if tippen:  # Musik leiser, solange getippt wird
-        ton *= 1 - .7 * np.clip((x - .9) / .15, 0, 1) * np.clip((2.4 - x) / .15, 0, 1)
+    anschlaege = [s for s in tippen if not isinstance(s, tuple)]
+    brummen = [s[1] for s in tippen if isinstance(s, tuple)]
+    if tippen:  # Musik leiser, solange getippt wird oder das Handy brummt
+        leise = np.ones(n)
+        for s, vorher, nachher in [(s, .15, .35) for s in anschlaege] + [(s, .05, .8) for s in brummen]:
+            bereich = (x > s - vorher) & (x < s + nachher)
+            leise[bereich] = .3
+        glatt = int(SR * .12)
+        ton *= np.convolve(np.pad(leise, glatt, "edge"), np.ones(glatt) / glatt, "same")[glatt:-glatt]
         z = np.random.default_rng(saat)
-        kurz = np.arange(int(SR * .05)) / SR
-        for s, stark in [(s, .5) for s in tippen] + [(2.23, .7)]:
-            anschlag = np.convolve(z.uniform(-1, 1, len(kurz)), np.ones(4) / 4, "same") * np.exp(-kurz * 190)
-            koerper = np.sin(2 * np.pi * z.uniform(170, 260) * kurz) * np.exp(-kurz * 110)
-            i = int(s * SR)
-            ton[i:i + len(kurz)] += (anschlag * 1.5 + koerper * .8)[:n - i] * stark
+        tasten = [_geraeusch(f"taste{k}") for k in range(1, 8)]
+        for zeiten, toene, stark in ((anschlaege, tasten, .8), (brummen, [_geraeusch("vibration")], .7)):
+            for s in zeiten:
+                t = toene[z.integers(len(toene))]
+                i = int(s * SR)
+                if 0 <= i < n:
+                    ton[i:i + len(t)] += t[:n - i] * stark * z.uniform(.85, 1)
     ton *= np.minimum(1, x * 100) * np.minimum(1, (dauer - x) / .5)
     with wave.open(pfad, "wb") as w:
         w.setnchannels(1)

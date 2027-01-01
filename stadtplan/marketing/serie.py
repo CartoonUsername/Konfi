@@ -244,7 +244,7 @@ def zuhause(nummer, tmp):
         fl.flush()
         return Image.frombuffer("RGBA", (B, H), bytes(fl.get_data()), "raw", "BGRA", 0, 1).convert("RGB")
 
-    tippen = [1.15 + (i + 1) * .9 / len(strasse) for i in range(len(strasse))]
+    tippen = [1.15 + (i + 1) * .9 / len(strasse) for i in range(len(strasse))] + [2.23]  # plus Bestaetigen
 
     def bild(t):
         if t < 1.0:  # sofort Bewegung: schneller Zoom ueber die Karte, Schlagzeile ab dem ersten Bild

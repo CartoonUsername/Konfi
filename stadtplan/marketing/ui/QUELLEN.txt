@@ -1,2 +1,3 @@
 Icons: Google Material Icons (Apache 2.0)
 Schrift: TikTok Sans (SIL OFL 1.1)
+Tastatur (iPhone) und Vibration: Joseph SARDIN - BigSoundBank.com (frei nutzbar, auch gewerblich)

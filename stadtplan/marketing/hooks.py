@@ -91,7 +91,7 @@ def sperre(nummer, tmp):
 
     bild.ohne_zeile_bis = ende
     beschreibung = f"{text} Poster mit eurer Straße: mellivo.de\n\n#stadtplanposter #storytime {tags}"
-    return bild, beschreibung, zeiten[1:] + [auf, ende], (), f"sperre {reihe[0][0]}: {strasse}, {stadt}"
+    return bild, beschreibung, zeiten[1:] + [auf, ende], [("brr", z) for z in zeiten], f"sperre {reihe[0][0]}: {strasse}, {stadt}"
 
 
 # ---------------------------------------------------------------- Suche
@@ -239,7 +239,7 @@ def notiz(nummer, tmp):
     strich = [2.5 + i * .35 for i in range(len(liste))]
     start, zeig, ende = 4.1, 6.0, 8.4
     schritt = 1.5 / len(letzte)
-    tippen = zeiten + [start + i * schritt for i in range(len(letzte))]
+    tippen = [start + (i + 1) * schritt for i in range(len(letzte))]
 
     def bild(t):
         if t >= ende:
@@ -335,7 +335,7 @@ def anruf(nummer, tmp):
 
     bild.ohne_zeile_bis = ende
     beschreibung = f"Wen würdest du damit zum Anrufen bringen? 👇 Eure Straße als Poster: mellivo.de\n\n#stadtplanposter #storytime {tags}"
-    klingeln = [i * .8 + k * .1 for i in range(3) for k in range(5) if i * .8 + k * .1 < ab]
+    klingeln = [("brr", .02), ("brr", 1.05)]  # Handy vibriert beim Klingeln
     return bild, beschreibung, [ab, ab + 1.4, ab + 2.8, zeig, ende], klingeln, f"anruf {wer}: {strasse}, {stadt}"
 
 
