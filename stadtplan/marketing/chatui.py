@@ -8,7 +8,7 @@ B, H = 1080, 1920
 OBEN, UNTEN = 340, 1215          # sichtbarer Verlauf
 FELD = 1225                      # Eingabezeile
 TASTEN = 1360                    # Tastatur
-EMOJI = "😬😢🎉🥹😳🥺❤😂🤫📷🥲😍✋📸👀🙄✔"
+EMOJI = "😬😢🎉🥹😳🥺❤😂🤫📷🥲😍✋📸👀🙄✔👇"
 
 
 @functools.lru_cache(None)

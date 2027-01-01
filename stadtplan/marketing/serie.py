@@ -415,7 +415,7 @@ def pruefen(video):
     return maengel, laut
 
 
-ARTEN = ["zuhause", "viertel", "schrift", "quiz", "chat", "wahl", "liste", "leben", "wand", "duell", "sperre", "suche", "stopp", "notiz"]
+ARTEN = ["zuhause", "viertel", "schrift", "quiz", "chat", "wahl", "liste", "leben", "wand", "duell", "sperre", "suche", "stopp", "notiz", "anruf", "rang"]
 
 
 def link_zeile():

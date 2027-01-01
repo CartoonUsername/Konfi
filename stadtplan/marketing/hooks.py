@@ -310,4 +310,130 @@ def notiz(nummer, tmp):
     return bild, beschreibung, [strich[0], start, zeig, ende], tippen, f"notiz: {kopf}"
 
 
-FORMATE = {"sperre": sperre, "suche": suche, "stopp": stopp, "notiz": notiz}
+# ---------------------------------------------------------------- Eingehender Anruf
+ANRUF = [
+    ("Mama ❤", "Wenn Mama nach dem\nAuspacken anruft 🥹", ["Wo hast du DAS her?", "Das ist ja unsere Straße …", "Ich häng das sofort auf."], "Damals", "Für Mama", "#mama #geschenkfürmama"),
+    ("Papa", "Papa ruft NIE an.\nBis heute 😳", ["Sag mal …", "woher weißt du die Adresse noch?", "Na gut. Schönes Ding."], "Daheim", "Für Papa", "#papa #geschenkfürpapa"),
+    ("Oma", "Oma nach dem\nGeschenk 😂❤", ["KIND?", "DA HAB ICH GEWOHNT!", "KOMMST DU SONNTAG?"], "Bei Oma", "Für Oma", "#oma #familie"),
+    ("Schatz ❤", "2 Minuten nachdem\ner es ausgepackt hat 🥺", ["Du hast dir das gemerkt?", "Genau da war's.", "Komm heim."], "Unser Anfang", "Für uns", "#paare #jahrestag"),
+]
+
+
+def anruf(nummer, tmp):
+    wer, hook, saetze, titel, namen, tags = ANRUF[nummer % len(ANRUF)]
+    bild_, stadt, strasse = eigenes(nummer + 461, tmp, titel, namen)
+    grund = ImageEnhance.Brightness(bild_.resize((B * 2, round(B * 2 * bild_.height / bild_.width)))
+                                    .crop((540, 300, 1620, 2220)).filter(ImageFilter.GaussianBlur(40))).enhance(.35)
+    ab, zeig, ende = 2.0, 6.2, 8.5
+
+    def knopf(d, x, y, farbe, r, text, auf=False):
+        d.ellipse([x - r, y - r, x + r, y + r], fill=farbe)
+        w = (255, 255, 255)
+        d.arc([x - 44, y - (26 if auf else 2), x + 44, y + (62 if auf else 86)], 215, 325, fill=w, width=22)
+        d.text((x, y + r + 45), text, font=U.f(36), fill=w, anchor="mm")
+
+    def bild(t):
+        if t >= ende:
+            return schluss_bild(bild_, f"{strasse}, {stadt}", t - ende, (18, 20, 28))
+        b = grund.copy()
+        if t >= zeig:
+            k = S.weich((t - zeig) / .4)
+            S.karte(b, bild_, int(300 + 470 * k + 12 * (t - zeig)), B / 2, 1020)
+            etikett(b, "Deswegen 👇\nEure Straße als Poster", 200, 56, t - zeig - .2)
+            return b
+        d = ImageDraw.Draw(b)
+        U.statusleiste(b, dict(schrift=(255, 255, 255)), "19:46")
+        ruckeln = math.sin(t * 60) * 10 if t < ab and (t % .8) < .5 else 0
+        d.ellipse([400 + ruckeln, 250, 680 + ruckeln, 530], fill=(142, 142, 150))
+        d.text((540 + ruckeln, 388), wer[0], font=U.f(130, "SemiBold"), fill=(255, 255, 255), anchor="mm")
+        U.schreibe(b, (B - U.laenge(wer, U.f(76, "SemiBold"))) / 2, 620, wer, U.f(76, "SemiBold"), (255, 255, 255))
+        if t < ab:
+            d.text((540, 700), "Mobil …", font=U.f(40), fill=(200, 200, 206), anchor="mm")
+            for r in range(3):  # Klingelwellen
+                v = (t * 1.6 + r / 3) % 1
+                d.ellipse([540 - 145 - v * 60, 390 - 145 - v * 60, 540 + 145 + v * 60, 390 + 145 + v * 60],
+                          outline=tuple(int(150 * (1 - v)) + 40 for _ in range(3)), width=4)
+            knopf(d, 240, 1580, (255, 59, 48), 100, "Ablehnen")
+            knopf(d, 840, 1580, (52, 199, 89), int(100 + 10 * math.sin(t * 12)), "Annehmen", auf=True)
+        else:
+            d.text((540, 700), f"00:{int(t - ab) + 1:02d}", font=U.f(44), fill=(220, 220, 226), anchor="mm")
+            for i in range(28):  # Stimme
+                h = 14 + 80 * abs(math.sin(t * 9 + i * .7) * math.sin(t * 3.1 + i))
+                d.rounded_rectangle([162 + i * 27, 830 - h / 2, 176 + i * 27, 830 + h / 2], 7, fill=(235, 235, 240))
+            i = min(len(saetze) - 1, int((t - ab) / 1.4))
+            etikett(b, f"„{saetze[i]}“", 960, 62, t - ab - i * 1.4)
+            knopf(d, 540, 1580, (255, 59, 48), 100, "Beenden")
+        etikett(b, hook, 1190, 60, t + .3)
+        return b
+
+    bild.ohne_zeile_bis = ende
+    beschreibung = f"Wen würdest du damit zum Anrufen bringen? 👇 Eure Straße als Poster: mellivo.de\n\n#stadtplanposter #storytime {tags}"
+    klingeln = [i * .8 + k * .1 for i in range(3) for k in range(5) if i * .8 + k * .1 < ab]
+    return bild, beschreibung, [ab, ab + 1.4, ab + 2.8, zeig, ende], klingeln, f"anruf {wer}: {strasse}, {stadt}"
+
+
+# ---------------------------------------------------------------- Rangliste
+RANG = [
+    ("Geschenke für Mama\nehrlich bewertet", [("Duftkerze", 3), ("Blumen", 2), ("Gutschein", 3), ("Parfüm", 1), ("Fotobuch", 1)], "Zuhause", "Für Mama"),
+    ("Einzugsgeschenke\nehrlich bewertet", [("Brot & Salz", 2), ("Pflanze", 1), ("Deko-Schild", 3), ("Gutschein", 2), ("Sekt", 1)], "Angekommen", "Für euch"),
+    ("Jahrestagsgeschenke\nehrlich bewertet", [("Teddybär", 3), ("Rosen", 1), ("Kette", 1), ("Pralinen", 2), ("Socken", 3)], "Unser Anfang", "Für dich"),
+    ("Abschiedsgeschenke\nehrlich bewertet", [("Tasse", 3), ("Blumenstrauß", 2), ("Gutschein", 2), ("Fotocollage", 1), ("Kugelschreiber", 3)], "Unsere Stadt", "Von uns allen"),
+]
+STUFEN = [("TOP", (255, 111, 97)), ("GUT", (255, 176, 66)), ("OKAY", (255, 224, 102)), ("NEIN", (150, 214, 130))]
+
+
+def rang(nummer, tmp):
+    hook, dinge, titel, namen = RANG[nummer % len(RANG)]
+    bild_, stadt, strasse = eigenes(nummer + 501, tmp, titel, namen)
+    mini = bild_.resize((128, round(128 * bild_.height / bild_.width)), Image.LANCZOS)
+    zeiten = [-.2] + [.6 + i * .8 for i in range(len(dinge) - 1)]
+    sieger, zeig, ende = 4.8, 6.6, 8.5
+    zeile_h = 230
+
+    def bild(t):
+        if t >= ende:
+            return schluss_bild(bild_, f"{strasse}, {stadt}", t - ende, (18, 20, 28))
+        b = Image.new("RGB", (B, H), (24, 24, 28))
+        if t >= zeig:
+            k = S.weich((t - zeig) / .4)
+            S.karte(b, bild_, int(300 + 470 * k + 12 * (t - zeig)), B / 2, 1020)
+            etikett(b, "Was wäre bei dir TOP?\nSchreib's drunter 👇", 200, 56, t - zeig - .2)
+            return b
+        d = ImageDraw.Draw(b)
+        for i, (name, farbe) in enumerate(STUFEN):
+            y = 520 + i * (zeile_h + 12)
+            d.rectangle([20, y, 250, y + zeile_h], fill=farbe)
+            d.text((135, y + zeile_h / 2), name, font=U.f(56, "ExtraBold"), fill=(20, 20, 22), anchor="mm")
+            d.rectangle([260, y, 1060, y + zeile_h], fill=(44, 44, 50))
+        belegt = {}
+        for (name, stufe), z in zip(dinge, zeiten):
+            platz = belegt.get(stufe, 0)
+            belegt[stufe] = platz + 1
+            if t < z:
+                continue
+            k = S.weich((t - z) / .3)
+            zx, zy = 275 + platz * 262, 520 + stufe * (zeile_h + 12) + 55
+            x, y = 415 + (zx - 415) * k, 1620 + (zy - 1620) * k
+            d.rounded_rectangle([x, y, x + 250, y + 120], 22, fill=(245, 245, 248))
+            gr = 40
+            while d.textlength(name, font=U.f(gr, "SemiBold")) > 226:
+                gr -= 2
+            d.text((x + 125, y + 60), name, font=U.f(gr, "SemiBold"), fill=(20, 20, 22), anchor="mm")
+        if t >= sieger:
+            k = S.weich((t - sieger) / .45)
+            gross = int(420 - 292 * k)
+            S.karte(b, mini, max(128, gross), int(540 + (360 - 540) * k), int(1650 + (635 - 1650) * k))
+            d = ImageDraw.Draw(b)
+            if k > .9:
+                d.text((450, 635), "Eure Straße\nals Poster", font=U.f(50, "ExtraBold"), fill=(255, 255, 255),
+                       anchor="lm", spacing=10)
+        etikett(b, hook if t < sieger else "Und Platz 1:", 170, 68, t + .3 if t < sieger else t - sieger)
+        return b
+
+    bild.ohne_zeile_bis = ende
+    beschreibung = (f"{' '.join(hook.split())}. Seid ihr einverstanden? 👇 mellivo.de\n\n"
+                    f"#stadtplanposter #ranking #geschenkidee #tierlist")
+    return bild, beschreibung, zeiten + [sieger, zeig, ende], (), f"rang: {titel}"
+
+
+FORMATE = {"sperre": sperre, "suche": suche, "stopp": stopp, "notiz": notiz, "anruf": anruf, "rang": rang}

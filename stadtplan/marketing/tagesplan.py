@@ -10,8 +10,8 @@ STAND = Path(__file__).resolve().parent / "serie_stand.json"
 
 # Reihenfolge: jedes zweite Reel eine Art mit starkem Einstieg (hooks.py), dazwischen Aufnahmen und Chats
 # die neuen Arten aus arten.py sind raus: dem Nutzer sehen die gezeichneten Szenen zu kuenstlich aus (30.12.)
-MIX = ["sperre", "clip", "stopp", "chat", "suche", "clip", "notiz", "quiz",
-       "sperre", "clip", "stopp", "duell", "suche", "chat", "notiz", "zuhause"]
+MIX = ["sperre", "clip", "stopp", "chat", "anruf", "clip", "rang", "suche",
+       "notiz", "clip", "sperre", "quiz", "stopp", "chat", "anruf", "duell", "rang", "clip"]
 
 
 def plan(anzahl):
