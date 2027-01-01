@@ -396,14 +396,14 @@ def viertel(art, nummer, tmp):
 
 
 # ---------------------------------------------------------------- Ausgabe und Pruefung
-def pruefen(video):
+def pruefen(video, dauer=DAUER):
     info = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json",
                                       str(video)], capture_output=True, text=True, check=True).stdout)
     v = next(x for x in info["streams"] if x["codec_type"] == "video")
     maengel = []
     if (v["width"], v["height"], v["r_frame_rate"], v.get("color_space")) != (B, H, "30/1", "bt709"):
         maengel.append("Format ist nicht 1080x1920, 30 Bilder, BT.709")
-    if abs(float(info["format"]["duration"]) - DAUER) > .2:
+    if abs(float(info["format"]["duration"]) - dauer) > .2:
         maengel.append("falsche Dauer")
     log = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(video), "-af", "ebur128",
                           "-vf", "blackdetect=d=0.3", "-f", "null", "-"], capture_output=True, text=True).stderr
@@ -426,6 +426,32 @@ def link_zeile():
     return z
 
 
+VORAB = 1.5  # Sekunden: zuerst das Ergebnis, dann die Geschichte
+NACH = 1.2  # Sekunden Schlussbild mit Preis
+
+
+def vorab(bild, schnitte, tippen):
+    """Stellt Poster und eine kurze Zeile an den Anfang: Die meisten schauen nur rund 2 Sekunden."""
+    poster_, zeile = bild.poster, bild.vorab
+    ende = bild.ohne_zeile_bis
+    grund = poster_.resize((B * 2, round(B * 2 * poster_.height / poster_.width)))
+    grund = grund.crop((540, 300, 540 + B, 300 + H)).filter(ImageFilter.GaussianBlur(34)).point(lambda v: v * 2 // 5)
+
+    def neu(t):
+        if t >= VORAB:
+            return bild(t - VORAB)
+        import hooks
+        b = grund.copy()
+        k = 1 - (1 - min(1, t / .35)) ** 3  # schneller Stoss von gross auf passend
+        karte(b, poster_, int(1180 - 400 * k + 50 * t), B / 2, 1090, 7 * (1 - k))
+        hooks.etikett(b, zeile, 190, 76, 1)
+        return b
+
+    neu.ohne_zeile_bis = VORAB + ende
+    verschoben = [(x[0], x[1] + VORAB) if isinstance(x, tuple) else x + VORAB for x in tippen]
+    return neu, [VORAB] + [s + VORAB for s in schnitte], verschoben, VORAB + ende + NACH
+
+
 def video(auftrag, ziel):
     art, nummer = auftrag.split(":")
     nummer = int(nummer)
@@ -439,8 +465,11 @@ def video(auftrag, ziel):
         import hooks
         bauen = {"zuhause": zuhause, **formate.FORMATE, **formate2.FORMATE, **arten.FORMATE, **hooks.FORMATE}.get(art)
         bild, beschreibung, schnitte, tippen, info = bauen(nummer, tmp) if bauen else viertel(art, nummer, tmp)
+        dauer = DAUER
+        if getattr(bild, "poster", None) is not None:
+            bild, schnitte, tippen, dauer = vorab(bild, schnitte, tippen)
         saat = nummer * 101 + (ARTEN.index(art) if art in ARTEN else 10 + list(arten.FORMATE).index(art))  # aufeinanderfolgende Videos bekommen verschiedene Lieder
-        lied = musik_echt.musik(f"{tmp}/m.wav", saat, DAUER, tippen)
+        lied = musik_echt.musik(f"{tmp}/m.wav", saat, dauer, tippen)
         beschreibung += "\n\nLink im Profil: mellivo.de"
         zeile = link_zeile()
         roh = f"{tmp}/v.mp4"
@@ -452,7 +481,7 @@ def video(auftrag, ziel):
              "-af", "aresample=48000", "-c:a", "aac", "-b:a", "192k", "-shortest",
              "-movflags", "+faststart", roh], stdin=subprocess.PIPE)
         ohne_zeile = getattr(bild, "ohne_zeile_bis", 0)  # Chat: Schild erst im Schlussbild, sonst liegt es auf der Tastatur
-        for i in range(int(DAUER * FPS)):
+        for i in range(int(round(dauer * FPS))):
             b = bild(i / FPS)
             if i / FPS >= ohne_zeile:
                 b.paste(zeile, ((B - zeile.width) // 2, 1512), zeile)
@@ -460,7 +489,7 @@ def video(auftrag, ziel):
         p.stdin.close()
         if p.wait():
             raise RuntimeError("ffmpeg ist gescheitert")
-        maengel, laut = pruefen(roh)
+        maengel, laut = pruefen(roh, dauer)
         if maengel:
             print(f"FEHLER {auftrag}: {'; '.join(maengel)}", flush=True)
             return

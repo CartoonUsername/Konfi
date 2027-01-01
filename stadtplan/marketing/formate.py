@@ -286,6 +286,7 @@ def chat(nummer, tmp):
         return b
 
     bild.ohne_zeile_bis = ende
+    bild.poster, bild.vorab = bild_, "Ein Chat, der\nso endete 🥺"
     beschreibung = f"{text} Zuhause-Poster mit Straße und Namen: mellivo.de\n\n#stadtplanposter #chatstory {tags}"
     return bild, beschreibung, zeiten[1:] + [antwort, antwort + 1.0, ende], tippen, f"chat {wer}: {strasse}, {stadt}"
 

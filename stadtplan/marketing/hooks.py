@@ -90,6 +90,7 @@ def sperre(nummer, tmp):
         return b
 
     bild.ohne_zeile_bis = ende
+    bild.poster, bild.vorab = bild_, f"{reihe[0][0].split()[0]} hat mir\nDAS geschickt 🥺"
     beschreibung = f"{text} Poster mit eurer Straße: mellivo.de\n\n#stadtplanposter #storytime {tags}"
     return bild, beschreibung, zeiten[1:] + [auf, ende], [("brr", z) for z in zeiten], f"sperre {reihe[0][0]}: {strasse}, {stadt}"
 
@@ -169,6 +170,7 @@ def suche(nummer, tmp):
         return b
 
     bild.ohne_zeile_bis = ende
+    bild.poster, bild.vorab = bild_, "Nach DIESEM Geschenk\nhab ich ewig gesucht"
     beschreibung = (f"Die Suche hat ein Ende: eure Straße als Poster 👇 mellivo.de\n\n"
                     f"#stadtplanposter #geschenkidee #geschenkesuche #wanddeko")
     return bild, beschreibung, [treffer, tipp_, ende], tippen, f"suche: {frage}"
@@ -281,6 +283,7 @@ def notiz(nummer, tmp):
         return b
 
     bild.ohne_zeile_bis = ende
+    bild.poster, bild.vorab = bild_, f"Geschenk für {wer}:\nDAS hatte keiner"
     beschreibung = (f"{kopf}: die Liste kennst du, oder? 👇 Eure Straße als Poster: mellivo.de\n\n"
                     f"#stadtplanposter #geschenkidee #notizen #wanddeko")
     return bild, beschreibung, [strich[0], start, zeig, ende], tippen, f"notiz: {kopf}"
@@ -335,6 +338,7 @@ def anruf(nummer, tmp):
         return b
 
     bild.ohne_zeile_bis = ende
+    bild.poster, bild.vorab = bild_, f"Wegen DIESEM Bild\nruft {wer.split()[0]} an 🥹"
     beschreibung = f"Wen würdest du damit zum Anrufen bringen? 👇 Eure Straße als Poster: mellivo.de\n\n#stadtplanposter #storytime {tags}"
     klingeln = [("brr", .02), ("brr", 1.05)]  # Handy vibriert beim Klingeln
     return bild, beschreibung, [ab, ab + 1.4, ab + 2.8, zeig, ende], klingeln, f"anruf {wer}: {strasse}, {stadt}"
@@ -399,6 +403,7 @@ def rang(nummer, tmp):
         return b
 
     bild.ohne_zeile_bis = ende
+    bild.poster, bild.vorab = bild_, "Das schlägt\nalle anderen 👀"
     beschreibung = (f"{' '.join(hook.split())}. Seid ihr einverstanden? 👇 mellivo.de\n\n"
                     f"#stadtplanposter #ranking #geschenkidee #tierlist")
     return bild, beschreibung, zeiten + [sieger, zeig, ende], (), f"rang: {titel}"
