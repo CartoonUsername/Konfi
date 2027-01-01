@@ -8,11 +8,10 @@ from pathlib import Path
 
 STAND = Path(__file__).resolve().parent / "serie_stand.json"
 
-# viertel und schrift selten, weil es dafuer begrenzt Orte gibt
-ALT = ["zuhause", "quiz", "liste", "wand", "chat", "duell", "wahl", "leben", "zuhause", "viertel",
-       "quiz", "liste", "wand", "chat", "duell", "wahl", "leben", "schrift"]
+# Reihenfolge: jedes zweite Reel eine Art mit starkem Einstieg (hooks.py), dazwischen Aufnahmen und Chats
 # die neuen Arten aus arten.py sind raus: dem Nutzer sehen die gezeichneten Szenen zu kuenstlich aus (30.12.)
-MIX = [art for alt in ALT for art in ("clip", alt)]  # jedes zweite Reel mit echter Aufnahme
+MIX = ["sperre", "clip", "stopp", "chat", "suche", "clip", "notiz", "quiz",
+       "sperre", "clip", "stopp", "duell", "suche", "chat", "notiz", "zuhause"]
 
 
 def plan(anzahl):

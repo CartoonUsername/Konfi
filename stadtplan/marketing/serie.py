@@ -415,7 +415,7 @@ def pruefen(video):
     return maengel, laut
 
 
-ARTEN = ["zuhause", "viertel", "schrift", "quiz", "chat", "wahl", "liste", "leben", "wand", "duell"]
+ARTEN = ["zuhause", "viertel", "schrift", "quiz", "chat", "wahl", "liste", "leben", "wand", "duell", "sperre", "suche", "stopp", "notiz"]
 
 
 def link_zeile():
@@ -438,7 +438,8 @@ def video(auftrag, ziel):
         import formate
         import formate2
         import arten
-        bauen = {"zuhause": zuhause, **formate.FORMATE, **formate2.FORMATE, **arten.FORMATE}.get(art)
+        import hooks
+        bauen = {"zuhause": zuhause, **formate.FORMATE, **formate2.FORMATE, **arten.FORMATE, **hooks.FORMATE}.get(art)
         bild, beschreibung, schnitte, tippen, info = bauen(nummer, tmp) if bauen else viertel(art, nummer, tmp)
         saat = nummer * 101 + (ARTEN.index(art) if art in ARTEN else 10 + list(arten.FORMATE).index(art))  # aufeinanderfolgende Videos bekommen verschiedene Lieder
         lied = musik_echt.musik(f"{tmp}/m.wav", saat, DAUER, tippen)

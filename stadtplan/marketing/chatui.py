@@ -8,7 +8,7 @@ B, H = 1080, 1920
 OBEN, UNTEN = 340, 1215          # sichtbarer Verlauf
 FELD = 1225                      # Eingabezeile
 TASTEN = 1360                    # Tastatur
-EMOJI = "😬😢🎉"
+EMOJI = "😬😢🎉🥹😳🥺❤😂🤫📷🥲😍✋📸👀🙄✔"
 
 
 @functools.lru_cache(None)
@@ -25,14 +25,14 @@ def emoji(z, gr):
 
 
 def laenge(s, font):
-    return sum(font.size * 1.15 if z in EMOJI else font.getlength(z) for z in s)
+    return sum(font.size * 1.15 if z in EMOJI else font.getlength(z) for z in s.replace("\ufe0f", ""))
 
 
 def schreibe(b, x, y, s, font, farbe):
     """Text mit Farb-Emoji; x = links, y = Zeilenmitte."""
     d = ImageDraw.Draw(b)
     teil = ""
-    for z in s + "\0":
+    for z in s.replace("\ufe0f", "") + "\0":
         if z in EMOJI or z == "\0":
             d.text((x, y), teil, font=font, fill=farbe, anchor="lm")
             x += font.getlength(teil)
