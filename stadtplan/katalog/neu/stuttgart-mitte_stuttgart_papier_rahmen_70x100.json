@@ -1,0 +1,42 @@
+{
+ "titel": "Stuttgart-Mitte",
+ "untertitel": "Stuttgart",
+ "stil": "papier",
+ "format": "70x100",
+ "layout": "rahmen",
+ "mitte": [
+  48.779516,
+  9.1807524
+ ],
+ "radius_m": 1506.254872468143,
+ "strassennamen_gesetzt": 281,
+ "fakten": {
+  "flaeche_km2": 3.76,
+  "strassen": 212,
+  "strassen_km": 72.9,
+  "laengste_strasse": "Hauptstätter Straße",
+  "laengste_strasse_km": 2.83,
+  "gruen_prozent": 13.0,
+  "wasser_prozent": 0.6,
+  "strassen_mit_bekanntem_namensgeber": 1
+ },
+ "geschichten": [
+  {
+   "strasse": "Arnulf-Klett-Platz",
+   "text": "Arnulf Klett (1905–1974), deutscher Politiker (parteilos), MdL",
+   "mensch": true
+  },
+  {
+   "strasse": "Mörikestraße",
+   "text": "Eduard Mörike (1804–1875), deutscher Lyriker der Schwäbischen Schule",
+   "mensch": true
+  },
+  {
+   "strasse": "Gutenbergstraße",
+   "text": "Johannes Gutenberg (1400–1468), Erfinder des Buchdrucks mit beweglichen Lettern",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

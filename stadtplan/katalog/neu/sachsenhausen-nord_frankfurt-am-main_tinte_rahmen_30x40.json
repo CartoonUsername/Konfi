@@ -1,0 +1,42 @@
+{
+ "titel": "Sachsenhausen Nord",
+ "untertitel": "Frankfurt am Main",
+ "stil": "tinte",
+ "format": "30x40",
+ "layout": "rahmen",
+ "mitte": [
+  50.098517750000006,
+  8.686066149999998
+ ],
+ "radius_m": 2572.740614712285,
+ "strassennamen_gesetzt": 126,
+ "fakten": {
+  "flaeche_km2": 4.16,
+  "strassen": 136,
+  "strassen_km": 55.0,
+  "laengste_strasse": "Gerbermühlstraße",
+  "laengste_strasse_km": 3.37,
+  "gruen_prozent": 9.0,
+  "wasser_prozent": 8.3,
+  "strassen_mit_bekanntem_namensgeber": 64
+ },
+ "geschichten": [
+  {
+   "strasse": "Kennedyallee",
+   "text": "John F. Kennedy (1917–1963), US-amerikanischer Politiker",
+   "mensch": true
+  },
+  {
+   "strasse": "Stresemannallee",
+   "text": "Gustav Stresemann (1878–1929), deutscher Reichskanzler, Außenminister und Staatsmann",
+   "mensch": true
+  },
+  {
+   "strasse": "Wendelsweg",
+   "text": "Wendelin (554–617), katholischer Heiliger",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

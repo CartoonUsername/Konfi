@@ -1,0 +1,48 @@
+{
+ "titel": "Kreuzberg",
+ "untertitel": "Berlin",
+ "stil": "nacht",
+ "format": "50x70",
+ "layout": "kreis",
+ "mitte": [
+  52.49608694999999,
+  13.410579349999999
+ ],
+ "radius_m": 3214.6446902039465,
+ "strassennamen_gesetzt": 212,
+ "geschichten": [
+  {
+   "strasse": "Karl-Marx-Allee",
+   "text": "Karl Marx (1818–1883), deutscher Philosoph, Ökonom und Journalist",
+   "mensch": true
+  },
+  {
+   "strasse": "Boelckestraße",
+   "text": "Oswald Boelcke (1891–1916), deutscher Jagdflieger im Ersten Weltkrieg",
+   "mensch": true
+  },
+  {
+   "strasse": "Friedrichstraße",
+   "text": "Friedrich I. (1657–1713), König in Preußen und Kurfürst von Brandenburg",
+   "mensch": true
+  }
+ ],
+ "pins": [
+  {
+   "titel": "Unser erstes Date",
+   "lat": 52.5022391,
+   "lon": 13.4157144
+  },
+  {
+   "titel": "Der Sommer 2020",
+   "lat": 52.496579,
+   "lon": 13.4376053
+  },
+  {
+   "titel": "Erste gemeinsame Wohnung",
+   "lat": 52.489879,
+   "lon": 13.3883613
+  }
+ ],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

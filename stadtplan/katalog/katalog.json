@@ -1,0 +1,1280 @@
+{
+ "Ehrenfeld, Köln|50x70": {
+  "titel": "Ehrenfeld",
+  "untertitel": "Köln",
+  "stil": "papier",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   50.950330349999994,
+   6.91126105
+  ],
+  "radius_m": 1728.4695749887128,
+  "strassennamen_gesetzt": 186,
+  "fakten": {
+   "flaeche_km2": 3.68,
+   "strassen": 97,
+   "strassen_km": 44.4,
+   "laengste_strasse": "Subbelrather Straße",
+   "laengste_strasse_km": 3.01,
+   "gruen_prozent": 2.9,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 18
+  },
+  "geschichten": [
+   {
+    "strasse": "Wilhelm-Mauser-Straße",
+    "text": "Wilhelm Mauser (1834–1882), deutscher Waffenkonstrukteur und Fabrikant",
+    "mensch": true
+   },
+   {
+    "strasse": "Oskar-Jäger-Straße",
+    "text": "Oskar Jäger (1830–1910), deutscher Historiker und Pädagoge",
+    "mensch": true
+   },
+   {
+    "strasse": "Moltkestraße",
+    "text": "Helmuth von Moltke (1800–1891), preußischer Generalfeldmarschall und Chef des Generalstabs",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "ehrenfeld_koln_papier_rahmen_50x70.pdf",
+   "vorschau": "ehrenfeld_koln_papier_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Ehrenfeld, Köln|30x40": {
+  "titel": "Ehrenfeld",
+  "untertitel": "Köln",
+  "stil": "papier",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   50.950330349999994,
+   6.91126105
+  ],
+  "radius_m": 1728.4695749887128,
+  "strassennamen_gesetzt": 97,
+  "fakten": {
+   "flaeche_km2": 3.68,
+   "strassen": 97,
+   "strassen_km": 44.4,
+   "laengste_strasse": "Subbelrather Straße",
+   "laengste_strasse_km": 3.01,
+   "gruen_prozent": 2.9,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 18
+  },
+  "geschichten": [
+   {
+    "strasse": "Wilhelm-Mauser-Straße",
+    "text": "Wilhelm Mauser (1834–1882), deutscher Waffenkonstrukteur und Fabrikant",
+    "mensch": true
+   },
+   {
+    "strasse": "Oskar-Jäger-Straße",
+    "text": "Oskar Jäger (1830–1910), deutscher Historiker und Pädagoge",
+    "mensch": true
+   },
+   {
+    "strasse": "Moltkestraße",
+    "text": "Helmuth von Moltke (1800–1891), preußischer Generalfeldmarschall und Chef des Generalstabs",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "ehrenfeld_koln_papier_rahmen_30x40.pdf",
+   "vorschau": "ehrenfeld_koln_papier_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Ehrenfeld, Köln|70x100": {
+  "titel": "Ehrenfeld",
+  "untertitel": "Köln",
+  "stil": "papier",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   50.950330349999994,
+   6.91126105
+  ],
+  "radius_m": 1728.4695749887128,
+  "strassennamen_gesetzt": 212,
+  "fakten": {
+   "flaeche_km2": 3.68,
+   "strassen": 97,
+   "strassen_km": 44.4,
+   "laengste_strasse": "Subbelrather Straße",
+   "laengste_strasse_km": 3.01,
+   "gruen_prozent": 2.9,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 18
+  },
+  "geschichten": [
+   {
+    "strasse": "Wilhelm-Mauser-Straße",
+    "text": "Wilhelm Mauser (1834–1882), deutscher Waffenkonstrukteur und Fabrikant",
+    "mensch": true
+   },
+   {
+    "strasse": "Oskar-Jäger-Straße",
+    "text": "Oskar Jäger (1830–1910), deutscher Historiker und Pädagoge",
+    "mensch": true
+   },
+   {
+    "strasse": "Moltkestraße",
+    "text": "Helmuth von Moltke (1800–1891), preußischer Generalfeldmarschall und Chef des Generalstabs",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "ehrenfeld_koln_papier_rahmen_70x100.pdf",
+   "vorschau": "ehrenfeld_koln_papier_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Nippes, Nippes, Köln|50x70": {
+  "titel": "Nippes",
+  "untertitel": "Köln",
+  "stil": "salbei",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   50.963671000000005,
+   6.954954900000001
+  ],
+  "radius_m": 1212.6659227317914,
+  "strassennamen_gesetzt": 204,
+  "fakten": {
+   "flaeche_km2": 2.97,
+   "strassen": 109,
+   "strassen_km": 42.1,
+   "laengste_strasse": "Kempener Straße",
+   "laengste_strasse_km": 2.9,
+   "gruen_prozent": 21.4,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 23
+  },
+  "geschichten": [
+   {
+    "strasse": "Konrad-Adenauer-Ufer",
+    "text": "Konrad Adenauer (1876–1967), deutscher Politiker (Zentrum; CDU), Bundeskanzler",
+    "mensch": true
+   },
+   {
+    "strasse": "Elsa-Brändström-Straße",
+    "text": "Elsa Brändström (1888–1948), schwedische Philanthropin",
+    "mensch": true
+   },
+   {
+    "strasse": "Amsterdamer Straße",
+    "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
+    "mensch": false
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "nippes_koln_salbei_rahmen_50x70.pdf",
+   "vorschau": "nippes_koln_salbei_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Nippes, Nippes, Köln|30x40": {
+  "titel": "Nippes",
+  "untertitel": "Köln",
+  "stil": "salbei",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   50.963671000000005,
+   6.954954900000001
+  ],
+  "radius_m": 1309.4527154553618,
+  "strassennamen_gesetzt": 111,
+  "fakten": {
+   "flaeche_km2": 2.97,
+   "strassen": 109,
+   "strassen_km": 42.1,
+   "laengste_strasse": "Kempener Straße",
+   "laengste_strasse_km": 2.9,
+   "gruen_prozent": 21.4,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 23
+  },
+  "geschichten": [
+   {
+    "strasse": "Konrad-Adenauer-Ufer",
+    "text": "Konrad Adenauer (1876–1967), deutscher Politiker (Zentrum; CDU), Bundeskanzler",
+    "mensch": true
+   },
+   {
+    "strasse": "Amsterdamer Straße",
+    "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
+    "mensch": false
+   },
+   {
+    "strasse": "Neusser Straße",
+    "text": "benannt nach Neuss, Großstadt am Rhein in Nordrhein-Westfalen",
+    "mensch": false
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "nippes_koln_salbei_rahmen_30x40.pdf",
+   "vorschau": "nippes_koln_salbei_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Nippes, Nippes, Köln|70x100": {
+  "titel": "Nippes",
+  "untertitel": "Köln",
+  "stil": "salbei",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   50.963671000000005,
+   6.954954900000001
+  ],
+  "radius_m": 1175.4313177796744,
+  "strassennamen_gesetzt": 221,
+  "fakten": {
+   "flaeche_km2": 2.97,
+   "strassen": 109,
+   "strassen_km": 42.1,
+   "laengste_strasse": "Kempener Straße",
+   "laengste_strasse_km": 2.9,
+   "gruen_prozent": 21.4,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 23
+  },
+  "geschichten": [
+   {
+    "strasse": "Konrad-Adenauer-Ufer",
+    "text": "Konrad Adenauer (1876–1967), deutscher Politiker (Zentrum; CDU), Bundeskanzler",
+    "mensch": true
+   },
+   {
+    "strasse": "Elsa-Brändström-Straße",
+    "text": "Elsa Brändström (1888–1948), schwedische Philanthropin",
+    "mensch": true
+   },
+   {
+    "strasse": "Amsterdamer Straße",
+    "text": "benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande",
+    "mensch": false
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "nippes_koln_salbei_rahmen_70x100.pdf",
+   "vorschau": "nippes_koln_salbei_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Kreuzberg, Berlin|50x70": {
+  "titel": "Kreuzberg",
+  "untertitel": "Berlin",
+  "stil": "nacht",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   52.49608694999999,
+   13.410579349999999
+  ],
+  "radius_m": 3214.6446902039465,
+  "strassennamen_gesetzt": 306,
+  "fakten": {
+   "flaeche_km2": 10.35,
+   "strassen": 209,
+   "strassen_km": 114.5,
+   "laengste_strasse": "Urbanstraße",
+   "laengste_strasse_km": 3.76,
+   "gruen_prozent": 17.6,
+   "wasser_prozent": 2.0,
+   "strassen_mit_bekanntem_namensgeber": 206
+  },
+  "geschichten": [
+   {
+    "strasse": "Karl-Marx-Allee",
+    "text": "Karl Marx (1818–1883), deutscher Philosoph, Ökonom und Journalist",
+    "mensch": true
+   },
+   {
+    "strasse": "Friedrichstraße",
+    "text": "Friedrich I. (1657–1713), König in Preußen und Kurfürst von Brandenburg",
+    "mensch": true
+   },
+   {
+    "strasse": "Boelckestraße",
+    "text": "Oswald Boelcke (1891–1916), deutscher Jagdflieger im Ersten Weltkrieg",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "kreuzberg_berlin_nacht_rahmen_50x70.pdf",
+   "vorschau": "kreuzberg_berlin_nacht_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Kreuzberg, Berlin|30x40": {
+  "titel": "Kreuzberg",
+  "untertitel": "Berlin",
+  "stil": "nacht",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   52.49608694999999,
+   13.410579349999999
+  ],
+  "radius_m": 3214.6446902039465,
+  "strassennamen_gesetzt": 135,
+  "fakten": {
+   "flaeche_km2": 10.35,
+   "strassen": 209,
+   "strassen_km": 114.5,
+   "laengste_strasse": "Urbanstraße",
+   "laengste_strasse_km": 3.76,
+   "gruen_prozent": 17.6,
+   "wasser_prozent": 2.0,
+   "strassen_mit_bekanntem_namensgeber": 206
+  },
+  "geschichten": [
+   {
+    "strasse": "Karl-Marx-Allee",
+    "text": "Karl Marx (1818–1883), deutscher Philosoph, Ökonom und Journalist",
+    "mensch": true
+   },
+   {
+    "strasse": "Friedrichstraße",
+    "text": "Friedrich I. (1657–1713), König in Preußen und Kurfürst von Brandenburg",
+    "mensch": true
+   },
+   {
+    "strasse": "Boelckestraße",
+    "text": "Oswald Boelcke (1891–1916), deutscher Jagdflieger im Ersten Weltkrieg",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "kreuzberg_berlin_nacht_rahmen_30x40.pdf",
+   "vorschau": "kreuzberg_berlin_nacht_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Kreuzberg, Berlin|70x100": {
+  "titel": "Kreuzberg",
+  "untertitel": "Berlin",
+  "stil": "nacht",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   52.49608694999999,
+   13.410579349999999
+  ],
+  "radius_m": 3214.6446902039465,
+  "strassennamen_gesetzt": 361,
+  "fakten": {
+   "flaeche_km2": 10.35,
+   "strassen": 209,
+   "strassen_km": 114.5,
+   "laengste_strasse": "Urbanstraße",
+   "laengste_strasse_km": 3.76,
+   "gruen_prozent": 17.6,
+   "wasser_prozent": 2.0,
+   "strassen_mit_bekanntem_namensgeber": 206
+  },
+  "geschichten": [
+   {
+    "strasse": "Karl-Marx-Allee",
+    "text": "Karl Marx (1818–1883), deutscher Philosoph, Ökonom und Journalist",
+    "mensch": true
+   },
+   {
+    "strasse": "Friedrichstraße",
+    "text": "Friedrich I. (1657–1713), König in Preußen und Kurfürst von Brandenburg",
+    "mensch": true
+   },
+   {
+    "strasse": "Hermannstraße",
+    "text": "Arminius (-17–21), Fürst der Cherusker, besiegte 9 n. Chr. die Römer",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "kreuzberg_berlin_nacht_rahmen_70x100.pdf",
+   "vorschau": "kreuzberg_berlin_nacht_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Prenzlauer Berg, Berlin|50x70": {
+  "titel": "Prenzlauer Berg",
+  "untertitel": "Berlin",
+  "stil": "tinte",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   52.5392566,
+   13.434476649999999
+  ],
+  "radius_m": 2853.592831729781,
+  "strassennamen_gesetzt": 337,
+  "fakten": {
+   "flaeche_km2": 10.98,
+   "strassen": 224,
+   "strassen_km": 132.9,
+   "laengste_strasse": "Prenzlauer Allee",
+   "laengste_strasse_km": 5.93,
+   "gruen_prozent": 18.3,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 221
+  },
+  "geschichten": [
+   {
+    "strasse": "Karl-Marx-Allee",
+    "text": "Karl Marx (1818–1883), deutscher Philosoph, Ökonom und Journalist",
+    "mensch": true
+   },
+   {
+    "strasse": "Kniprodestraße",
+    "text": "Winrich von Kniprode (1310–1382), Hochmeister des Deutschen Ordens",
+    "mensch": true
+   },
+   {
+    "strasse": "Alexanderstraße",
+    "text": "Alexander I. (1777–1825), Kaiser von Russland",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "prenzlauer-berg_berlin_tinte_rahmen_50x70.pdf",
+   "vorschau": "prenzlauer-berg_berlin_tinte_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Prenzlauer Berg, Berlin|30x40": {
+  "titel": "Prenzlauer Berg",
+  "untertitel": "Berlin",
+  "stil": "tinte",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   52.5392566,
+   13.434476649999999
+  ],
+  "radius_m": 2853.592831729781,
+  "strassennamen_gesetzt": 158,
+  "fakten": {
+   "flaeche_km2": 10.98,
+   "strassen": 224,
+   "strassen_km": 132.9,
+   "laengste_strasse": "Prenzlauer Allee",
+   "laengste_strasse_km": 5.93,
+   "gruen_prozent": 18.3,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 221
+  },
+  "geschichten": [
+   {
+    "strasse": "Karl-Marx-Allee",
+    "text": "Karl Marx (1818–1883), deutscher Philosoph, Ökonom und Journalist",
+    "mensch": true
+   },
+   {
+    "strasse": "Kniprodestraße",
+    "text": "Winrich von Kniprode (1310–1382), Hochmeister des Deutschen Ordens",
+    "mensch": true
+   },
+   {
+    "strasse": "Indira-Gandhi-Straße",
+    "text": "Indira Gandhi (1917–1984), Ehemalige Premierministerin Indiens",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "prenzlauer-berg_berlin_tinte_rahmen_30x40.pdf",
+   "vorschau": "prenzlauer-berg_berlin_tinte_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Prenzlauer Berg, Berlin|70x100": {
+  "titel": "Prenzlauer Berg",
+  "untertitel": "Berlin",
+  "stil": "tinte",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   52.5392566,
+   13.434476649999999
+  ],
+  "radius_m": 2853.592831729781,
+  "strassennamen_gesetzt": 400,
+  "fakten": {
+   "flaeche_km2": 10.98,
+   "strassen": 224,
+   "strassen_km": 132.9,
+   "laengste_strasse": "Prenzlauer Allee",
+   "laengste_strasse_km": 5.93,
+   "gruen_prozent": 18.3,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 221
+  },
+  "geschichten": [
+   {
+    "strasse": "Karl-Marx-Allee",
+    "text": "Karl Marx (1818–1883), deutscher Philosoph, Ökonom und Journalist",
+    "mensch": true
+   },
+   {
+    "strasse": "Kniprodestraße",
+    "text": "Winrich von Kniprode (1310–1382), Hochmeister des Deutschen Ordens",
+    "mensch": true
+   },
+   {
+    "strasse": "Alexanderstraße",
+    "text": "Alexander I. (1777–1825), Kaiser von Russland",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "prenzlauer-berg_berlin_tinte_rahmen_70x100.pdf",
+   "vorschau": "prenzlauer-berg_berlin_tinte_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Eppendorf, Hamburg|50x70": {
+  "titel": "Eppendorf",
+  "untertitel": "Hamburg",
+  "stil": "salbei",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   53.593258250000005,
+   9.98253655
+  ],
+  "radius_m": 1166.066273688987,
+  "strassennamen_gesetzt": 176,
+  "fakten": {
+   "flaeche_km2": 2.65,
+   "strassen": 75,
+   "strassen_km": 31.0,
+   "laengste_strasse": "Tarpenbekstraße",
+   "laengste_strasse_km": 2.88,
+   "gruen_prozent": 12.5,
+   "wasser_prozent": 3.4,
+   "strassen_mit_bekanntem_namensgeber": 0
+  },
+  "geschichten": [],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "eppendorf_hamburg_salbei_rahmen_50x70.pdf",
+   "vorschau": "eppendorf_hamburg_salbei_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Eppendorf, Hamburg|30x40": {
+  "titel": "Eppendorf",
+  "untertitel": "Hamburg",
+  "stil": "salbei",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   53.593258250000005,
+   9.98253655
+  ],
+  "radius_m": 1259.133797578205,
+  "strassennamen_gesetzt": 135,
+  "fakten": {
+   "flaeche_km2": 2.65,
+   "strassen": 75,
+   "strassen_km": 31.0,
+   "laengste_strasse": "Tarpenbekstraße",
+   "laengste_strasse_km": 2.88,
+   "gruen_prozent": 12.5,
+   "wasser_prozent": 3.4,
+   "strassen_mit_bekanntem_namensgeber": 0
+  },
+  "geschichten": [],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "eppendorf_hamburg_salbei_rahmen_30x40.pdf",
+   "vorschau": "eppendorf_hamburg_salbei_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Eppendorf, Hamburg|70x100": {
+  "titel": "Eppendorf",
+  "untertitel": "Hamburg",
+  "stil": "salbei",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   53.593258250000005,
+   9.98253655
+  ],
+  "radius_m": 1130.26249934775,
+  "strassennamen_gesetzt": 182,
+  "fakten": {
+   "flaeche_km2": 2.65,
+   "strassen": 75,
+   "strassen_km": 31.0,
+   "laengste_strasse": "Tarpenbekstraße",
+   "laengste_strasse_km": 2.88,
+   "gruen_prozent": 12.5,
+   "wasser_prozent": 3.4,
+   "strassen_mit_bekanntem_namensgeber": 0
+  },
+  "geschichten": [],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "eppendorf_hamburg_salbei_rahmen_70x100.pdf",
+   "vorschau": "eppendorf_hamburg_salbei_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Winterhude, Hamburg|50x70": {
+  "titel": "Winterhude",
+  "untertitel": "Hamburg",
+  "stil": "blaupause",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   53.59271304999999,
+   10.01416455
+  ],
+  "radius_m": 2123.713799835194,
+  "strassennamen_gesetzt": 293,
+  "fakten": {
+   "flaeche_km2": 7.52,
+   "strassen": 141,
+   "strassen_km": 74.0,
+   "laengste_strasse": "Jahnring",
+   "laengste_strasse_km": 2.99,
+   "gruen_prozent": 31.3,
+   "wasser_prozent": 6.0,
+   "strassen_mit_bekanntem_namensgeber": 7
+  },
+  "geschichten": [
+   {
+    "strasse": "Otto-Wels-Straße",
+    "text": "Otto Wels (1873–1939), deutscher Politiker (SPD), MdR",
+    "mensch": true
+   },
+   {
+    "strasse": "Traute-Lafrenz-Straße",
+    "text": "Traute Lafrenz (1919–2023), deutsche Widerstandskämpferin gegen den Nationalsozialismus",
+    "mensch": true
+   },
+   {
+    "strasse": "Andreas-Knack-Ring",
+    "text": "Andreas Knack (1886–1956), deutscher Krankenhausdirektor und Abgeordneter der…",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "winterhude_hamburg_blaupause_rahmen_50x70.pdf",
+   "vorschau": "winterhude_hamburg_blaupause_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Winterhude, Hamburg|30x40": {
+  "titel": "Winterhude",
+  "untertitel": "Hamburg",
+  "stil": "blaupause",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   53.59271304999999,
+   10.01416455
+  ],
+  "radius_m": 2293.2142727154705,
+  "strassennamen_gesetzt": 169,
+  "fakten": {
+   "flaeche_km2": 7.52,
+   "strassen": 141,
+   "strassen_km": 74.0,
+   "laengste_strasse": "Jahnring",
+   "laengste_strasse_km": 2.99,
+   "gruen_prozent": 31.3,
+   "wasser_prozent": 6.0,
+   "strassen_mit_bekanntem_namensgeber": 7
+  },
+  "geschichten": [
+   {
+    "strasse": "Otto-Wels-Straße",
+    "text": "Otto Wels (1873–1939), deutscher Politiker (SPD), MdR",
+    "mensch": true
+   },
+   {
+    "strasse": "Traute-Lafrenz-Straße",
+    "text": "Traute Lafrenz (1919–2023), deutsche Widerstandskämpferin gegen den Nationalsozialismus",
+    "mensch": true
+   },
+   {
+    "strasse": "Andreas-Knack-Ring",
+    "text": "Andreas Knack (1886–1956), deutscher Krankenhausdirektor und Abgeordneter der…",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "winterhude_hamburg_blaupause_rahmen_30x40.pdf",
+   "vorschau": "winterhude_hamburg_blaupause_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Winterhude, Hamburg|70x100": {
+  "titel": "Winterhude",
+  "untertitel": "Hamburg",
+  "stil": "blaupause",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   53.59271304999999,
+   10.01416455
+  ],
+  "radius_m": 2058.5056968565204,
+  "strassennamen_gesetzt": 323,
+  "fakten": {
+   "flaeche_km2": 7.52,
+   "strassen": 141,
+   "strassen_km": 74.0,
+   "laengste_strasse": "Jahnring",
+   "laengste_strasse_km": 2.99,
+   "gruen_prozent": 31.3,
+   "wasser_prozent": 6.0,
+   "strassen_mit_bekanntem_namensgeber": 7
+  },
+  "geschichten": [
+   {
+    "strasse": "Otto-Wels-Straße",
+    "text": "Otto Wels (1873–1939), deutscher Politiker (SPD), MdR",
+    "mensch": true
+   },
+   {
+    "strasse": "Traute-Lafrenz-Straße",
+    "text": "Traute Lafrenz (1919–2023), deutsche Widerstandskämpferin gegen den Nationalsozialismus",
+    "mensch": true
+   },
+   {
+    "strasse": "Andreas-Knack-Ring",
+    "text": "Andreas Knack (1886–1956), deutscher Krankenhausdirektor und Abgeordneter der…",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "winterhude_hamburg_blaupause_rahmen_70x100.pdf",
+   "vorschau": "winterhude_hamburg_blaupause_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Haidhausen, München|50x70": {
+  "titel": "Haidhausen",
+  "untertitel": "München",
+  "stil": "terracotta",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   48.1326627,
+   11.6011221
+  ],
+  "radius_m": 800,
+  "strassennamen_gesetzt": 126,
+  "fakten": {},
+  "geschichten": [
+   {
+    "strasse": "Einsteinstraße",
+    "text": "Albert Einstein (1879–1955), theoretischer Physiker",
+    "mensch": true
+   },
+   {
+    "strasse": "Grillparzerstraße",
+    "text": "Franz Grillparzer (1791–1872), österreichischer Dramatiker",
+    "mensch": true
+   },
+   {
+    "strasse": "Prinzregentenstraße",
+    "text": "Luitpold von Bayern (1821–1912), Prinzregent von Bayern (1821/1886–1912)",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "haidhausen_munchen_terracotta_rahmen_50x70.pdf",
+   "vorschau": "haidhausen_munchen_terracotta_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Haidhausen, München|30x40": {
+  "titel": "Haidhausen",
+  "untertitel": "München",
+  "stil": "terracotta",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   48.1326627,
+   11.6011221
+  ],
+  "radius_m": 800,
+  "strassennamen_gesetzt": 81,
+  "fakten": {},
+  "geschichten": [
+   {
+    "strasse": "Einsteinstraße",
+    "text": "Albert Einstein (1879–1955), theoretischer Physiker",
+    "mensch": true
+   },
+   {
+    "strasse": "Grillparzerstraße",
+    "text": "Franz Grillparzer (1791–1872), österreichischer Dramatiker",
+    "mensch": true
+   },
+   {
+    "strasse": "Prinzregentenstraße",
+    "text": "Luitpold von Bayern (1821–1912), Prinzregent von Bayern (1821/1886–1912)",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "haidhausen_munchen_terracotta_rahmen_30x40.pdf",
+   "vorschau": "haidhausen_munchen_terracotta_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Haidhausen, München|70x100": {
+  "titel": "Haidhausen",
+  "untertitel": "München",
+  "stil": "terracotta",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   48.1326627,
+   11.6011221
+  ],
+  "radius_m": 800,
+  "strassennamen_gesetzt": 133,
+  "fakten": {},
+  "geschichten": [
+   {
+    "strasse": "Einsteinstraße",
+    "text": "Albert Einstein (1879–1955), theoretischer Physiker",
+    "mensch": true
+   },
+   {
+    "strasse": "Prinzregentenstraße",
+    "text": "Luitpold von Bayern (1821–1912), Prinzregent von Bayern (1821/1886–1912)",
+    "mensch": true
+   },
+   {
+    "strasse": "Grillparzerstraße",
+    "text": "Franz Grillparzer (1791–1872), österreichischer Dramatiker",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "haidhausen_munchen_terracotta_rahmen_70x100.pdf",
+   "vorschau": "haidhausen_munchen_terracotta_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Schwabing, München|50x70": {
+  "titel": "Schwabing",
+  "untertitel": "München",
+  "stil": "papier",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   48.168926,
+   11.5899503
+  ],
+  "radius_m": 800,
+  "strassennamen_gesetzt": 145,
+  "fakten": {},
+  "geschichten": [
+   {
+    "strasse": "Ungererstraße",
+    "text": "August Ungerer (1860–1921), Besitzer des Ungererbades in München",
+    "mensch": true
+   },
+   {
+    "strasse": "Leopoldstraße",
+    "text": "Leopold von Bayern (1846–1930), deutscher Generalfeldmarschall, Prinz von Bayern",
+    "mensch": true
+   },
+   {
+    "strasse": "Schenkendorfstraße",
+    "text": "Max von Schenkendorf (1783–1817), deutscher Dichter, Liedermacher und Soldat",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "schwabing_munchen_papier_rahmen_50x70.pdf",
+   "vorschau": "schwabing_munchen_papier_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Schwabing, München|30x40": {
+  "titel": "Schwabing",
+  "untertitel": "München",
+  "stil": "papier",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   48.168926,
+   11.5899503
+  ],
+  "radius_m": 800,
+  "strassennamen_gesetzt": 85,
+  "fakten": {},
+  "geschichten": [
+   {
+    "strasse": "Ungererstraße",
+    "text": "August Ungerer (1860–1921), Besitzer des Ungererbades in München",
+    "mensch": true
+   },
+   {
+    "strasse": "Leopoldstraße",
+    "text": "Leopold von Bayern (1846–1930), deutscher Generalfeldmarschall, Prinz von Bayern",
+    "mensch": true
+   },
+   {
+    "strasse": "Parzivalstraße",
+    "text": "Wolfram von Eschenbach (1170–1220), deutscher Dichter und Minnesänger",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "schwabing_munchen_papier_rahmen_30x40.pdf",
+   "vorschau": "schwabing_munchen_papier_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Schwabing, München|70x100": {
+  "titel": "Schwabing",
+  "untertitel": "München",
+  "stil": "papier",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   48.168926,
+   11.5899503
+  ],
+  "radius_m": 800,
+  "strassennamen_gesetzt": 152,
+  "fakten": {},
+  "geschichten": [
+   {
+    "strasse": "Ungererstraße",
+    "text": "August Ungerer (1860–1921), Besitzer des Ungererbades in München",
+    "mensch": true
+   },
+   {
+    "strasse": "Leopoldstraße",
+    "text": "Leopold von Bayern (1846–1930), deutscher Generalfeldmarschall, Prinz von Bayern",
+    "mensch": true
+   },
+   {
+    "strasse": "Schenkendorfstraße",
+    "text": "Max von Schenkendorf (1783–1817), deutscher Dichter, Liedermacher und Soldat",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "schwabing_munchen_papier_rahmen_70x100.pdf",
+   "vorschau": "schwabing_munchen_papier_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Plagwitz, Leipzig|50x70": {
+  "titel": "Plagwitz",
+  "untertitel": "Leipzig",
+  "stil": "tinte",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   51.3253814,
+   12.33418485
+  ],
+  "radius_m": 1163.4901201890225,
+  "strassennamen_gesetzt": 137,
+  "fakten": {
+   "flaeche_km2": 1.75,
+   "strassen": 42,
+   "strassen_km": 20.4,
+   "laengste_strasse": "Zschochersche Straße",
+   "laengste_strasse_km": 1.65,
+   "gruen_prozent": 11.6,
+   "wasser_prozent": 2.4,
+   "strassen_mit_bekanntem_namensgeber": 25
+  },
+  "geschichten": [
+   {
+    "strasse": "Karl-Heine-Straße",
+    "text": "Carl Erdmann Heine (1819–1888), deutscher Rechtsanwalt und Politiker (DFP), MdR, MdL",
+    "mensch": true
+   },
+   {
+    "strasse": "Erich-Zeigner-Allee",
+    "text": "Erich Zeigner (1886–1949), deutscher Jurist und Politiker (SPD, SED), MdV",
+    "mensch": true
+   },
+   {
+    "strasse": "Holbeinstraße",
+    "text": "Hans Holbein der Jüngere (1497–1543), deutscher Maler",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "plagwitz_leipzig_tinte_rahmen_50x70.pdf",
+   "vorschau": "plagwitz_leipzig_tinte_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Plagwitz, Leipzig|30x40": {
+  "titel": "Plagwitz",
+  "untertitel": "Leipzig",
+  "stil": "tinte",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   51.3253814,
+   12.33418485
+  ],
+  "radius_m": 1163.4901201890225,
+  "strassennamen_gesetzt": 90,
+  "fakten": {
+   "flaeche_km2": 1.75,
+   "strassen": 42,
+   "strassen_km": 20.4,
+   "laengste_strasse": "Zschochersche Straße",
+   "laengste_strasse_km": 1.65,
+   "gruen_prozent": 11.6,
+   "wasser_prozent": 2.4,
+   "strassen_mit_bekanntem_namensgeber": 25
+  },
+  "geschichten": [
+   {
+    "strasse": "Karl-Heine-Straße",
+    "text": "Carl Erdmann Heine (1819–1888), deutscher Rechtsanwalt und Politiker (DFP), MdR, MdL",
+    "mensch": true
+   },
+   {
+    "strasse": "Erich-Zeigner-Allee",
+    "text": "Erich Zeigner (1886–1949), deutscher Jurist und Politiker (SPD, SED), MdV",
+    "mensch": true
+   },
+   {
+    "strasse": "Holbeinstraße",
+    "text": "Hans Holbein der Jüngere (1497–1543), deutscher Maler",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "plagwitz_leipzig_tinte_rahmen_30x40.pdf",
+   "vorschau": "plagwitz_leipzig_tinte_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Plagwitz, Leipzig|70x100": {
+  "titel": "Plagwitz",
+  "untertitel": "Leipzig",
+  "stil": "tinte",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   51.3253814,
+   12.33418485
+  ],
+  "radius_m": 1163.4901201890225,
+  "strassennamen_gesetzt": 148,
+  "fakten": {
+   "flaeche_km2": 1.75,
+   "strassen": 42,
+   "strassen_km": 20.4,
+   "laengste_strasse": "Zschochersche Straße",
+   "laengste_strasse_km": 1.65,
+   "gruen_prozent": 11.6,
+   "wasser_prozent": 2.4,
+   "strassen_mit_bekanntem_namensgeber": 25
+  },
+  "geschichten": [
+   {
+    "strasse": "Karl-Heine-Straße",
+    "text": "Carl Erdmann Heine (1819–1888), deutscher Rechtsanwalt und Politiker (DFP), MdR, MdL",
+    "mensch": true
+   },
+   {
+    "strasse": "Erich-Zeigner-Allee",
+    "text": "Erich Zeigner (1886–1949), deutscher Jurist und Politiker (SPD, SED), MdV",
+    "mensch": true
+   },
+   {
+    "strasse": "Holbeinstraße",
+    "text": "Hans Holbein der Jüngere (1497–1543), deutscher Maler",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "plagwitz_leipzig_tinte_rahmen_70x100.pdf",
+   "vorschau": "plagwitz_leipzig_tinte_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Südvorstadt, Leipzig|50x70": {
+  "titel": "Südvorstadt",
+  "untertitel": "Leipzig",
+  "stil": "terracotta",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   51.32111335,
+   12.3714634
+  ],
+  "radius_m": 1364.0393855902275,
+  "strassennamen_gesetzt": 119,
+  "fakten": {
+   "flaeche_km2": 2.38,
+   "strassen": 35,
+   "strassen_km": 29.5,
+   "laengste_strasse": "Kurt-Eisner-Straße",
+   "laengste_strasse_km": 3.12,
+   "gruen_prozent": 28.0,
+   "wasser_prozent": 1.2,
+   "strassen_mit_bekanntem_namensgeber": 29
+  },
+  "geschichten": [
+   {
+    "strasse": "Karl-Liebknecht-Straße",
+    "text": "Karl Liebknecht (1871–1919), deutscher Politiker (SPD, KPD), MdR",
+    "mensch": true
+   },
+   {
+    "strasse": "Richard-Lehmann-Straße",
+    "text": "Richard Lehmann (1900–1945), Widerstandskämpfer gegen den Nationalsozialismus",
+    "mensch": true
+   },
+   {
+    "strasse": "Kurt-Eisner-Straße",
+    "text": "Kurt Eisner (1867–1919), deutscher Politiker, Journalist und Schriftsteller",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "sudvorstadt_leipzig_terracotta_rahmen_50x70.pdf",
+   "vorschau": "sudvorstadt_leipzig_terracotta_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Südvorstadt, Leipzig|30x40": {
+  "titel": "Südvorstadt",
+  "untertitel": "Leipzig",
+  "stil": "terracotta",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   51.32111335,
+   12.3714634
+  ],
+  "radius_m": 1364.0393855902275,
+  "strassennamen_gesetzt": 77,
+  "fakten": {
+   "flaeche_km2": 2.38,
+   "strassen": 35,
+   "strassen_km": 29.5,
+   "laengste_strasse": "Kurt-Eisner-Straße",
+   "laengste_strasse_km": 3.12,
+   "gruen_prozent": 28.0,
+   "wasser_prozent": 1.2,
+   "strassen_mit_bekanntem_namensgeber": 29
+  },
+  "geschichten": [
+   {
+    "strasse": "Karl-Liebknecht-Straße",
+    "text": "Karl Liebknecht (1871–1919), deutscher Politiker (SPD, KPD), MdR",
+    "mensch": true
+   },
+   {
+    "strasse": "Richard-Lehmann-Straße",
+    "text": "Richard Lehmann (1900–1945), Widerstandskämpfer gegen den Nationalsozialismus",
+    "mensch": true
+   },
+   {
+    "strasse": "Kurt-Eisner-Straße",
+    "text": "Kurt Eisner (1867–1919), deutscher Politiker, Journalist und Schriftsteller",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "sudvorstadt_leipzig_terracotta_rahmen_30x40.pdf",
+   "vorschau": "sudvorstadt_leipzig_terracotta_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Südvorstadt, Leipzig|70x100": {
+  "titel": "Südvorstadt",
+  "untertitel": "Leipzig",
+  "stil": "terracotta",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   51.32111335,
+   12.3714634
+  ],
+  "radius_m": 1364.0393855902275,
+  "strassennamen_gesetzt": 130,
+  "fakten": {
+   "flaeche_km2": 2.38,
+   "strassen": 35,
+   "strassen_km": 29.5,
+   "laengste_strasse": "Kurt-Eisner-Straße",
+   "laengste_strasse_km": 3.12,
+   "gruen_prozent": 28.0,
+   "wasser_prozent": 1.2,
+   "strassen_mit_bekanntem_namensgeber": 29
+  },
+  "geschichten": [
+   {
+    "strasse": "Karl-Liebknecht-Straße",
+    "text": "Karl Liebknecht (1871–1919), deutscher Politiker (SPD, KPD), MdR",
+    "mensch": true
+   },
+   {
+    "strasse": "Richard-Lehmann-Straße",
+    "text": "Richard Lehmann (1900–1945), Widerstandskämpfer gegen den Nationalsozialismus",
+    "mensch": true
+   },
+   {
+    "strasse": "Kurt-Eisner-Straße",
+    "text": "Kurt Eisner (1867–1919), deutscher Politiker, Journalist und Schriftsteller",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "sudvorstadt_leipzig_terracotta_rahmen_70x100.pdf",
+   "vorschau": "sudvorstadt_leipzig_terracotta_rahmen_70x100_vorschau.jpg"
+  }
+ }
+}

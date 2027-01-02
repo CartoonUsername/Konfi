@@ -1,0 +1,42 @@
+{
+ "titel": "Äußere Neustadt",
+ "untertitel": "Dresden",
+ "stil": "terracotta",
+ "format": "50x70",
+ "layout": "rahmen",
+ "mitte": [
+  51.06982235,
+  13.75232935
+ ],
+ "radius_m": 888.4405050006723,
+ "strassennamen_gesetzt": 117,
+ "fakten": {
+  "flaeche_km2": 1.12,
+  "strassen": 44,
+  "strassen_km": 14.0,
+  "laengste_strasse": "Königsbrücker Straße",
+  "laengste_strasse_km": 1.03,
+  "gruen_prozent": 9.8,
+  "wasser_prozent": 0.0,
+  "strassen_mit_bekanntem_namensgeber": 8
+ },
+ "geschichten": [
+  {
+   "strasse": "Stauffenbergallee",
+   "text": "Claus Schenk Graf von Stauffenberg (1907–1944), deutscher Offizier und Mitglied des Widerstandes vom 20. Juli…",
+   "mensch": true
+  },
+  {
+   "strasse": "Albertplatz",
+   "text": "Albert von Sachsen (1828–1902), König von Sachsen",
+   "mensch": true
+  },
+  {
+   "strasse": "Louisenstraße",
+   "text": "Maria Luisa von Bourbon-Parma (1802–1857), Tochter von Maria Luisa von Spanien",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

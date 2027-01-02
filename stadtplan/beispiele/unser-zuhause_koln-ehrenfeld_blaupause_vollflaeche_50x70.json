@@ -1,0 +1,16 @@
+{
+ "titel": "Unser Zuhause",
+ "untertitel": "Köln-Ehrenfeld",
+ "stil": "blaupause",
+ "format": "50x70",
+ "layout": "vollflaeche",
+ "mitte": [
+  50.9414815,
+  6.9373103
+ ],
+ "radius_m": 450.0,
+ "strassennamen_gesetzt": 108,
+ "geschichten": [],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

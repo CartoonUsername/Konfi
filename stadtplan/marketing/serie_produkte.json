@@ -1,0 +1,322 @@
+[
+ {
+  "art": "viertel",
+  "viertel": "Ehrenfeld",
+  "stadt": "Köln",
+  "handle": "stadtplan-poster-ehrenfeld-koln",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/ehrenfeld_koln_papier_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/ehrenfeld_koln_papier_nah_bcea714c-e5f3-4f74-879c-8d13a770085f.jpg?v=1798041526"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Kreuzberg",
+  "stadt": "Berlin",
+  "handle": "stadtplan-poster-kreuzberg-berlin",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/kreuzberg_berlin_nacht_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/kreuzberg_berlin_nacht_nah_8fac6e09-3f8f-4bbe-bda2-e8fcc754fa40.jpg?v=1798041526"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Prenzlauer Berg",
+  "stadt": "Berlin",
+  "handle": "stadtplan-poster-prenzlauer-berg-berlin",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/prenzlauer-berg_berlin_tinte_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/prenzlauer-berg_berlin_tinte_nah_b13082e3-75c2-4f19-9cd0-32f09166bb7b.jpg?v=1798041526"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Eppendorf",
+  "stadt": "Hamburg",
+  "handle": "stadtplan-poster-eppendorf-hamburg",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/eppendorf_hamburg_salbei_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/eppendorf_hamburg_salbei_nah_261287fb-dbd6-4f32-a5ad-aeb193dd43a8.jpg?v=1798041526"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Winterhude",
+  "stadt": "Hamburg",
+  "handle": "stadtplan-poster-winterhude-hamburg",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/winterhude_hamburg_blaupause_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/winterhude_hamburg_blaupause_nah_4eced66e-1d3f-4ae4-b529-fc15c683ab23.jpg?v=1798041526"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Haidhausen",
+  "stadt": "München",
+  "handle": "stadtplan-poster-haidhausen-munchen",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/haidhausen_munchen_terracotta_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/haidhausen_munchen_terracotta_nah_1c6be0c1-fcdf-4eb1-8990-e9c3cc710788.jpg?v=1798041527"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Schwabing",
+  "stadt": "München",
+  "handle": "stadtplan-poster-schwabing-munchen",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schwabing_munchen_papier_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schwabing_munchen_papier_nah_b738cdc6-1fe5-4d7b-b639-ad7fac6a9d12.jpg?v=1798041527"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Plagwitz",
+  "stadt": "Leipzig",
+  "handle": "stadtplan-poster-plagwitz-leipzig",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/plagwitz_leipzig_tinte_titel.jpg?v=1798059105",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/plagwitz_leipzig_tinte_nah_4a6a7ded-a3f6-43db-abec-b8952c5a482d.jpg?v=1798041527"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Südvorstadt",
+  "stadt": "Leipzig",
+  "handle": "stadtplan-poster-sudvorstadt-leipzig",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/sudvorstadt_leipzig_terracotta_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/sudvorstadt_leipzig_terracotta_nah_8db97234-015a-4d60-99f8-f014ea5c71a9.jpg?v=1798041527"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Nippes",
+  "stadt": "Köln",
+  "handle": "stadtplan-poster-nippes-koln",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/nippes_koln_salbei_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/nippes_koln_salbei_nah_eb98cb72-3e7c-42a9-8a51-25100da706a5.jpg?v=1798041527"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Ehrenfeld",
+  "stadt": "Köln",
+  "handle": "schriftkarte-ehrenfeld-koln",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_ehrenfeld_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_ehrenfeld_nah.jpg?v=1798026502"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Nippes",
+  "stadt": "Köln",
+  "handle": "schriftkarte-nippes-koln",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_nippes_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_nippes_nah_e931b20f-da36-4f32-8cfa-a4ca0b4f385a.jpg?v=1798041527"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Kreuzberg",
+  "stadt": "Berlin",
+  "handle": "schriftkarte-kreuzberg-berlin",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_kreuzberg_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_kreuzberg_nah.jpg?v=1798026503"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Prenzlauer Berg",
+  "stadt": "Berlin",
+  "handle": "schriftkarte-prenzlauer-berg-berlin",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_prenzlauer-berg_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_prenzlauer-berg_nah_9b228f56-8a89-4e6f-b5c4-ead48ebd2cdc.jpg?v=1798041527"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Eppendorf",
+  "stadt": "Hamburg",
+  "handle": "schriftkarte-eppendorf-hamburg",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_eppendorf_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_eppendorf_nah_2122b1f0-8b9e-4c9f-853e-612289b9e881.jpg?v=1798041528"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Winterhude",
+  "stadt": "Hamburg",
+  "handle": "schriftkarte-winterhude-hamburg",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_winterhude_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_winterhude_nah_60115857-4509-4f6a-9482-5934ee151cc6.jpg?v=1798041528"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Haidhausen",
+  "stadt": "München",
+  "handle": "schriftkarte-haidhausen-munchen",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_haidhausen_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_haidhausen_nah.jpg?v=1798026502"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Schwabing",
+  "stadt": "München",
+  "handle": "schriftkarte-schwabing-munchen",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_schwabing_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_schwabing_nah.jpg?v=1798026503"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Plagwitz",
+  "stadt": "Leipzig",
+  "handle": "schriftkarte-plagwitz-leipzig",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_plagwitz_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_plagwitz_nah_8505a87a-2de8-4be9-a20f-056a2e6e7699.jpg?v=1798041528"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Südvorstadt",
+  "stadt": "Leipzig",
+  "handle": "schriftkarte-sudvorstadt-leipzig",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_suedvorstadt_titel.jpg?v=1798059106",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schrift_suedvorstadt_nah.jpg?v=1798026503"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Bornheim",
+  "stadt": "Frankfurt am Main",
+  "handle": "stadtplan-poster-bornheim-frankfurt-am-main",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-bornheim-frankfurt-am-main_titel.jpg?v=1798133985",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-bornheim-frankfurt-am-main_nah.jpg?v=1798133985"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Bornheim",
+  "stadt": "Frankfurt am Main",
+  "handle": "schriftkarte-bornheim-frankfurt-am-main",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-bornheim-frankfurt-am-main_titel.jpg?v=1798133985",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-bornheim-frankfurt-am-main_nah.jpg?v=1798133985"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Sachsenhausen-Nord",
+  "stadt": "Frankfurt am Main",
+  "handle": "stadtplan-poster-sachsenhausen-nord-frankfurt-am-main",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-sachsenhausen-nord-frankfurt-am-main_titel.jpg?v=1798134108",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-sachsenhausen-nord-frankfurt-am-main_nah.jpg?v=1798134108"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Sachsenhausen-Nord",
+  "stadt": "Frankfurt am Main",
+  "handle": "schriftkarte-sachsenhausen-nord-frankfurt-am-main",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-sachsenhausen-nord-frankfurt-am-main_titel.jpg?v=1798134108",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-sachsenhausen-nord-frankfurt-am-main_nah.jpg?v=1798134108"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Stuttgart-Mitte",
+  "stadt": "Stuttgart",
+  "handle": "stadtplan-poster-stuttgart-mitte-stuttgart",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-stuttgart-mitte-stuttgart_titel.jpg?v=1798134109",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-stuttgart-mitte-stuttgart_nah.jpg?v=1798134109"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Stuttgart-Mitte",
+  "stadt": "Stuttgart",
+  "handle": "schriftkarte-stuttgart-mitte-stuttgart",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-stuttgart-mitte-stuttgart_titel.jpg?v=1798134110",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-stuttgart-mitte-stuttgart_nah.jpg?v=1798134109"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Bad Cannstatt",
+  "stadt": "Stuttgart",
+  "handle": "stadtplan-poster-bad-cannstatt-stuttgart",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-bad-cannstatt-stuttgart_titel.jpg?v=1798134111",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-bad-cannstatt-stuttgart_nah.jpg?v=1798134110"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Bad Cannstatt",
+  "stadt": "Stuttgart",
+  "handle": "schriftkarte-bad-cannstatt-stuttgart",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-bad-cannstatt-stuttgart_titel.jpg?v=1798134111",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-bad-cannstatt-stuttgart_nah.jpg?v=1798134111"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Flingern-Nord",
+  "stadt": "Düsseldorf",
+  "handle": "stadtplan-poster-flingern-nord-duesseldorf",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-flingern-nord-duesseldorf_titel.jpg?v=1798134112",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-flingern-nord-duesseldorf_nah.jpg?v=1798134112"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Flingern-Nord",
+  "stadt": "Düsseldorf",
+  "handle": "schriftkarte-flingern-nord-duesseldorf",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-flingern-nord-duesseldorf_titel.jpg?v=1798134113",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-flingern-nord-duesseldorf_nah.jpg?v=1798134112"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Pempelfort",
+  "stadt": "Düsseldorf",
+  "handle": "stadtplan-poster-pempelfort-duesseldorf",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-pempelfort-duesseldorf_titel.jpg?v=1798134114",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-pempelfort-duesseldorf_nah.jpg?v=1798134113"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Pempelfort",
+  "stadt": "Düsseldorf",
+  "handle": "schriftkarte-pempelfort-duesseldorf",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-pempelfort-duesseldorf_titel.jpg?v=1798134114",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-pempelfort-duesseldorf_nah.jpg?v=1798134114"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Äußere Neustadt",
+  "stadt": "Dresden",
+  "handle": "stadtplan-poster-aeussere-neustadt-dresden",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-aeussere-neustadt-dresden_titel.jpg?v=1798134115",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-aeussere-neustadt-dresden_nah.jpg?v=1798134115"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Äußere Neustadt",
+  "stadt": "Dresden",
+  "handle": "schriftkarte-aeussere-neustadt-dresden",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-aeussere-neustadt-dresden_titel.jpg?v=1798134116",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-aeussere-neustadt-dresden_nah.jpg?v=1798134115"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Blasewitz",
+  "stadt": "Dresden",
+  "handle": "stadtplan-poster-blasewitz-dresden",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-blasewitz-dresden_titel.jpg?v=1798134117",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-blasewitz-dresden_nah.jpg?v=1798134116"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Blasewitz",
+  "stadt": "Dresden",
+  "handle": "schriftkarte-blasewitz-dresden",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-blasewitz-dresden_titel.jpg?v=1798134117",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-blasewitz-dresden_nah.jpg?v=1798134117"
+ },
+ {
+  "art": "viertel",
+  "viertel": "Linden-Nord",
+  "stadt": "Hannover",
+  "handle": "stadtplan-poster-linden-nord-hannover",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-linden-nord-hannover_titel.jpg?v=1798134118",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-linden-nord-hannover_nah.jpg?v=1798134118"
+ },
+ {
+  "art": "schrift",
+  "viertel": "Linden-Nord",
+  "stadt": "Hannover",
+  "handle": "schriftkarte-linden-nord-hannover",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-linden-nord-hannover_titel.jpg?v=1798134118",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-linden-nord-hannover_nah.jpg?v=1798134118"
+ },
+ {
+  "art": "viertel",
+  "viertel": "List",
+  "stadt": "Hannover",
+  "handle": "stadtplan-poster-list-hannover",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-list-hannover_titel.jpg?v=1798134120",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/stadtplan-poster-list-hannover_nah.jpg?v=1798134120"
+ },
+ {
+  "art": "schrift",
+  "viertel": "List",
+  "stadt": "Hannover",
+  "handle": "schriftkarte-list-hannover",
+  "titel": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-list-hannover_titel.jpg?v=1798134120",
+  "nah": "https://cdn.shopify.com/s/files/1/1036/8486/6377/files/schriftkarte-list-hannover_nah.jpg?v=1798134120"
+ }
+]

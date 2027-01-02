@@ -1,0 +1,42 @@
+{
+ "titel": "Pempelfort",
+ "untertitel": "Düsseldorf",
+ "stil": "salbei",
+ "format": "30x40",
+ "layout": "rahmen",
+ "mitte": [
+  51.235716149999995,
+  6.7823673499999995
+ ],
+ "radius_m": 1223.6551165927062,
+ "strassennamen_gesetzt": 139,
+ "fakten": {
+  "flaeche_km2": 2.7,
+  "strassen": 91,
+  "strassen_km": 41.5,
+  "laengste_strasse": "Toulouser Allee",
+  "laengste_strasse_km": 3.47,
+  "gruen_prozent": 16.6,
+  "wasser_prozent": 4.8,
+  "strassen_mit_bekanntem_namensgeber": 77
+ },
+ "geschichten": [
+  {
+   "strasse": "Joseph-Beuys-Ufer",
+   "text": "Joseph Beuys (1921–1986), deutscher Aktionskünstler, Bildhauer, Medailleur, Zeichner",
+   "mensch": true
+  },
+  {
+   "strasse": "Heinrich-Heine-Allee",
+   "text": "Heinrich Heine (1797–1856), deutscher Dichter und Publizist",
+   "mensch": true
+  },
+  {
+   "strasse": "Fritz-Roeber-Straße",
+   "text": "Fritz Roeber (1851–1924), deutscher Maler, Illustrator und Lithograph",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

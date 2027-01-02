@@ -1,0 +1,5 @@
+cairocffi>=1.7
+shapely>=2.0
+Pillow>=10
+requests>=2.31
+numpy>=1.26

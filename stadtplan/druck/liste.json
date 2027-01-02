@@ -1,0 +1,202 @@
+{
+ "Stadtplan-Poster Bornheim, Frankfurt am Main": {
+  "datei": "stadtplan-poster-bornheim-frankfurt-am-main",
+  "bg": "#e9eddf",
+  "gelato": false
+ },
+ "Schriftkarte Bornheim, Frankfurt am Main": {
+  "datei": "schriftkarte-bornheim-frankfurt-am-main",
+  "bg": "#e6eadb",
+  "gelato": false
+ },
+ "Stadtplan-Poster Sachsenhausen-Nord, Frankfurt am Main": {
+  "datei": "stadtplan-poster-sachsenhausen-nord-frankfurt-am-main",
+  "bg": "#ffffff",
+  "gelato": false
+ },
+ "Schriftkarte Sachsenhausen-Nord, Frankfurt am Main": {
+  "datei": "schriftkarte-sachsenhausen-nord-frankfurt-am-main",
+  "bg": "#ffffff",
+  "gelato": false
+ },
+ "Stadtplan-Poster Stuttgart-Mitte, Stuttgart": {
+  "datei": "stadtplan-poster-stuttgart-mitte-stuttgart",
+  "bg": "#f5efe3",
+  "gelato": false
+ },
+ "Schriftkarte Stuttgart-Mitte, Stuttgart": {
+  "datei": "schriftkarte-stuttgart-mitte-stuttgart",
+  "bg": "#f3ede1",
+  "gelato": false
+ },
+ "Stadtplan-Poster Bad Cannstatt, Stuttgart": {
+  "datei": "stadtplan-poster-bad-cannstatt-stuttgart",
+  "bg": "#f7e3d3",
+  "gelato": false
+ },
+ "Schriftkarte Bad Cannstatt, Stuttgart": {
+  "datei": "schriftkarte-bad-cannstatt-stuttgart",
+  "bg": "#f6e2d2",
+  "gelato": false
+ },
+ "Stadtplan-Poster Flingern-Nord, Düsseldorf": {
+  "datei": "stadtplan-poster-flingern-nord-duesseldorf",
+  "bg": "#0f1b2d",
+  "gelato": false
+ },
+ "Schriftkarte Flingern-Nord, Düsseldorf": {
+  "datei": "schriftkarte-flingern-nord-duesseldorf",
+  "bg": "#111a2b",
+  "gelato": false
+ },
+ "Stadtplan-Poster Pempelfort, Düsseldorf": {
+  "datei": "stadtplan-poster-pempelfort-duesseldorf",
+  "bg": "#e9eddf",
+  "gelato": false
+ },
+ "Schriftkarte Pempelfort, Düsseldorf": {
+  "datei": "schriftkarte-pempelfort-duesseldorf",
+  "bg": "#e6eadb",
+  "gelato": false
+ },
+ "Stadtplan-Poster Äußere Neustadt, Dresden": {
+  "datei": "stadtplan-poster-aeussere-neustadt-dresden",
+  "bg": "#f7e3d3",
+  "gelato": false
+ },
+ "Schriftkarte Äußere Neustadt, Dresden": {
+  "datei": "schriftkarte-aeussere-neustadt-dresden",
+  "bg": "#f6e2d2",
+  "gelato": false
+ },
+ "Stadtplan-Poster Blasewitz, Dresden": {
+  "datei": "stadtplan-poster-blasewitz-dresden",
+  "bg": "#12356b",
+  "gelato": false
+ },
+ "Schriftkarte Blasewitz, Dresden": {
+  "datei": "schriftkarte-blasewitz-dresden",
+  "bg": "#12356b",
+  "gelato": false
+ },
+ "Stadtplan-Poster Linden-Nord, Hannover": {
+  "datei": "stadtplan-poster-linden-nord-hannover",
+  "bg": "#ffffff",
+  "gelato": false
+ },
+ "Schriftkarte Linden-Nord, Hannover": {
+  "datei": "schriftkarte-linden-nord-hannover",
+  "bg": "#ffffff",
+  "gelato": false
+ },
+ "Stadtplan-Poster List, Hannover": {
+  "datei": "stadtplan-poster-list-hannover",
+  "bg": "#f5efe3",
+  "gelato": false
+ },
+ "Schriftkarte List, Hannover": {
+  "datei": "schriftkarte-list-hannover",
+  "bg": "#f3ede1",
+  "gelato": false
+ },
+ "Stadtplan-Poster Ehrenfeld, Köln": {
+  "datei": "stadtplan-poster-ehrenfeld-koeln",
+  "bg": "#f5efe3",
+  "gelato": true
+ },
+ "Schriftkarte Ehrenfeld, Köln": {
+  "datei": "schriftkarte-ehrenfeld-koeln",
+  "bg": "#f3ede1",
+  "gelato": true
+ },
+ "Stadtplan-Poster Nippes, Köln": {
+  "datei": "stadtplan-poster-nippes-koeln",
+  "bg": "#e9eddf",
+  "gelato": true
+ },
+ "Schriftkarte Nippes, Köln": {
+  "datei": "schriftkarte-nippes-koeln",
+  "bg": "#e6eadb",
+  "gelato": true
+ },
+ "Stadtplan-Poster Kreuzberg, Berlin": {
+  "datei": "stadtplan-poster-kreuzberg-berlin",
+  "bg": "#0f1b2d",
+  "gelato": true
+ },
+ "Schriftkarte Kreuzberg, Berlin": {
+  "datei": "schriftkarte-kreuzberg-berlin",
+  "bg": "#111a2b",
+  "gelato": true
+ },
+ "Stadtplan-Poster Prenzlauer Berg, Berlin": {
+  "datei": "stadtplan-poster-prenzlauer-berg-berlin",
+  "bg": "#ffffff",
+  "gelato": true
+ },
+ "Schriftkarte Prenzlauer Berg, Berlin": {
+  "datei": "schriftkarte-prenzlauer-berg-berlin",
+  "bg": "#ffffff",
+  "gelato": true
+ },
+ "Stadtplan-Poster Eppendorf, Hamburg": {
+  "datei": "stadtplan-poster-eppendorf-hamburg",
+  "bg": "#e9eddf",
+  "gelato": true
+ },
+ "Schriftkarte Eppendorf, Hamburg": {
+  "datei": "schriftkarte-eppendorf-hamburg",
+  "bg": "#e6eadb",
+  "gelato": true
+ },
+ "Stadtplan-Poster Winterhude, Hamburg": {
+  "datei": "stadtplan-poster-winterhude-hamburg",
+  "bg": "#12356b",
+  "gelato": true
+ },
+ "Schriftkarte Winterhude, Hamburg": {
+  "datei": "schriftkarte-winterhude-hamburg",
+  "bg": "#12356b",
+  "gelato": true
+ },
+ "Stadtplan-Poster Haidhausen, München": {
+  "datei": "stadtplan-poster-haidhausen-muenchen",
+  "bg": "#f7e3d3",
+  "gelato": true
+ },
+ "Schriftkarte Haidhausen, München": {
+  "datei": "schriftkarte-haidhausen-muenchen",
+  "bg": "#f6e2d2",
+  "gelato": true
+ },
+ "Stadtplan-Poster Schwabing, München": {
+  "datei": "stadtplan-poster-schwabing-muenchen",
+  "bg": "#f5efe3",
+  "gelato": true
+ },
+ "Schriftkarte Schwabing, München": {
+  "datei": "schriftkarte-schwabing-muenchen",
+  "bg": "#f3ede1",
+  "gelato": true
+ },
+ "Stadtplan-Poster Plagwitz, Leipzig": {
+  "datei": "stadtplan-poster-plagwitz-leipzig",
+  "bg": "#ffffff",
+  "gelato": true
+ },
+ "Schriftkarte Plagwitz, Leipzig": {
+  "datei": "schriftkarte-plagwitz-leipzig",
+  "bg": "#ffffff",
+  "gelato": true
+ },
+ "Stadtplan-Poster Südvorstadt, Leipzig": {
+  "datei": "stadtplan-poster-suedvorstadt-leipzig",
+  "bg": "#f7e3d3",
+  "gelato": true
+ },
+ "Schriftkarte Südvorstadt, Leipzig": {
+  "datei": "schriftkarte-suedvorstadt-leipzig",
+  "bg": "#f6e2d2",
+  "gelato": true
+ }
+}

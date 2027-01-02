@@ -1,0 +1,42 @@
+{
+ "titel": "Plagwitz",
+ "untertitel": "Leipzig",
+ "stil": "tinte",
+ "format": "50x70",
+ "layout": "rahmen",
+ "mitte": [
+  51.3253814,
+  12.33418485
+ ],
+ "radius_m": 1163.4901201890225,
+ "strassennamen_gesetzt": 137,
+ "fakten": {
+  "flaeche_km2": 1.75,
+  "strassen": 42,
+  "strassen_km": 20.4,
+  "laengste_strasse": "Zschochersche Straße",
+  "laengste_strasse_km": 1.65,
+  "gruen_prozent": 11.6,
+  "wasser_prozent": 2.4,
+  "strassen_mit_bekanntem_namensgeber": 25
+ },
+ "geschichten": [
+  {
+   "strasse": "Karl-Heine-Straße",
+   "text": "Carl Erdmann Heine (1819–1888), deutscher Rechtsanwalt und Politiker (DFP), MdR, MdL",
+   "mensch": true
+  },
+  {
+   "strasse": "Erich-Zeigner-Allee",
+   "text": "Erich Zeigner (1886–1949), deutscher Jurist und Politiker (SPD, SED), MdV",
+   "mensch": true
+  },
+  {
+   "strasse": "Holbeinstraße",
+   "text": "Hans Holbein der Jüngere (1497–1543), deutscher Maler",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

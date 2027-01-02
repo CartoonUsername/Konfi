@@ -1,0 +1,16 @@
+{
+ "titel": "Haidhausen",
+ "untertitel": "München",
+ "stil": "terracotta",
+ "format": "30x40",
+ "layout": "rahmen",
+ "mitte": [
+  48.1326627,
+  11.6011221
+ ],
+ "radius_m": 800,
+ "strassennamen_gesetzt": 111,
+ "geschichten": [],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

@@ -1,0 +1,1334 @@
+{
+ "Bornheim, Frankfurt am Main|50x70": {
+  "titel": "Bornheim",
+  "untertitel": "Frankfurt am Main",
+  "stil": "salbei",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   50.132881299999994,
+   8.711865249999999
+  ],
+  "radius_m": 1357.919514846677,
+  "strassennamen_gesetzt": 176,
+  "fakten": {
+   "flaeche_km2": 2.77,
+   "strassen": 90,
+   "strassen_km": 31.4,
+   "laengste_strasse": "Berger Straße",
+   "laengste_strasse_km": 1.93,
+   "gruen_prozent": 26.7,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 27
+  },
+  "geschichten": [
+   {
+    "strasse": "Rothschildallee",
+    "text": "Mayer Amschel Rothschild (1743–1812), deutscher Bankier und Gründer des Hauses Rothschild",
+    "mensch": true
+   },
+   {
+    "strasse": "Propst-Goebels-Weg",
+    "text": "Karl Goebels (1901–1991), deutscher evangelischer Theologe",
+    "mensch": true
+   },
+   {
+    "strasse": "Walter-Hesselbach-Straße",
+    "text": "Walter Hesselbach (1915–1993), deutscher Bankmanager",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "bornheim_frankfurt-am-main_salbei_rahmen_50x70.pdf",
+   "vorschau": "bornheim_frankfurt-am-main_salbei_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Bornheim, Frankfurt am Main|30x40": {
+  "titel": "Bornheim",
+  "untertitel": "Frankfurt am Main",
+  "stil": "salbei",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   50.132881299999994,
+   8.711865249999999
+  ],
+  "radius_m": 1466.2994669464977,
+  "strassennamen_gesetzt": 110,
+  "fakten": {
+   "flaeche_km2": 2.77,
+   "strassen": 90,
+   "strassen_km": 31.4,
+   "laengste_strasse": "Berger Straße",
+   "laengste_strasse_km": 1.93,
+   "gruen_prozent": 26.7,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 27
+  },
+  "geschichten": [
+   {
+    "strasse": "Rothschildallee",
+    "text": "Mayer Amschel Rothschild (1743–1812), deutscher Bankier und Gründer des Hauses Rothschild",
+    "mensch": true
+   },
+   {
+    "strasse": "Propst-Goebels-Weg",
+    "text": "Karl Goebels (1901–1991), deutscher evangelischer Theologe",
+    "mensch": true
+   },
+   {
+    "strasse": "Walter-Hesselbach-Straße",
+    "text": "Walter Hesselbach (1915–1993), deutscher Bankmanager",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "bornheim_frankfurt-am-main_salbei_rahmen_30x40.pdf",
+   "vorschau": "bornheim_frankfurt-am-main_salbei_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Bornheim, Frankfurt am Main|70x100": {
+  "titel": "Bornheim",
+  "untertitel": "Frankfurt am Main",
+  "stil": "salbei",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   50.132881299999994,
+   8.711865249999999
+  ],
+  "radius_m": 1316.2249345469472,
+  "strassennamen_gesetzt": 187,
+  "fakten": {
+   "flaeche_km2": 2.77,
+   "strassen": 90,
+   "strassen_km": 31.4,
+   "laengste_strasse": "Berger Straße",
+   "laengste_strasse_km": 1.93,
+   "gruen_prozent": 26.7,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 27
+  },
+  "geschichten": [
+   {
+    "strasse": "Rothschildallee",
+    "text": "Mayer Amschel Rothschild (1743–1812), deutscher Bankier und Gründer des Hauses Rothschild",
+    "mensch": true
+   },
+   {
+    "strasse": "Propst-Goebels-Weg",
+    "text": "Karl Goebels (1901–1991), deutscher evangelischer Theologe",
+    "mensch": true
+   },
+   {
+    "strasse": "Walter-Hesselbach-Straße",
+    "text": "Walter Hesselbach (1915–1993), deutscher Bankmanager",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "bornheim_frankfurt-am-main_salbei_rahmen_70x100.pdf",
+   "vorschau": "bornheim_frankfurt-am-main_salbei_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Bad Cannstatt, Stuttgart|50x70": {
+  "titel": "Bad Cannstatt",
+  "untertitel": "Stuttgart",
+  "stil": "terracotta",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   48.8067821,
+   9.218102049999999
+  ],
+  "radius_m": 3178.3614076945096,
+  "strassennamen_gesetzt": 279,
+  "fakten": {
+   "flaeche_km2": 15.56,
+   "strassen": 353,
+   "strassen_km": 159.3,
+   "laengste_strasse": "Neckartalstraße",
+   "laengste_strasse_km": 4.65,
+   "gruen_prozent": 22.6,
+   "wasser_prozent": 3.1,
+   "strassen_mit_bekanntem_namensgeber": 0
+  },
+  "geschichten": [],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "bad-cannstatt_stuttgart_terracotta_rahmen_50x70.pdf",
+   "vorschau": "bad-cannstatt_stuttgart_terracotta_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Bad Cannstatt, Stuttgart|30x40": {
+  "titel": "Bad Cannstatt",
+  "untertitel": "Stuttgart",
+  "stil": "terracotta",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   48.8067821,
+   9.218102049999999
+  ],
+  "radius_m": 3178.3614076945096,
+  "strassennamen_gesetzt": 127,
+  "fakten": {
+   "flaeche_km2": 15.56,
+   "strassen": 353,
+   "strassen_km": 159.3,
+   "laengste_strasse": "Neckartalstraße",
+   "laengste_strasse_km": 4.65,
+   "gruen_prozent": 22.6,
+   "wasser_prozent": 3.1,
+   "strassen_mit_bekanntem_namensgeber": 0
+  },
+  "geschichten": [],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "bad-cannstatt_stuttgart_terracotta_rahmen_30x40.pdf",
+   "vorschau": "bad-cannstatt_stuttgart_terracotta_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Bad Cannstatt, Stuttgart|70x100": {
+  "titel": "Bad Cannstatt",
+  "untertitel": "Stuttgart",
+  "stil": "terracotta",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   48.8067821,
+   9.218102049999999
+  ],
+  "radius_m": 3178.3614076945096,
+  "strassennamen_gesetzt": 346,
+  "fakten": {
+   "flaeche_km2": 15.56,
+   "strassen": 353,
+   "strassen_km": 159.3,
+   "laengste_strasse": "Neckartalstraße",
+   "laengste_strasse_km": 4.65,
+   "gruen_prozent": 22.6,
+   "wasser_prozent": 3.1,
+   "strassen_mit_bekanntem_namensgeber": 0
+  },
+  "geschichten": [],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "bad-cannstatt_stuttgart_terracotta_rahmen_70x100.pdf",
+   "vorschau": "bad-cannstatt_stuttgart_terracotta_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Flingern-Nord, Düsseldorf|50x70": {
+  "titel": "Flingern Nord",
+  "untertitel": "Düsseldorf",
+  "stil": "nacht",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   51.23013885,
+   6.81890365
+  ],
+  "radius_m": 1628.6891852342478,
+  "strassennamen_gesetzt": 197,
+  "fakten": {
+   "flaeche_km2": 2.77,
+   "strassen": 81,
+   "strassen_km": 33.4,
+   "laengste_strasse": "Hellweg",
+   "laengste_strasse_km": 2.14,
+   "gruen_prozent": 16.4,
+   "wasser_prozent": 0.1,
+   "strassen_mit_bekanntem_namensgeber": 73
+  },
+  "geschichten": [
+   {
+    "strasse": "Graf-Recke-Straße",
+    "text": "Adalbert von der Recke-Volmerstein (1791–1878), Gründungsvater der Diakonie",
+    "mensch": true
+   },
+   {
+    "strasse": "Walter-Eucken-Straße",
+    "text": "Walter Eucken (1891–1950), deutscher Ökonom",
+    "mensch": true
+   },
+   {
+    "strasse": "Simrockstraße",
+    "text": "Karl Simrock (1802–1876), deutscher Dichter und Schriftsteller",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "flingern-nord_dusseldorf_nacht_rahmen_50x70.pdf",
+   "vorschau": "flingern-nord_dusseldorf_nacht_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Flingern-Nord, Düsseldorf|30x40": {
+  "titel": "Flingern Nord",
+  "untertitel": "Düsseldorf",
+  "stil": "nacht",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   51.23013885,
+   6.81890365
+  ],
+  "radius_m": 1628.6891852342478,
+  "strassennamen_gesetzt": 104,
+  "fakten": {
+   "flaeche_km2": 2.77,
+   "strassen": 81,
+   "strassen_km": 33.4,
+   "laengste_strasse": "Hellweg",
+   "laengste_strasse_km": 2.14,
+   "gruen_prozent": 16.4,
+   "wasser_prozent": 0.1,
+   "strassen_mit_bekanntem_namensgeber": 73
+  },
+  "geschichten": [
+   {
+    "strasse": "Walter-Eucken-Straße",
+    "text": "Walter Eucken (1891–1950), deutscher Ökonom",
+    "mensch": true
+   },
+   {
+    "strasse": "Graf-Recke-Straße",
+    "text": "Adalbert von der Recke-Volmerstein (1791–1878), Gründungsvater der Diakonie",
+    "mensch": true
+   },
+   {
+    "strasse": "Hans-Sachs-Straße",
+    "text": "Hans Sachs (1494–1576), Nürnberger Schuhmacher, Spruchdichter",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "flingern-nord_dusseldorf_nacht_rahmen_30x40.pdf",
+   "vorschau": "flingern-nord_dusseldorf_nacht_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Flingern-Nord, Düsseldorf|70x100": {
+  "titel": "Flingern Nord",
+  "untertitel": "Düsseldorf",
+  "stil": "nacht",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   51.23013885,
+   6.81890365
+  ],
+  "radius_m": 1628.6891852342478,
+  "strassennamen_gesetzt": 216,
+  "fakten": {
+   "flaeche_km2": 2.77,
+   "strassen": 81,
+   "strassen_km": 33.4,
+   "laengste_strasse": "Hellweg",
+   "laengste_strasse_km": 2.14,
+   "gruen_prozent": 16.4,
+   "wasser_prozent": 0.1,
+   "strassen_mit_bekanntem_namensgeber": 73
+  },
+  "geschichten": [
+   {
+    "strasse": "Graf-Recke-Straße",
+    "text": "Adalbert von der Recke-Volmerstein (1791–1878), Gründungsvater der Diakonie",
+    "mensch": true
+   },
+   {
+    "strasse": "Simrockstraße",
+    "text": "Karl Simrock (1802–1876), deutscher Dichter und Schriftsteller",
+    "mensch": true
+   },
+   {
+    "strasse": "Walter-Eucken-Straße",
+    "text": "Walter Eucken (1891–1950), deutscher Ökonom",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "flingern-nord_dusseldorf_nacht_rahmen_70x100.pdf",
+   "vorschau": "flingern-nord_dusseldorf_nacht_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Pempelfort, Düsseldorf|50x70": {
+  "titel": "Pempelfort",
+  "untertitel": "Düsseldorf",
+  "stil": "salbei",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   51.235716149999995,
+   6.7823673499999995
+  ],
+  "radius_m": 1223.6551165927062,
+  "strassennamen_gesetzt": 235,
+  "fakten": {
+   "flaeche_km2": 2.7,
+   "strassen": 91,
+   "strassen_km": 41.5,
+   "laengste_strasse": "Toulouser Allee",
+   "laengste_strasse_km": 3.47,
+   "gruen_prozent": 16.6,
+   "wasser_prozent": 4.8,
+   "strassen_mit_bekanntem_namensgeber": 77
+  },
+  "geschichten": [
+   {
+    "strasse": "Heinrich-Heine-Allee",
+    "text": "Heinrich Heine (1797–1856), deutscher Dichter und Publizist",
+    "mensch": true
+   },
+   {
+    "strasse": "Kennedydamm",
+    "text": "John F. Kennedy (1917–1963), US-amerikanischer Politiker",
+    "mensch": true
+   },
+   {
+    "strasse": "Fritz-Roeber-Straße",
+    "text": "Fritz Roeber (1851–1924), deutscher Maler, Illustrator und Lithograph",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "pempelfort_dusseldorf_salbei_rahmen_50x70.pdf",
+   "vorschau": "pempelfort_dusseldorf_salbei_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Pempelfort, Düsseldorf|30x40": {
+  "titel": "Pempelfort",
+  "untertitel": "Düsseldorf",
+  "stil": "salbei",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   51.235716149999995,
+   6.7823673499999995
+  ],
+  "radius_m": 1223.6551165927062,
+  "strassennamen_gesetzt": 139,
+  "fakten": {
+   "flaeche_km2": 2.7,
+   "strassen": 91,
+   "strassen_km": 41.5,
+   "laengste_strasse": "Toulouser Allee",
+   "laengste_strasse_km": 3.47,
+   "gruen_prozent": 16.6,
+   "wasser_prozent": 4.8,
+   "strassen_mit_bekanntem_namensgeber": 77
+  },
+  "geschichten": [
+   {
+    "strasse": "Joseph-Beuys-Ufer",
+    "text": "Joseph Beuys (1921–1986), deutscher Aktionskünstler, Bildhauer, Medailleur, Zeichner",
+    "mensch": true
+   },
+   {
+    "strasse": "Heinrich-Heine-Allee",
+    "text": "Heinrich Heine (1797–1856), deutscher Dichter und Publizist",
+    "mensch": true
+   },
+   {
+    "strasse": "Fritz-Roeber-Straße",
+    "text": "Fritz Roeber (1851–1924), deutscher Maler, Illustrator und Lithograph",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "pempelfort_dusseldorf_salbei_rahmen_30x40.pdf",
+   "vorschau": "pempelfort_dusseldorf_salbei_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Pempelfort, Düsseldorf|70x100": {
+  "titel": "Pempelfort",
+  "untertitel": "Düsseldorf",
+  "stil": "salbei",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   51.235716149999995,
+   6.7823673499999995
+  ],
+  "radius_m": 1223.6551165927062,
+  "strassennamen_gesetzt": 251,
+  "fakten": {
+   "flaeche_km2": 2.7,
+   "strassen": 91,
+   "strassen_km": 41.5,
+   "laengste_strasse": "Toulouser Allee",
+   "laengste_strasse_km": 3.47,
+   "gruen_prozent": 16.6,
+   "wasser_prozent": 4.8,
+   "strassen_mit_bekanntem_namensgeber": 77
+  },
+  "geschichten": [
+   {
+    "strasse": "Joseph-Beuys-Ufer",
+    "text": "Joseph Beuys (1921–1986), deutscher Aktionskünstler, Bildhauer, Medailleur, Zeichner",
+    "mensch": true
+   },
+   {
+    "strasse": "Kennedydamm",
+    "text": "John F. Kennedy (1917–1963), US-amerikanischer Politiker",
+    "mensch": true
+   },
+   {
+    "strasse": "Heinrich-Heine-Allee",
+    "text": "Heinrich Heine (1797–1856), deutscher Dichter und Publizist",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "pempelfort_dusseldorf_salbei_rahmen_70x100.pdf",
+   "vorschau": "pempelfort_dusseldorf_salbei_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Äußere Neustadt, Dresden|50x70": {
+  "titel": "Äußere Neustadt",
+  "untertitel": "Dresden",
+  "stil": "terracotta",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   51.06982235,
+   13.75232935
+  ],
+  "radius_m": 888.4405050006723,
+  "strassennamen_gesetzt": 117,
+  "fakten": {
+   "flaeche_km2": 1.12,
+   "strassen": 44,
+   "strassen_km": 14.0,
+   "laengste_strasse": "Königsbrücker Straße",
+   "laengste_strasse_km": 1.03,
+   "gruen_prozent": 9.8,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 8
+  },
+  "geschichten": [
+   {
+    "strasse": "Stauffenbergallee",
+    "text": "Claus Schenk Graf von Stauffenberg (1907–1944), deutscher Offizier und Mitglied des Widerstandes vom 20. Juli…",
+    "mensch": true
+   },
+   {
+    "strasse": "Albertplatz",
+    "text": "Albert von Sachsen (1828–1902), König von Sachsen",
+    "mensch": true
+   },
+   {
+    "strasse": "Louisenstraße",
+    "text": "Maria Luisa von Bourbon-Parma (1802–1857), Tochter von Maria Luisa von Spanien",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "auere-neustadt_dresden_terracotta_rahmen_50x70.pdf",
+   "vorschau": "auere-neustadt_dresden_terracotta_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Äußere Neustadt, Dresden|30x40": {
+  "titel": "Äußere Neustadt",
+  "untertitel": "Dresden",
+  "stil": "terracotta",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   51.06982235,
+   13.75232935
+  ],
+  "radius_m": 959.0859385828123,
+  "strassennamen_gesetzt": 92,
+  "fakten": {
+   "flaeche_km2": 1.12,
+   "strassen": 44,
+   "strassen_km": 14.0,
+   "laengste_strasse": "Königsbrücker Straße",
+   "laengste_strasse_km": 1.03,
+   "gruen_prozent": 9.8,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 8
+  },
+  "geschichten": [
+   {
+    "strasse": "Stauffenbergallee",
+    "text": "Claus Schenk Graf von Stauffenberg (1907–1944), deutscher Offizier und Mitglied des Widerstandes vom 20. Juli…",
+    "mensch": true
+   },
+   {
+    "strasse": "Albertplatz",
+    "text": "Albert von Sachsen (1828–1902), König von Sachsen",
+    "mensch": true
+   },
+   {
+    "strasse": "Antonstraße",
+    "text": "Anton von Sachsen (1755–1836), König von Sachsen",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "auere-neustadt_dresden_terracotta_rahmen_30x40.pdf",
+   "vorschau": "auere-neustadt_dresden_terracotta_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Äußere Neustadt, Dresden|70x100": {
+  "titel": "Äußere Neustadt",
+  "untertitel": "Dresden",
+  "stil": "terracotta",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   51.06982235,
+   13.75232935
+  ],
+  "radius_m": 861.2523215591652,
+  "strassennamen_gesetzt": 118,
+  "fakten": {
+   "flaeche_km2": 1.12,
+   "strassen": 44,
+   "strassen_km": 14.0,
+   "laengste_strasse": "Königsbrücker Straße",
+   "laengste_strasse_km": 1.03,
+   "gruen_prozent": 9.8,
+   "wasser_prozent": 0.0,
+   "strassen_mit_bekanntem_namensgeber": 8
+  },
+  "geschichten": [
+   {
+    "strasse": "Stauffenbergallee",
+    "text": "Claus Schenk Graf von Stauffenberg (1907–1944), deutscher Offizier und Mitglied des Widerstandes vom 20. Juli…",
+    "mensch": true
+   },
+   {
+    "strasse": "Albertplatz",
+    "text": "Albert von Sachsen (1828–1902), König von Sachsen",
+    "mensch": true
+   },
+   {
+    "strasse": "Louisenstraße",
+    "text": "Maria Luisa von Bourbon-Parma (1802–1857), Tochter von Maria Luisa von Spanien",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "auere-neustadt_dresden_terracotta_rahmen_70x100.pdf",
+   "vorschau": "auere-neustadt_dresden_terracotta_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Blasewitz, Dresden|50x70": {
+  "titel": "Blasewitz",
+  "untertitel": "Dresden",
+  "stil": "blaupause",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   51.04997209999999,
+   13.8027404
+  ],
+  "radius_m": 1671.0393482775976,
+  "strassennamen_gesetzt": 193,
+  "fakten": {
+   "flaeche_km2": 2.81,
+   "strassen": 68,
+   "strassen_km": 26.1,
+   "laengste_strasse": "Goetheallee",
+   "laengste_strasse_km": 1.4,
+   "gruen_prozent": 28.0,
+   "wasser_prozent": 7.9,
+   "strassen_mit_bekanntem_namensgeber": 32
+  },
+  "geschichten": [
+   {
+    "strasse": "Käthe-Kollwitz-Ufer",
+    "text": "Käthe Kollwitz (1867–1945), deutsche Künstlerin",
+    "mensch": true
+   },
+   {
+    "strasse": "Schillerstraße",
+    "text": "Friedrich Schiller (1759–1805), deutscher Dichter, Philosoph und Historiker",
+    "mensch": true
+   },
+   {
+    "strasse": "Bergmannstraße",
+    "text": "Ehregott Friedrich Bergmann (1710–1773), Bürgermeister in Dresden 1767 bis 1773",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "blasewitz_dresden_blaupause_rahmen_50x70.pdf",
+   "vorschau": "blasewitz_dresden_blaupause_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Blasewitz, Dresden|30x40": {
+  "titel": "Blasewitz",
+  "untertitel": "Dresden",
+  "stil": "blaupause",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   51.04997209999999,
+   13.8027404
+  ],
+  "radius_m": 1804.410407860382,
+  "strassennamen_gesetzt": 118,
+  "fakten": {
+   "flaeche_km2": 2.81,
+   "strassen": 68,
+   "strassen_km": 26.1,
+   "laengste_strasse": "Goetheallee",
+   "laengste_strasse_km": 1.4,
+   "gruen_prozent": 28.0,
+   "wasser_prozent": 7.9,
+   "strassen_mit_bekanntem_namensgeber": 32
+  },
+  "geschichten": [
+   {
+    "strasse": "Käthe-Kollwitz-Ufer",
+    "text": "Käthe Kollwitz (1867–1945), deutsche Künstlerin",
+    "mensch": true
+   },
+   {
+    "strasse": "Fetscherstraße",
+    "text": "Rainer Fetscher (1895–1945), österreichisch-deutscher Mediziner",
+    "mensch": true
+   },
+   {
+    "strasse": "Schillerstraße",
+    "text": "Friedrich Schiller (1759–1805), deutscher Dichter, Philosoph und Historiker",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "blasewitz_dresden_blaupause_rahmen_30x40.pdf",
+   "vorschau": "blasewitz_dresden_blaupause_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Blasewitz, Dresden|70x100": {
+  "titel": "Blasewitz",
+  "untertitel": "Dresden",
+  "stil": "blaupause",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   51.04997209999999,
+   13.8027404
+  ],
+  "radius_m": 1619.7305015241614,
+  "strassennamen_gesetzt": 207,
+  "fakten": {
+   "flaeche_km2": 2.81,
+   "strassen": 68,
+   "strassen_km": 26.1,
+   "laengste_strasse": "Goetheallee",
+   "laengste_strasse_km": 1.4,
+   "gruen_prozent": 28.0,
+   "wasser_prozent": 7.9,
+   "strassen_mit_bekanntem_namensgeber": 32
+  },
+  "geschichten": [
+   {
+    "strasse": "Käthe-Kollwitz-Ufer",
+    "text": "Käthe Kollwitz (1867–1945), deutsche Künstlerin",
+    "mensch": true
+   },
+   {
+    "strasse": "Schillerstraße",
+    "text": "Friedrich Schiller (1759–1805), deutscher Dichter, Philosoph und Historiker",
+    "mensch": true
+   },
+   {
+    "strasse": "Bergmannstraße",
+    "text": "Ehregott Friedrich Bergmann (1710–1773), Bürgermeister in Dresden 1767 bis 1773",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "blasewitz_dresden_blaupause_rahmen_70x100.pdf",
+   "vorschau": "blasewitz_dresden_blaupause_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Linden-Nord, Hannover|50x70": {
+  "titel": "Linden-Nord",
+  "untertitel": "Hannover",
+  "stil": "tinte",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   52.374180349999996,
+   9.706987900000001
+  ],
+  "radius_m": 754.2984757115041,
+  "strassennamen_gesetzt": 125,
+  "fakten": {
+   "flaeche_km2": 0.96,
+   "strassen": 57,
+   "strassen_km": 16.6,
+   "laengste_strasse": "Limmerstraße",
+   "laengste_strasse_km": 1.47,
+   "gruen_prozent": 17.3,
+   "wasser_prozent": 4.4,
+   "strassen_mit_bekanntem_namensgeber": 48
+  },
+  "geschichten": [
+   {
+    "strasse": "Almstadtweg",
+    "text": "Erna Almstadt (1894–1990), deutsche Arbeiterin und KPD-Mitglied",
+    "mensch": true
+   },
+   {
+    "strasse": "Wittekindstraße",
+    "text": "Widekind I. (1100–1136), Graf von Schwalenberg und Stammvater der Fürsten von Waldeck",
+    "mensch": true
+   },
+   {
+    "strasse": "Wilhelm-Bluhm-Straße",
+    "text": "Wilhelm Bluhm (1898–1942), deutscher Widerstandskämpfer der Sozialistischen Front im…",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "linden-nord_hannover_tinte_rahmen_50x70.pdf",
+   "vorschau": "linden-nord_hannover_tinte_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Linden-Nord, Hannover|30x40": {
+  "titel": "Linden-Nord",
+  "untertitel": "Hannover",
+  "stil": "tinte",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   52.374180349999996,
+   9.706987900000001
+  ],
+  "radius_m": 754.2984757115041,
+  "strassennamen_gesetzt": 82,
+  "fakten": {
+   "flaeche_km2": 0.96,
+   "strassen": 57,
+   "strassen_km": 16.6,
+   "laengste_strasse": "Limmerstraße",
+   "laengste_strasse_km": 1.47,
+   "gruen_prozent": 17.3,
+   "wasser_prozent": 4.4,
+   "strassen_mit_bekanntem_namensgeber": 48
+  },
+  "geschichten": [
+   {
+    "strasse": "Almstadtweg",
+    "text": "Erna Almstadt (1894–1990), deutsche Arbeiterin und KPD-Mitglied",
+    "mensch": true
+   },
+   {
+    "strasse": "Wilhelm-Bluhm-Straße",
+    "text": "Wilhelm Bluhm (1898–1942), deutscher Widerstandskämpfer der Sozialistischen Front im…",
+    "mensch": true
+   },
+   {
+    "strasse": "Noltestraße",
+    "text": "Ernst August Hermann Wilhelm Nolte (1805–1872), deutscher evangelischer Pfarrer",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "linden-nord_hannover_tinte_rahmen_30x40.pdf",
+   "vorschau": "linden-nord_hannover_tinte_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Linden-Nord, Hannover|70x100": {
+  "titel": "Linden-Nord",
+  "untertitel": "Hannover",
+  "stil": "tinte",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   52.374180349999996,
+   9.706987900000001
+  ],
+  "radius_m": 754.2984757115041,
+  "strassennamen_gesetzt": 130,
+  "fakten": {
+   "flaeche_km2": 0.96,
+   "strassen": 57,
+   "strassen_km": 16.6,
+   "laengste_strasse": "Limmerstraße",
+   "laengste_strasse_km": 1.47,
+   "gruen_prozent": 17.3,
+   "wasser_prozent": 4.4,
+   "strassen_mit_bekanntem_namensgeber": 48
+  },
+  "geschichten": [
+   {
+    "strasse": "Almstadtweg",
+    "text": "Erna Almstadt (1894–1990), deutsche Arbeiterin und KPD-Mitglied",
+    "mensch": true
+   },
+   {
+    "strasse": "Wittekindstraße",
+    "text": "Widekind I. (1100–1136), Graf von Schwalenberg und Stammvater der Fürsten von Waldeck",
+    "mensch": true
+   },
+   {
+    "strasse": "Wilhelm-Bluhm-Straße",
+    "text": "Wilhelm Bluhm (1898–1942), deutscher Widerstandskämpfer der Sozialistischen Front im…",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "linden-nord_hannover_tinte_rahmen_70x100.pdf",
+   "vorschau": "linden-nord_hannover_tinte_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "List, Hannover|50x70": {
+  "titel": "List",
+  "untertitel": "Hannover",
+  "stil": "papier",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   52.394460550000005,
+   9.763446550000001
+  ],
+  "radius_m": 2143.119986815648,
+  "strassennamen_gesetzt": 217,
+  "fakten": {
+   "flaeche_km2": 4.95,
+   "strassen": 207,
+   "strassen_km": 62.9,
+   "laengste_strasse": "Podbielskistraße",
+   "laengste_strasse_km": 5.41,
+   "gruen_prozent": 24.0,
+   "wasser_prozent": 1.6,
+   "strassen_mit_bekanntem_namensgeber": 184
+  },
+  "geschichten": [
+   {
+    "strasse": "Podbielskistraße",
+    "text": "Victor von Podbielski (1844–1916), deutscher Militär, zuletzt Generalleutnant und Politiker, MdR",
+    "mensch": true
+   },
+   {
+    "strasse": "Walderseestraße",
+    "text": "Alfred von Waldersee (1832–1904), preußischer Generalfeldmarschall",
+    "mensch": true
+   },
+   {
+    "strasse": "Constantinstraße",
+    "text": "Angely Constantin (1854–1916), Gründer einer Zigarettenfabrik in Hannover",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "list_hannover_papier_rahmen_50x70.pdf",
+   "vorschau": "list_hannover_papier_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "List, Hannover|30x40": {
+  "titel": "List",
+  "untertitel": "Hannover",
+  "stil": "papier",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   52.394460550000005,
+   9.763446550000001
+  ],
+  "radius_m": 2143.119986815648,
+  "strassennamen_gesetzt": 97,
+  "fakten": {
+   "flaeche_km2": 4.95,
+   "strassen": 207,
+   "strassen_km": 62.9,
+   "laengste_strasse": "Podbielskistraße",
+   "laengste_strasse_km": 5.41,
+   "gruen_prozent": 24.0,
+   "wasser_prozent": 1.6,
+   "strassen_mit_bekanntem_namensgeber": 184
+  },
+  "geschichten": [
+   {
+    "strasse": "Podbielskistraße",
+    "text": "Victor von Podbielski (1844–1916), deutscher Militär, zuletzt Generalleutnant und Politiker, MdR",
+    "mensch": true
+   },
+   {
+    "strasse": "Walderseestraße",
+    "text": "Alfred von Waldersee (1832–1904), preußischer Generalfeldmarschall",
+    "mensch": true
+   },
+   {
+    "strasse": "Constantinstraße",
+    "text": "Angely Constantin (1854–1916), Gründer einer Zigarettenfabrik in Hannover",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "list_hannover_papier_rahmen_30x40.pdf",
+   "vorschau": "list_hannover_papier_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "List, Hannover|70x100": {
+  "titel": "List",
+  "untertitel": "Hannover",
+  "stil": "papier",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   52.394460550000005,
+   9.763446550000001
+  ],
+  "radius_m": 2143.119986815648,
+  "strassennamen_gesetzt": 266,
+  "fakten": {
+   "flaeche_km2": 4.95,
+   "strassen": 207,
+   "strassen_km": 62.9,
+   "laengste_strasse": "Podbielskistraße",
+   "laengste_strasse_km": 5.41,
+   "gruen_prozent": 24.0,
+   "wasser_prozent": 1.6,
+   "strassen_mit_bekanntem_namensgeber": 184
+  },
+  "geschichten": [
+   {
+    "strasse": "Podbielskistraße",
+    "text": "Victor von Podbielski (1844–1916), deutscher Militär, zuletzt Generalleutnant und Politiker, MdR",
+    "mensch": true
+   },
+   {
+    "strasse": "Walderseestraße",
+    "text": "Alfred von Waldersee (1832–1904), preußischer Generalfeldmarschall",
+    "mensch": true
+   },
+   {
+    "strasse": "Constantinstraße",
+    "text": "Angely Constantin (1854–1916), Gründer einer Zigarettenfabrik in Hannover",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "list_hannover_papier_rahmen_70x100.pdf",
+   "vorschau": "list_hannover_papier_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Sachsenhausen-Nord, Frankfurt am Main|50x70": {
+  "titel": "Sachsenhausen Nord",
+  "untertitel": "Frankfurt am Main",
+  "stil": "tinte",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   50.098517750000006,
+   8.686066149999998
+  ],
+  "radius_m": 2572.740614712285,
+  "strassennamen_gesetzt": 265,
+  "fakten": {
+   "flaeche_km2": 4.16,
+   "strassen": 136,
+   "strassen_km": 55.0,
+   "laengste_strasse": "Gerbermühlstraße",
+   "laengste_strasse_km": 3.37,
+   "gruen_prozent": 9.0,
+   "wasser_prozent": 8.3,
+   "strassen_mit_bekanntem_namensgeber": 64
+  },
+  "geschichten": [
+   {
+    "strasse": "Kennedyallee",
+    "text": "John F. Kennedy (1917–1963), US-amerikanischer Politiker",
+    "mensch": true
+   },
+   {
+    "strasse": "Stresemannallee",
+    "text": "Gustav Stresemann (1878–1929), deutscher Reichskanzler, Außenminister und Staatsmann",
+    "mensch": true
+   },
+   {
+    "strasse": "Wendelsweg",
+    "text": "Wendelin (554–617), katholischer Heiliger",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "sachsenhausen-nord_frankfurt-am-main_tinte_rahmen_50x70.pdf",
+   "vorschau": "sachsenhausen-nord_frankfurt-am-main_tinte_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Sachsenhausen-Nord, Frankfurt am Main|30x40": {
+  "titel": "Sachsenhausen Nord",
+  "untertitel": "Frankfurt am Main",
+  "stil": "tinte",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   50.098517750000006,
+   8.686066149999998
+  ],
+  "radius_m": 2572.740614712285,
+  "strassennamen_gesetzt": 126,
+  "fakten": {
+   "flaeche_km2": 4.16,
+   "strassen": 136,
+   "strassen_km": 55.0,
+   "laengste_strasse": "Gerbermühlstraße",
+   "laengste_strasse_km": 3.37,
+   "gruen_prozent": 9.0,
+   "wasser_prozent": 8.3,
+   "strassen_mit_bekanntem_namensgeber": 64
+  },
+  "geschichten": [
+   {
+    "strasse": "Kennedyallee",
+    "text": "John F. Kennedy (1917–1963), US-amerikanischer Politiker",
+    "mensch": true
+   },
+   {
+    "strasse": "Stresemannallee",
+    "text": "Gustav Stresemann (1878–1929), deutscher Reichskanzler, Außenminister und Staatsmann",
+    "mensch": true
+   },
+   {
+    "strasse": "Wendelsweg",
+    "text": "Wendelin (554–617), katholischer Heiliger",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "sachsenhausen-nord_frankfurt-am-main_tinte_rahmen_30x40.pdf",
+   "vorschau": "sachsenhausen-nord_frankfurt-am-main_tinte_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Sachsenhausen-Nord, Frankfurt am Main|70x100": {
+  "titel": "Sachsenhausen Nord",
+  "untertitel": "Frankfurt am Main",
+  "stil": "tinte",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   50.098517750000006,
+   8.686066149999998
+  ],
+  "radius_m": 2572.740614712285,
+  "strassennamen_gesetzt": 302,
+  "fakten": {
+   "flaeche_km2": 4.16,
+   "strassen": 136,
+   "strassen_km": 55.0,
+   "laengste_strasse": "Gerbermühlstraße",
+   "laengste_strasse_km": 3.37,
+   "gruen_prozent": 9.0,
+   "wasser_prozent": 8.3,
+   "strassen_mit_bekanntem_namensgeber": 64
+  },
+  "geschichten": [
+   {
+    "strasse": "Kennedyallee",
+    "text": "John F. Kennedy (1917–1963), US-amerikanischer Politiker",
+    "mensch": true
+   },
+   {
+    "strasse": "Stresemannallee",
+    "text": "Gustav Stresemann (1878–1929), deutscher Reichskanzler, Außenminister und Staatsmann",
+    "mensch": true
+   },
+   {
+    "strasse": "Wendelsweg",
+    "text": "Wendelin (554–617), katholischer Heiliger",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "sachsenhausen-nord_frankfurt-am-main_tinte_rahmen_70x100.pdf",
+   "vorschau": "sachsenhausen-nord_frankfurt-am-main_tinte_rahmen_70x100_vorschau.jpg"
+  }
+ },
+ "Stuttgart-Mitte, Stuttgart|50x70": {
+  "titel": "Stuttgart-Mitte",
+  "untertitel": "Stuttgart",
+  "stil": "papier",
+  "format": "50x70",
+  "layout": "rahmen",
+  "mitte": [
+   48.779516,
+   9.1807524
+  ],
+  "radius_m": 1553.9691066264552,
+  "strassennamen_gesetzt": 250,
+  "fakten": {
+   "flaeche_km2": 3.76,
+   "strassen": 212,
+   "strassen_km": 72.9,
+   "laengste_strasse": "Hauptstätter Straße",
+   "laengste_strasse_km": 2.83,
+   "gruen_prozent": 13.0,
+   "wasser_prozent": 0.6,
+   "strassen_mit_bekanntem_namensgeber": 1
+  },
+  "geschichten": [
+   {
+    "strasse": "Arnulf-Klett-Platz",
+    "text": "Arnulf Klett (1905–1974), deutscher Politiker (parteilos), MdL",
+    "mensch": true
+   },
+   {
+    "strasse": "Mörikestraße",
+    "text": "Eduard Mörike (1804–1875), deutscher Lyriker der Schwäbischen Schule",
+    "mensch": true
+   },
+   {
+    "strasse": "Gutenbergstraße",
+    "text": "Johannes Gutenberg (1400–1468), Erfinder des Buchdrucks mit beweglichen Lettern",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "stuttgart-mitte_stuttgart_papier_rahmen_50x70.pdf",
+   "vorschau": "stuttgart-mitte_stuttgart_papier_rahmen_50x70_vorschau.jpg"
+  }
+ },
+ "Stuttgart-Mitte, Stuttgart|30x40": {
+  "titel": "Stuttgart-Mitte",
+  "untertitel": "Stuttgart",
+  "stil": "papier",
+  "format": "30x40",
+  "layout": "rahmen",
+  "mitte": [
+   48.779516,
+   9.1807524
+  ],
+  "radius_m": 1677.9964112637206,
+  "strassennamen_gesetzt": 137,
+  "fakten": {
+   "flaeche_km2": 3.76,
+   "strassen": 212,
+   "strassen_km": 72.9,
+   "laengste_strasse": "Hauptstätter Straße",
+   "laengste_strasse_km": 2.83,
+   "gruen_prozent": 13.0,
+   "wasser_prozent": 0.6,
+   "strassen_mit_bekanntem_namensgeber": 1
+  },
+  "geschichten": [
+   {
+    "strasse": "Arnulf-Klett-Platz",
+    "text": "Arnulf Klett (1905–1974), deutscher Politiker (parteilos), MdL",
+    "mensch": true
+   },
+   {
+    "strasse": "Mörikestraße",
+    "text": "Eduard Mörike (1804–1875), deutscher Lyriker der Schwäbischen Schule",
+    "mensch": true
+   },
+   {
+    "strasse": "Gutenbergstraße",
+    "text": "Johannes Gutenberg (1400–1468), Erfinder des Buchdrucks mit beweglichen Lettern",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "stuttgart-mitte_stuttgart_papier_rahmen_30x40.pdf",
+   "vorschau": "stuttgart-mitte_stuttgart_papier_rahmen_30x40_vorschau.jpg"
+  }
+ },
+ "Stuttgart-Mitte, Stuttgart|70x100": {
+  "titel": "Stuttgart-Mitte",
+  "untertitel": "Stuttgart",
+  "stil": "papier",
+  "format": "70x100",
+  "layout": "rahmen",
+  "mitte": [
+   48.779516,
+   9.1807524
+  ],
+  "radius_m": 1506.254872468143,
+  "strassennamen_gesetzt": 281,
+  "fakten": {
+   "flaeche_km2": 3.76,
+   "strassen": 212,
+   "strassen_km": 72.9,
+   "laengste_strasse": "Hauptstätter Straße",
+   "laengste_strasse_km": 2.83,
+   "gruen_prozent": 13.0,
+   "wasser_prozent": 0.6,
+   "strassen_mit_bekanntem_namensgeber": 1
+  },
+  "geschichten": [
+   {
+    "strasse": "Arnulf-Klett-Platz",
+    "text": "Arnulf Klett (1905–1974), deutscher Politiker (parteilos), MdL",
+    "mensch": true
+   },
+   {
+    "strasse": "Mörikestraße",
+    "text": "Eduard Mörike (1804–1875), deutscher Lyriker der Schwäbischen Schule",
+    "mensch": true
+   },
+   {
+    "strasse": "Gutenbergstraße",
+    "text": "Johannes Gutenberg (1400–1468), Erfinder des Buchdrucks mit beweglichen Lettern",
+    "mensch": true
+   }
+  ],
+  "pins": [],
+  "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "dateien": {
+   "pdf": "stuttgart-mitte_stuttgart_papier_rahmen_70x100.pdf",
+   "vorschau": "stuttgart-mitte_stuttgart_papier_rahmen_70x100_vorschau.jpg"
+  }
+ }
+}

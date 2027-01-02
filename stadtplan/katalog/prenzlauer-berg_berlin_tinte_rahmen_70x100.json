@@ -1,0 +1,42 @@
+{
+ "titel": "Prenzlauer Berg",
+ "untertitel": "Berlin",
+ "stil": "tinte",
+ "format": "70x100",
+ "layout": "rahmen",
+ "mitte": [
+  52.5392566,
+  13.434476649999999
+ ],
+ "radius_m": 2853.592831729781,
+ "strassennamen_gesetzt": 400,
+ "fakten": {
+  "flaeche_km2": 10.98,
+  "strassen": 224,
+  "strassen_km": 132.9,
+  "laengste_strasse": "Prenzlauer Allee",
+  "laengste_strasse_km": 5.93,
+  "gruen_prozent": 18.3,
+  "wasser_prozent": 0.0,
+  "strassen_mit_bekanntem_namensgeber": 221
+ },
+ "geschichten": [
+  {
+   "strasse": "Karl-Marx-Allee",
+   "text": "Karl Marx (1818–1883), deutscher Philosoph, Ökonom und Journalist",
+   "mensch": true
+  },
+  {
+   "strasse": "Kniprodestraße",
+   "text": "Winrich von Kniprode (1310–1382), Hochmeister des Deutschen Ordens",
+   "mensch": true
+  },
+  {
+   "strasse": "Alexanderstraße",
+   "text": "Alexander I. (1777–1825), Kaiser von Russland",
+   "mensch": true
+  }
+ ],
+ "pins": [],
+ "quelle": "Kartendaten © OpenStreetMap-Mitwirkende (ODbL)"
+}

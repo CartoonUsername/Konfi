@@ -1,0 +1,197 @@
+{%- comment -%}
+  Konfigurator auf der Produktseite: 2D-Vorschau mit eigener Adresse.
+  Vorschau und Kacheln aendern sich sofort, vor der Adresse mit assets/hk-beispiel*.json.
+  "Wie abgebildet" legt den Artikel selbst in den Warenkorb (Gelato druckt automatisch),
+  "Mit meiner Adresse" legt die passende Zuhause-Variante hinein (Druckdatei aus zuhause.py).
+  Farben, Strichbreiten und Layout muessen zu generator/zuhause.py passen.
+{%- endcomment -%}
+{%- liquid
+  assign p = closest.product
+  assign f = 'BuyButtons-ProductForm-' | append: section.id
+  assign zu = all_products['zuhause-poster']
+  assign ist_zuhause = false
+  if p.handle == 'zuhause-poster'
+    assign ist_zuhause = true
+  endif
+  assign zeigen = false
+  if ist_zuhause or p.tags contains 'Stadtplan-Poster' or p.tags contains 'Schriftkarte'
+    assign zeigen = true
+  endif
+  assign titel_bild = ''
+  for m in p.media
+    if m.preview_image.src contains '_titel'
+      assign titel_bild = m.preview_image | image_url: width: 1200
+      break
+    endif
+  endfor
+-%}
+{%- if zeigen and zu.variants.size > 0 -%}
+<div class="hk-konf" data-form="{{ f }}" data-motiv="{% if product.tags contains 'Schriftkarte' %}Schriftkarte{% else %}Stadtplan{% endif %}" data-zuhause="{{ ist_zuhause }}" data-titel="{{ titel_bild }}" {{ block.shopify_attributes }}>
+  <script type="application/json" class="hk-konf-varianten">[{% for v in zu.variants %}{"id":{{ v.id }},"farbe":{{ v.option1 | json }},"groesse":{{ v.option2 | json }},"ausf":{{ v.option3 | json }},"preis":{{ v.price }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+  <script type="application/json" class="hk-konf-eigene">[{% for v in p.variants %}{"id":{{ v.id }},"titel":{{ v.title | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+
+  <h2 class="hk-titel">Gestalte dein Poster</h2>
+  {%- unless ist_zuhause -%}
+    <div class="hk-reihe hk-zwei" role="group" aria-label="Variante">
+      <button type="button" class="hk-kachel" data-modus="eigen" aria-pressed="true"><strong>Mein Zuhause</strong><span>mit deiner Adresse</span></button>
+      <button type="button" class="hk-kachel" data-modus="bild" aria-pressed="false"><strong>Wie abgebildet</strong><span>Motiv von den Fotos</span></button>
+    </div>
+  {%- endunless -%}
+  <div class="hk-eigen-wahl">
+    <span class="hk-kopf">Motiv</span>
+    <div class="hk-reihe hk-zwei" role="group" aria-label="Motiv">
+      <button type="button" class="hk-kachel" data-motivwahl="Stadtplan"><strong>Stadtplan</strong><span>Karte mit deinem Haus</span></button>
+      <button type="button" class="hk-kachel" data-motivwahl="Schriftkarte"><strong>Schriftkarte</strong><span>nur aus Straßennamen</span></button>
+    </div>
+    <span class="hk-kopf">Ausschnitt</span>
+    <div class="hk-reihe" role="group" aria-label="Ausschnitt">
+      <button type="button" class="hk-kachel" data-wahl="ausschnitt" data-wert="Nah"><strong>Nah</strong><span>dein Haus groß</span></button>
+      <button type="button" class="hk-kachel" data-wahl="ausschnitt" data-wert="Mittel"><strong>Mittel</strong><span>dein Viertel</span></button>
+      <button type="button" class="hk-kachel" data-wahl="ausschnitt" data-wert="Weit"><strong>Weit</strong><span>mehr vom Ort</span></button>
+    </div>
+    <span class="hk-kopf">Form der Karte</span>
+    <div class="hk-reihe hk-vier" role="group" aria-label="Form der Karte">
+      <button type="button" class="hk-kachel" data-wahl="form" data-wert="Rechteck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/></svg><span>Rechteck</span></button>
+      <button type="button" class="hk-kachel" data-wahl="form" data-wert="Herz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16 2 12.5 2 8.6 2 5.5 4.3 3.5 7 3.5c2 0 3.8 1.1 5 3 1.200-1.900 3-3 5-3 2.700 0 5 2 5 5.1 0 3.9-3 7.4-10 12.4z"/></svg><span>Herz</span></button>
+      <button type="button" class="hk-kachel" data-wahl="form" data-wert="Haus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 22 11h-3v10H5V11H2z"/></svg><span>Haus</span></button>
+      <button type="button" class="hk-kachel" data-wahl="form" data-wert="Kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .01 0z"/></svg><span>Kreis</span></button>
+    </div>
+    <span class="hk-kopf">Symbol an deinem Haus</span>
+    <div class="hk-reihe" role="group" aria-label="Symbol an deinem Haus">
+      <button type="button" class="hk-kachel" data-wahl="symbol" data-wert="Herz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C5 16 2 12.5 2 8.6 2 5.5 4.3 3.5 7 3.5c2 0 3.8 1.1 5 3 1.2-1.9 3-3 5-3 2.7 0 5 2 5 5.1 0 3.9-3 7.4-10 12.4z"/></svg><span>Herz</span></button>
+      <button type="button" class="hk-kachel" data-wahl="symbol" data-wert="Stern"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.700 1.600 7-6.200-3.700-6.200 3.700 1.600-7L2 9.300l7.100-.7z"/></svg><span>Stern</span></button>
+      <button type="button" class="hk-kachel" data-wahl="symbol" data-wert="Nadel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>Nadel</span></button>
+    </div>
+    <span class="hk-kopf">Farbe</span>
+    <div class="hk-reihe hk-farben" role="group" aria-label="Farbe"></div>
+  </div>
+  <span class="hk-kopf">Größe</span>
+  <div class="hk-reihe hk-groessen" role="group" aria-label="Größe"></div>
+  <span class="hk-kopf hk-ausf-kopf" hidden>Ausführung</span>
+  <div class="hk-reihe hk-ausf" role="group" aria-label="Ausführung"></div>
+
+  <div class="hk-eigen" >
+    <span class="hk-kopf">Deine Angaben</span>
+    <label>Überschrift<input type="text" data-k="titel" name="properties[Titel]" form="{{ f }}" maxlength="18" placeholder="Zuhause" ><small class="hk-zaehler"></small></label>
+    <label>Straße und Hausnummer *<input type="text" data-k="adresse" name="properties[Adresse]" form="{{ f }}" maxlength="80" autocomplete="street-address" ></label>
+    <label>PLZ und Ort *<input type="text" data-k="ort" name="properties[PLZ Ort]" form="{{ f }}" maxlength="60" placeholder="z. B. 20251 Hamburg" ></label>
+    <label>Namen *<input type="text" data-k="namen" name="properties[Namen]" form="{{ f }}" maxlength="28" placeholder="z. B. Anna &amp; Jonas" ><small class="hk-zaehler"></small></label>
+    <label>Datum oder Zeile darunter<input type="text" data-k="zeile" name="properties[Zeile]" form="{{ f }}" maxlength="40" placeholder="z. B. Seit dem 14. Juni 2024" ><small class="hk-zaehler"></small></label>
+    <p class="hk-status" role="status"></p>
+    <button type="button" class="hk-link" data-hauswahl hidden>Falsches Haus markiert? Tippe dein Haus an</button>
+    <input type="hidden" data-eigenschaft="ausschnitt" name="properties[Ausschnitt]" form="{{ f }}" disabled>
+    <input type="hidden" data-eigenschaft="form" name="properties[Form]" form="{{ f }}" disabled>
+    <input type="hidden" data-eigenschaft="symbol" name="properties[Symbol]" form="{{ f }}" disabled>
+    <input type="hidden" class="hk-haus" name="properties[_Haus]" form="{{ f }}" disabled>
+    <input type="hidden" class="hk-motiv" name="properties[Motiv]" value="Stadtplan" form="{{ f }}" disabled>
+    <div class="hk-trotzdem" hidden>
+      <label><input type="checkbox"> Die Adresse stimmt, trotzdem bestellen. Wir prüfen die Karte vor dem Druck.</label>
+      <input type="hidden" name="properties[_Adresse prüfen]" value="von der Karte nicht gefunden" form="{{ f }}" disabled>
+    </div>
+    <p>* Pflichtfeld. Bitte prüfe Adresse und Schreibweise. Sobald die Adresse vollständig ist, wird nur sie an die Kartendienste von OpenStreetMap übermittelt.</p>
+  </div>
+</div>
+
+<style>
+  .hk-konf, .hk-eigen, .hk-eigen-wahl { display: grid; gap: 10px; width: 100%; }
+  .hk-konf { padding: 16px; border: 1px solid #0002; border-radius: 16px; box-sizing: border-box; }
+  .hk-eigen[hidden] { display: none; }
+  .hk-konf:has(.hk-eigen[hidden]) .hk-eigen-wahl { display: none; }
+  .hk-konf .hk-titel { margin: 0; font-size: 1.15rem; }
+  .hk-kopf { font-size: .85rem; font-weight: 600; margin-top: 6px; }
+  .hk-reihe { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .hk-farben { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hk-zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hk-kachel { display: grid; gap: 4px; justify-items: center; align-content: center; min-height: 56px; padding: 8px; font: inherit; font-size: .85rem; line-height: 1.25; color: inherit; background: transparent; border: 1px solid #0002; border-radius: 10px; cursor: pointer; }
+  .hk-vier { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hk-kachel svg { width: 26px; height: 26px; fill: currentColor; }
+  .hk-kachel[aria-pressed="true"] { border-color: currentColor; box-shadow: 0 0 0 1px currentColor; }
+  .hk-kachel canvas { width: 100%; height: auto; aspect-ratio: 1; border-radius: 6px; box-shadow: inset 0 0 0 1px #0002; }
+  .hk-kachel span { font-size: .8rem; }
+  .hk-konf label { display: grid; gap: 4px; font-size: .9rem; }
+  .hk-konf input[type=text] { width: 100%; min-height: 44px; padding: 8px 12px; font: inherit; font-size: 16px; border: 1px solid #0005; border-radius: 8px; background: transparent; color: inherit; box-sizing: border-box; }
+  .hk-konf p { font-size: .8rem; margin: 0; }
+  .hk-zaehler { font-size: .75rem; opacity: .7; }
+  .hk-zaehler:empty, .hk-trotzdem[hidden] { display: none; }
+  .hk-trotzdem label { display: flex; gap: 10px; align-items: flex-start; font-size: .85rem; }
+  .hk-trotzdem input { width: 20px; height: 20px; flex: none; }
+  .hk-link { justify-self: start; min-height: 44px; padding: 0; font: inherit; font-size: .9rem; color: inherit; text-decoration: underline; background: none; border: 0; cursor: pointer; }
+  .hk-link[hidden] { display: none; }
+  .hk-status:empty { display: none; }
+  .hk-status { padding: 10px 12px; border-radius: 8px; background: #0000000d; }
+
+  .shopify-section:has(.hk-konf) variant-picker { display: none !important; }
+  .product-information__media.hk-zeigt > :not(.hk-vorschau) { display: none !important; }
+  .hk-vorschau { position: sticky; top: 90px; align-self: start; display: grid; justify-items: center; gap: 10px; width: 100%; padding: 14px; background: #e9e8e4; border-radius: 20px; box-sizing: border-box; }
+  .hk-ansichten { display: flex; gap: 6px; justify-self: end; }
+  .hk-ansichten button { min-height: 36px; padding: 6px 14px; font: inherit; font-size: .8rem; color: #111; background: #fff; border: 1px solid #0002; border-radius: 999px; cursor: pointer; }
+  .hk-ansichten button[aria-pressed="true"] { background: #161616; color: #fff; }
+  .hk-buehne { position: relative; display: grid; justify-items: center; align-items: center; width: 100%; height: min(72vh, 760px); container-type: size; }
+  .hk-bild { --w: min(92cqw, calc(94cqh * var(--breit, 30) / var(--hoch, 40))); position: relative; width: var(--w); box-sizing: border-box; line-height: 0; box-shadow: 0 18px 50px #0003; }
+  .hk-bild canvas { display: block; width: 100%; height: auto; cursor: zoom-in; }
+  .hk-schnur { display: none; position: absolute; bottom: 100%; left: 6%; width: 88%; height: calc(var(--w) * .13); overflow: visible; }
+  .hk-schnur polyline { fill: none; stroke: #7a5c3a; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+  /* Holzrahmen rund 1,4 cm breit, massstaeblich zur gewaehlten Groesse */
+  .hk-vorschau[data-ausf="rahmen"] .hk-bild { border: solid calc(var(--w) * 1.5 / var(--breit, 30)); border-color: #d6b07c #bd915b #b38752 #caa16c; box-shadow: 0 18px 50px #0004; }
+  .hk-vorschau[data-ausf="leisten"] .hk-bild { --w: min(88cqw, calc(80cqh * var(--breit, 30) / var(--hoch, 40))); margin-top: calc(var(--w) * .12); }
+  .hk-vorschau[data-ausf="leisten"] .hk-schnur { display: block; }
+  .hk-vorschau[data-ausf="leisten"] .hk-bild::before, .hk-vorschau[data-ausf="leisten"] .hk-bild::after { content: ""; position: absolute; z-index: 1; left: calc(var(--w) * -.6 / var(--breit, 30)); right: calc(var(--w) * -.6 / var(--breit, 30)); height: calc(var(--w) * 1.6 / var(--breit, 30)); background: linear-gradient(#dab685, #b88a55); border-radius: 2px; box-shadow: 0 2px 4px #0005; }
+  .hk-vorschau[data-ausf="leisten"] .hk-bild::before { top: 0; }
+  .hk-vorschau[data-ausf="leisten"] .hk-bild::after { bottom: 0; }
+  .hk-raum { display: none; }
+  .hk-hinweis { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 10px; width: max-content; max-width: 86%; padding: 14px 20px; font-size: .9rem; text-align: center; color: #111; background: #fffffff2; border-radius: 14px; box-shadow: 0 8px 30px #0003; z-index: 2; }
+  .hk-hinweis[hidden] { display: none; }
+  .hk-hinweis.hk-laedt::before { content: ""; width: 26px; height: 26px; border: 3px solid #0002; border-top-color: #161616; border-radius: 50%; animation: hk-dreh .8s linear infinite; }
+  @keyframes hk-dreh { to { transform: rotate(1turn); } }
+  /* Raumfoto auf 160 % herangeholt: die Buehne zeigt 228 cm, Sofalehne bei 58cqw von oben, Poster 25 cm darueber */
+  .hk-vorschau[data-ansicht="wand"] .hk-buehne { display: block; width: min(100%, 96vh); height: auto; aspect-ratio: 4 / 3; container-type: inline-size; border-radius: 12px; overflow: hidden; }
+  .hk-vorschau[data-ansicht="wand"] .hk-raum { display: block; position: absolute; left: -30cqw; top: -18.4cqw; width: 160cqw; height: 120cqw; max-width: none; }
+  .hk-vorschau[data-ansicht="wand"] .hk-bild { --w: calc(var(--breit, 30) / 228 * 100cqw); position: absolute; margin: 0; left: 50%; bottom: 27.96cqw; transform: translateX(-50%); box-shadow: 1px 2px 3px #0003, 6px 10px 22px #4a3f3040; filter: brightness(.97); }
+  .hk-vorschau[data-ansicht="wand"][data-ausf="rahmen"] .hk-bild { --w: calc((var(--breit, 30) + 3) / 228 * 100cqw); }
+  .hk-vorschau p { margin: 0; font-size: .8rem; text-align: center; }
+  @media (max-width: 749px) {
+    /* Kompakt: Knoepfe neben dem Poster, damit beim Tippen mehr vom Formular sichtbar bleibt */
+    .hk-vorschau { top: 58px; z-index: 3; padding: 6px; gap: 4px; border-radius: 12px; }
+    .hk-ansichten button { min-height: 34px; padding: 3px 10px; }
+    .hk-vorschau p { display: none; }
+    .hk-buehne { height: 22vh; }
+    .hk-vorschau[data-ansicht]:not([data-ansicht="wand"]) .hk-ansichten { position: absolute; right: 6px; top: 6px; z-index: 1; flex-direction: column; }
+    .hk-vorschau[data-ansicht]:not([data-ansicht="wand"]) .hk-buehne { width: calc(100% - 112px); justify-self: start; }
+    .hk-vorschau[data-ansicht="wand"] .hk-buehne { width: min(100%, 32vh); height: auto; }
+    .hk-konf input[type=text] { scroll-margin-top: calc(22vh + 100px); }
+  }
+  .hk-lupe { width: 96vw; height: 94vh; max-width: none; max-height: none; padding: 0; border: 0; overflow: auto; background: #e9e8e4; overscroll-behavior: contain; }
+  .hk-lupe::backdrop { background: #000a; }
+  .hk-lupe img { display: block; margin: 0 auto; width: auto; height: auto; max-width: 96%; max-height: calc(94vh - 76px); object-fit: contain; cursor: zoom-in; box-shadow: 0 12px 40px #0004; }
+  .hk-lupe.hk-nah img { width: 1600px; height: auto; max-width: none; max-height: none; cursor: zoom-out; }
+  .hk-lupe.hk-waehlen img { cursor: crosshair; }
+  @media (max-width: 749px) { .hk-lupe.hk-nah.hk-waehlen img { width: 950px; } .hk-lupe button { max-width: calc(100% - 24px); } }
+  .hk-lupe button { position: sticky; top: 12px; left: 12px; display: block; min-height: 44px; margin: 12px; padding: 8px 18px; border-radius: 999px; border: 1px solid #222; background: #fff; color: #111; z-index: 1; }
+  /* Express-Kauf wuerde die Pflichtfelder und den Variantenwechsel ueberspringen */
+  .shopify-section:has(.hk-konf .hk-eigen:not([hidden])) .shopify-payment-button,
+  .shopify-section:has(.hk-konf .hk-eigen:not([hidden])) shopify-accelerated-checkout { display: none !important; }
+</style>
+
+{%- comment -%} Schriften von Shopify, damit keine Verbindung zu Google entsteht. {%- endcomment -%}
+<style>
+  {{ block.settings.schrift | font_face: font_display: 'swap' }}
+  {{ block.settings.schrift | font_modify: 'weight', '700' | font_face: font_display: 'swap' }}
+  {{ block.settings.wortschrift | font_face: font_display: 'swap' }}
+  {{ block.settings.wortschrift | font_modify: 'weight', '700' | font_face: font_display: 'swap' }}
+  {{ block.settings.zierschrift | font_face: font_display: 'swap' }}
+</style>
+<script src="{{ 'hk-konfigurator.js' | asset_url }}" defer
+  data-wort="{{ block.settings.wortschrift.family }}" data-wand="{{ 'hk-wand.jpg' | asset_url }}" data-beispiel="{% if product.tags contains 'Berlin' %}{{ 'hk-beispiel-berlin.json' | asset_url }}{% elsif product.tags contains 'Köln' %}{{ 'hk-beispiel-koeln.json' | asset_url }}{% elsif product.tags contains 'München' %}{{ 'hk-beispiel-muenchen.json' | asset_url }}{% elsif product.tags contains 'Leipzig' %}{{ 'hk-beispiel-leipzig.json' | asset_url }}{% else %}{{ 'hk-beispiel.json' | asset_url }}{% endif %}" data-schrift="{{ block.settings.schrift.family }}" data-zier="{{ block.settings.zierschrift.family }}"></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Konfigurator",
+  "settings": [
+    { "type": "font_picker", "id": "schrift", "label": "Schrift auf dem Poster", "default": "jost_n4" },
+    { "type": "font_picker", "id": "wortschrift", "label": "Schrift der Schriftkarte", "default": "montserrat_n4" },
+    { "type": "font_picker", "id": "zierschrift", "label": "Schrift der Namen", "default": "cormorant_n6" }
+  ],
+  "presets": [{ "name": "Konfigurator" }]
+}
+{% endschema %}

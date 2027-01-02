@@ -1,0 +1,912 @@
+[
+ {
+  "title": "Stadtplan-Poster Ehrenfeld, Köln",
+  "handle": "stadtplan-poster-ehrenfeld-koln",
+  "status": "DRAFT",
+  "vendor": "Kiezkarte",
+  "productType": "Poster",
+  "tags": [
+   "Stadtplan-Poster",
+   "Köln"
+  ],
+  "descriptionHtml": "<p>Ehrenfeld als Stadtplan-Poster im Stil Papier. Straßennamen stehen direkt an den Straßen, das Viertel ist hervorgehoben.</p><p>Ehrenfeld in Zahlen: 3,68 km², 97 benannte Straßen. Längste Straße im Viertel: Subbelrather Straße.</p><h3>Woher die Straßen ihre Namen haben</h3><ul><li><strong>Wilhelm-Mauser-Straße:</strong> Wilhelm Mauser (1834–1882), deutscher Waffenkonstrukteur und Fabrikant</li><li><strong>Oskar-Jäger-Straße:</strong> Oskar Jäger (1830–1910), deutscher Historiker und Pädagoge</li><li><strong>Moltkestraße:</strong> Helmuth von Moltke (1800–1891), preußischer Generalfeldmarschall und Chef des Generalstabs</li></ul><ul><li>Drei Größen, Lieferung ohne Rahmen</li><li>Wird auf Bestellung für dich gedruckt</li><li>Kartendaten © OpenStreetMap-Mitwirkende</li></ul>",
+  "seo": {
+   "title": "Stadtplan-Poster Ehrenfeld, Köln mit Straßennamen",
+   "description": "Stadtplan-Poster von Ehrenfeld in Köln mit Straßennamen direkt an den Straßen. In drei Größen, auf Bestellung gedruckt."
+  },
+  "productOptions": [
+   {
+    "name": "Größe",
+    "values": [
+     {
+      "name": "30 × 40 cm"
+     },
+     {
+      "name": "50 × 70 cm"
+     },
+     {
+      "name": "70 × 100 cm"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "30 × 40 cm"
+     }
+    ],
+    "price": "34.00",
+    "sku": "KK-EHRENFELD-30X40",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "50 × 70 cm"
+     }
+    ],
+    "price": "49.00",
+    "sku": "KK-EHRENFELD-50X70",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "70 × 100 cm"
+     }
+    ],
+    "price": "79.00",
+    "sku": "KK-EHRENFELD-70X100",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/ehrenfeld_koln_papier_rahmen_50x70_mockup.jpg",
+    "alt": "Stadtplan-Poster Ehrenfeld, Köln gerahmt an der Wand",
+    "contentType": "IMAGE"
+   },
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/ehrenfeld_koln_papier_rahmen_50x70_vorschau.jpg",
+    "alt": "Stadtplan-Poster Ehrenfeld, Köln, Vorschau",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ {
+  "title": "Stadtplan-Poster Nippes, Nippes",
+  "handle": "stadtplan-poster-nippes-koln",
+  "status": "DRAFT",
+  "vendor": "Kiezkarte",
+  "productType": "Poster",
+  "tags": [
+   "Stadtplan-Poster",
+   "Nippes"
+  ],
+  "descriptionHtml": "<p>Nippes als Stadtplan-Poster im Stil Salbei. Straßennamen stehen direkt an den Straßen, das Viertel ist hervorgehoben.</p><p>Nippes in Zahlen: 2,97 km², 109 benannte Straßen. Längste Straße im Viertel: Kempener Straße.</p><h3>Woher die Straßen ihre Namen haben</h3><ul><li><strong>Konrad-Adenauer-Ufer:</strong> Konrad Adenauer (1876–1967), deutscher Politiker (Zentrum; CDU), Bundeskanzler</li><li><strong>Elsa-Brändström-Straße:</strong> Elsa Brändström (1888–1948), schwedische Philanthropin</li><li><strong>Amsterdamer Straße:</strong> benannt nach Amsterdam, Hauptstadt und bevölkerungsreichste Stadt der Niederlande</li></ul><ul><li>Drei Größen, Lieferung ohne Rahmen</li><li>Wird auf Bestellung für dich gedruckt</li><li>Kartendaten © OpenStreetMap-Mitwirkende</li></ul>",
+  "seo": {
+   "title": "Stadtplan-Poster Nippes, Nippes mit Straßennamen",
+   "description": "Stadtplan-Poster von Nippes in Nippes mit Straßennamen direkt an den Straßen. In drei Größen, auf Bestellung gedruckt."
+  },
+  "productOptions": [
+   {
+    "name": "Größe",
+    "values": [
+     {
+      "name": "30 × 40 cm"
+     },
+     {
+      "name": "50 × 70 cm"
+     },
+     {
+      "name": "70 × 100 cm"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "30 × 40 cm"
+     }
+    ],
+    "price": "34.00",
+    "sku": "KK-NIPPES-30X40",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "50 × 70 cm"
+     }
+    ],
+    "price": "49.00",
+    "sku": "KK-NIPPES-50X70",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "70 × 100 cm"
+     }
+    ],
+    "price": "79.00",
+    "sku": "KK-NIPPES-70X100",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/nippes_koln_salbei_rahmen_50x70_mockup.jpg",
+    "alt": "Stadtplan-Poster Nippes, Nippes gerahmt an der Wand",
+    "contentType": "IMAGE"
+   },
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/nippes_koln_salbei_rahmen_50x70_vorschau.jpg",
+    "alt": "Stadtplan-Poster Nippes, Nippes, Vorschau",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ {
+  "title": "Stadtplan-Poster Kreuzberg, Berlin",
+  "handle": "stadtplan-poster-kreuzberg-berlin",
+  "status": "DRAFT",
+  "vendor": "Kiezkarte",
+  "productType": "Poster",
+  "tags": [
+   "Stadtplan-Poster",
+   "Berlin"
+  ],
+  "descriptionHtml": "<p>Kreuzberg als Stadtplan-Poster im Stil Nacht. Straßennamen stehen direkt an den Straßen, das Viertel ist hervorgehoben.</p><p>Kreuzberg in Zahlen: 10,35 km², 209 benannte Straßen. Längste Straße im Viertel: Urbanstraße.</p><h3>Woher die Straßen ihre Namen haben</h3><ul><li><strong>Karl-Marx-Allee:</strong> Karl Marx (1818–1883), deutscher Philosoph, Ökonom und Journalist</li><li><strong>Friedrichstraße:</strong> Friedrich I. (1657–1713), König in Preußen und Kurfürst von Brandenburg</li><li><strong>Boelckestraße:</strong> Oswald Boelcke (1891–1916), deutscher Jagdflieger im Ersten Weltkrieg</li></ul><ul><li>Drei Größen, Lieferung ohne Rahmen</li><li>Wird auf Bestellung für dich gedruckt</li><li>Kartendaten © OpenStreetMap-Mitwirkende</li></ul>",
+  "seo": {
+   "title": "Stadtplan-Poster Kreuzberg, Berlin mit Straßennamen",
+   "description": "Stadtplan-Poster von Kreuzberg in Berlin mit Straßennamen direkt an den Straßen. In drei Größen, auf Bestellung gedruckt."
+  },
+  "productOptions": [
+   {
+    "name": "Größe",
+    "values": [
+     {
+      "name": "30 × 40 cm"
+     },
+     {
+      "name": "50 × 70 cm"
+     },
+     {
+      "name": "70 × 100 cm"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "30 × 40 cm"
+     }
+    ],
+    "price": "34.00",
+    "sku": "KK-KREUZBERG-30X40",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "50 × 70 cm"
+     }
+    ],
+    "price": "49.00",
+    "sku": "KK-KREUZBERG-50X70",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "70 × 100 cm"
+     }
+    ],
+    "price": "79.00",
+    "sku": "KK-KREUZBERG-70X100",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/kreuzberg_berlin_nacht_rahmen_50x70_mockup.jpg",
+    "alt": "Stadtplan-Poster Kreuzberg, Berlin gerahmt an der Wand",
+    "contentType": "IMAGE"
+   },
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/kreuzberg_berlin_nacht_rahmen_50x70_vorschau.jpg",
+    "alt": "Stadtplan-Poster Kreuzberg, Berlin, Vorschau",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ {
+  "title": "Stadtplan-Poster Prenzlauer Berg, Berlin",
+  "handle": "stadtplan-poster-prenzlauer-berg-berlin",
+  "status": "DRAFT",
+  "vendor": "Kiezkarte",
+  "productType": "Poster",
+  "tags": [
+   "Stadtplan-Poster",
+   "Berlin"
+  ],
+  "descriptionHtml": "<p>Prenzlauer Berg als Stadtplan-Poster im Stil Tinte. Straßennamen stehen direkt an den Straßen, das Viertel ist hervorgehoben.</p><p>Prenzlauer Berg in Zahlen: 10,98 km², 224 benannte Straßen. Längste Straße im Viertel: Prenzlauer Allee.</p><h3>Woher die Straßen ihre Namen haben</h3><ul><li><strong>Karl-Marx-Allee:</strong> Karl Marx (1818–1883), deutscher Philosoph, Ökonom und Journalist</li><li><strong>Kniprodestraße:</strong> Winrich von Kniprode (1310–1382), Hochmeister des Deutschen Ordens</li><li><strong>Alexanderstraße:</strong> Alexander I. (1777–1825), Kaiser von Russland</li></ul><ul><li>Drei Größen, Lieferung ohne Rahmen</li><li>Wird auf Bestellung für dich gedruckt</li><li>Kartendaten © OpenStreetMap-Mitwirkende</li></ul>",
+  "seo": {
+   "title": "Stadtplan-Poster Prenzlauer Berg, Berlin mit Straßennamen",
+   "description": "Stadtplan-Poster von Prenzlauer Berg in Berlin mit Straßennamen direkt an den Straßen. In drei Größen, auf Bestellung gedruckt."
+  },
+  "productOptions": [
+   {
+    "name": "Größe",
+    "values": [
+     {
+      "name": "30 × 40 cm"
+     },
+     {
+      "name": "50 × 70 cm"
+     },
+     {
+      "name": "70 × 100 cm"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "30 × 40 cm"
+     }
+    ],
+    "price": "34.00",
+    "sku": "KK-PRENZLAUER-BERG-30X40",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "50 × 70 cm"
+     }
+    ],
+    "price": "49.00",
+    "sku": "KK-PRENZLAUER-BERG-50X70",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "70 × 100 cm"
+     }
+    ],
+    "price": "79.00",
+    "sku": "KK-PRENZLAUER-BERG-70X100",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/prenzlauer-berg_berlin_tinte_rahmen_50x70_mockup.jpg",
+    "alt": "Stadtplan-Poster Prenzlauer Berg, Berlin gerahmt an der Wand",
+    "contentType": "IMAGE"
+   },
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/prenzlauer-berg_berlin_tinte_rahmen_50x70_vorschau.jpg",
+    "alt": "Stadtplan-Poster Prenzlauer Berg, Berlin, Vorschau",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ {
+  "title": "Stadtplan-Poster Eppendorf, Hamburg",
+  "handle": "stadtplan-poster-eppendorf-hamburg",
+  "status": "DRAFT",
+  "vendor": "Kiezkarte",
+  "productType": "Poster",
+  "tags": [
+   "Stadtplan-Poster",
+   "Hamburg"
+  ],
+  "descriptionHtml": "<p>Eppendorf als Stadtplan-Poster im Stil Salbei. Straßennamen stehen direkt an den Straßen, das Viertel ist hervorgehoben.</p><p>Eppendorf in Zahlen: 2,65 km², 75 benannte Straßen. Längste Straße im Viertel: Tarpenbekstraße.</p><ul><li>Drei Größen, Lieferung ohne Rahmen</li><li>Wird auf Bestellung für dich gedruckt</li><li>Kartendaten © OpenStreetMap-Mitwirkende</li></ul>",
+  "seo": {
+   "title": "Stadtplan-Poster Eppendorf, Hamburg mit Straßennamen",
+   "description": "Stadtplan-Poster von Eppendorf in Hamburg mit Straßennamen direkt an den Straßen. In drei Größen, auf Bestellung gedruckt."
+  },
+  "productOptions": [
+   {
+    "name": "Größe",
+    "values": [
+     {
+      "name": "30 × 40 cm"
+     },
+     {
+      "name": "50 × 70 cm"
+     },
+     {
+      "name": "70 × 100 cm"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "30 × 40 cm"
+     }
+    ],
+    "price": "34.00",
+    "sku": "KK-EPPENDORF-30X40",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "50 × 70 cm"
+     }
+    ],
+    "price": "49.00",
+    "sku": "KK-EPPENDORF-50X70",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "70 × 100 cm"
+     }
+    ],
+    "price": "79.00",
+    "sku": "KK-EPPENDORF-70X100",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/eppendorf_hamburg_salbei_rahmen_50x70_mockup.jpg",
+    "alt": "Stadtplan-Poster Eppendorf, Hamburg gerahmt an der Wand",
+    "contentType": "IMAGE"
+   },
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/eppendorf_hamburg_salbei_rahmen_50x70_vorschau.jpg",
+    "alt": "Stadtplan-Poster Eppendorf, Hamburg, Vorschau",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ {
+  "title": "Stadtplan-Poster Winterhude, Hamburg",
+  "handle": "stadtplan-poster-winterhude-hamburg",
+  "status": "DRAFT",
+  "vendor": "Kiezkarte",
+  "productType": "Poster",
+  "tags": [
+   "Stadtplan-Poster",
+   "Hamburg"
+  ],
+  "descriptionHtml": "<p>Winterhude als Stadtplan-Poster im Stil Blaupause. Straßennamen stehen direkt an den Straßen, das Viertel ist hervorgehoben.</p><p>Winterhude in Zahlen: 7,52 km², 141 benannte Straßen. Längste Straße im Viertel: Jahnring.</p><h3>Woher die Straßen ihre Namen haben</h3><ul><li><strong>Otto-Wels-Straße:</strong> Otto Wels (1873–1939), deutscher Politiker (SPD), MdR</li><li><strong>Traute-Lafrenz-Straße:</strong> Traute Lafrenz (1919–2023), deutsche Widerstandskämpferin gegen den Nationalsozialismus</li><li><strong>Andreas-Knack-Ring:</strong> Andreas Knack (1886–1956), deutscher Krankenhausdirektor und Abgeordneter der…</li></ul><ul><li>Drei Größen, Lieferung ohne Rahmen</li><li>Wird auf Bestellung für dich gedruckt</li><li>Kartendaten © OpenStreetMap-Mitwirkende</li></ul>",
+  "seo": {
+   "title": "Stadtplan-Poster Winterhude, Hamburg mit Straßennamen",
+   "description": "Stadtplan-Poster von Winterhude in Hamburg mit Straßennamen direkt an den Straßen. In drei Größen, auf Bestellung gedruckt."
+  },
+  "productOptions": [
+   {
+    "name": "Größe",
+    "values": [
+     {
+      "name": "30 × 40 cm"
+     },
+     {
+      "name": "50 × 70 cm"
+     },
+     {
+      "name": "70 × 100 cm"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "30 × 40 cm"
+     }
+    ],
+    "price": "34.00",
+    "sku": "KK-WINTERHUDE-30X40",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "50 × 70 cm"
+     }
+    ],
+    "price": "49.00",
+    "sku": "KK-WINTERHUDE-50X70",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "70 × 100 cm"
+     }
+    ],
+    "price": "79.00",
+    "sku": "KK-WINTERHUDE-70X100",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/winterhude_hamburg_blaupause_rahmen_50x70_mockup.jpg",
+    "alt": "Stadtplan-Poster Winterhude, Hamburg gerahmt an der Wand",
+    "contentType": "IMAGE"
+   },
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/winterhude_hamburg_blaupause_rahmen_50x70_vorschau.jpg",
+    "alt": "Stadtplan-Poster Winterhude, Hamburg, Vorschau",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ {
+  "title": "Stadtplan-Poster Haidhausen, München",
+  "handle": "stadtplan-poster-haidhausen-munchen",
+  "status": "DRAFT",
+  "vendor": "Kiezkarte",
+  "productType": "Poster",
+  "tags": [
+   "Stadtplan-Poster",
+   "München"
+  ],
+  "descriptionHtml": "<p>Haidhausen als Stadtplan-Poster im Stil Terracotta. Straßennamen stehen direkt an den Straßen.</p><h3>Woher die Straßen ihre Namen haben</h3><ul><li><strong>Einsteinstraße:</strong> Albert Einstein (1879–1955), theoretischer Physiker</li><li><strong>Grillparzerstraße:</strong> Franz Grillparzer (1791–1872), österreichischer Dramatiker</li><li><strong>Prinzregentenstraße:</strong> Luitpold von Bayern (1821–1912), Prinzregent von Bayern (1821/1886–1912)</li></ul><ul><li>Drei Größen, Lieferung ohne Rahmen</li><li>Wird auf Bestellung für dich gedruckt</li><li>Kartendaten © OpenStreetMap-Mitwirkende</li></ul>",
+  "seo": {
+   "title": "Stadtplan-Poster Haidhausen, München mit Straßennamen",
+   "description": "Stadtplan-Poster von Haidhausen in München mit Straßennamen direkt an den Straßen. In drei Größen, auf Bestellung gedruckt."
+  },
+  "productOptions": [
+   {
+    "name": "Größe",
+    "values": [
+     {
+      "name": "30 × 40 cm"
+     },
+     {
+      "name": "50 × 70 cm"
+     },
+     {
+      "name": "70 × 100 cm"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "30 × 40 cm"
+     }
+    ],
+    "price": "34.00",
+    "sku": "KK-HAIDHAUSEN-30X40",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "50 × 70 cm"
+     }
+    ],
+    "price": "49.00",
+    "sku": "KK-HAIDHAUSEN-50X70",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "70 × 100 cm"
+     }
+    ],
+    "price": "79.00",
+    "sku": "KK-HAIDHAUSEN-70X100",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/haidhausen_munchen_terracotta_rahmen_50x70_mockup.jpg",
+    "alt": "Stadtplan-Poster Haidhausen, München gerahmt an der Wand",
+    "contentType": "IMAGE"
+   },
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/haidhausen_munchen_terracotta_rahmen_50x70_vorschau.jpg",
+    "alt": "Stadtplan-Poster Haidhausen, München, Vorschau",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ {
+  "title": "Stadtplan-Poster Schwabing, München",
+  "handle": "stadtplan-poster-schwabing-munchen",
+  "status": "DRAFT",
+  "vendor": "Kiezkarte",
+  "productType": "Poster",
+  "tags": [
+   "Stadtplan-Poster",
+   "München"
+  ],
+  "descriptionHtml": "<p>Schwabing als Stadtplan-Poster im Stil Papier. Straßennamen stehen direkt an den Straßen.</p><h3>Woher die Straßen ihre Namen haben</h3><ul><li><strong>Ungererstraße:</strong> August Ungerer (1860–1921), Besitzer des Ungererbades in München</li><li><strong>Leopoldstraße:</strong> Leopold von Bayern (1846–1930), deutscher Generalfeldmarschall, Prinz von Bayern</li><li><strong>Schenkendorfstraße:</strong> Max von Schenkendorf (1783–1817), deutscher Dichter, Liedermacher und Soldat</li></ul><ul><li>Drei Größen, Lieferung ohne Rahmen</li><li>Wird auf Bestellung für dich gedruckt</li><li>Kartendaten © OpenStreetMap-Mitwirkende</li></ul>",
+  "seo": {
+   "title": "Stadtplan-Poster Schwabing, München mit Straßennamen",
+   "description": "Stadtplan-Poster von Schwabing in München mit Straßennamen direkt an den Straßen. In drei Größen, auf Bestellung gedruckt."
+  },
+  "productOptions": [
+   {
+    "name": "Größe",
+    "values": [
+     {
+      "name": "30 × 40 cm"
+     },
+     {
+      "name": "50 × 70 cm"
+     },
+     {
+      "name": "70 × 100 cm"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "30 × 40 cm"
+     }
+    ],
+    "price": "34.00",
+    "sku": "KK-SCHWABING-30X40",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "50 × 70 cm"
+     }
+    ],
+    "price": "49.00",
+    "sku": "KK-SCHWABING-50X70",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "70 × 100 cm"
+     }
+    ],
+    "price": "79.00",
+    "sku": "KK-SCHWABING-70X100",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/schwabing_munchen_papier_rahmen_50x70_mockup.jpg",
+    "alt": "Stadtplan-Poster Schwabing, München gerahmt an der Wand",
+    "contentType": "IMAGE"
+   },
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/schwabing_munchen_papier_rahmen_50x70_vorschau.jpg",
+    "alt": "Stadtplan-Poster Schwabing, München, Vorschau",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ {
+  "title": "Stadtplan-Poster Plagwitz, Leipzig",
+  "handle": "stadtplan-poster-plagwitz-leipzig",
+  "status": "DRAFT",
+  "vendor": "Kiezkarte",
+  "productType": "Poster",
+  "tags": [
+   "Stadtplan-Poster",
+   "Leipzig"
+  ],
+  "descriptionHtml": "<p>Plagwitz als Stadtplan-Poster im Stil Tinte. Straßennamen stehen direkt an den Straßen, das Viertel ist hervorgehoben.</p><p>Plagwitz in Zahlen: 1,75 km², 42 benannte Straßen. Längste Straße im Viertel: Zschochersche Straße.</p><h3>Woher die Straßen ihre Namen haben</h3><ul><li><strong>Karl-Heine-Straße:</strong> Carl Erdmann Heine (1819–1888), deutscher Rechtsanwalt und Politiker (DFP), MdR, MdL</li><li><strong>Erich-Zeigner-Allee:</strong> Erich Zeigner (1886–1949), deutscher Jurist und Politiker (SPD, SED), MdV</li><li><strong>Holbeinstraße:</strong> Hans Holbein der Jüngere (1497–1543), deutscher Maler</li></ul><ul><li>Drei Größen, Lieferung ohne Rahmen</li><li>Wird auf Bestellung für dich gedruckt</li><li>Kartendaten © OpenStreetMap-Mitwirkende</li></ul>",
+  "seo": {
+   "title": "Stadtplan-Poster Plagwitz, Leipzig mit Straßennamen",
+   "description": "Stadtplan-Poster von Plagwitz in Leipzig mit Straßennamen direkt an den Straßen. In drei Größen, auf Bestellung gedruckt."
+  },
+  "productOptions": [
+   {
+    "name": "Größe",
+    "values": [
+     {
+      "name": "30 × 40 cm"
+     },
+     {
+      "name": "50 × 70 cm"
+     },
+     {
+      "name": "70 × 100 cm"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "30 × 40 cm"
+     }
+    ],
+    "price": "34.00",
+    "sku": "KK-PLAGWITZ-30X40",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "50 × 70 cm"
+     }
+    ],
+    "price": "49.00",
+    "sku": "KK-PLAGWITZ-50X70",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "70 × 100 cm"
+     }
+    ],
+    "price": "79.00",
+    "sku": "KK-PLAGWITZ-70X100",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/plagwitz_leipzig_tinte_rahmen_50x70_mockup.jpg",
+    "alt": "Stadtplan-Poster Plagwitz, Leipzig gerahmt an der Wand",
+    "contentType": "IMAGE"
+   },
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/plagwitz_leipzig_tinte_rahmen_50x70_vorschau.jpg",
+    "alt": "Stadtplan-Poster Plagwitz, Leipzig, Vorschau",
+    "contentType": "IMAGE"
+   }
+  ]
+ },
+ {
+  "title": "Stadtplan-Poster Südvorstadt, Leipzig",
+  "handle": "stadtplan-poster-sudvorstadt-leipzig",
+  "status": "DRAFT",
+  "vendor": "Kiezkarte",
+  "productType": "Poster",
+  "tags": [
+   "Stadtplan-Poster",
+   "Leipzig"
+  ],
+  "descriptionHtml": "<p>Südvorstadt als Stadtplan-Poster im Stil Terracotta. Straßennamen stehen direkt an den Straßen, das Viertel ist hervorgehoben.</p><p>Südvorstadt in Zahlen: 2,38 km², 35 benannte Straßen. Längste Straße im Viertel: Kurt-Eisner-Straße.</p><h3>Woher die Straßen ihre Namen haben</h3><ul><li><strong>Karl-Liebknecht-Straße:</strong> Karl Liebknecht (1871–1919), deutscher Politiker (SPD, KPD), MdR</li><li><strong>Richard-Lehmann-Straße:</strong> Richard Lehmann (1900–1945), Widerstandskämpfer gegen den Nationalsozialismus</li><li><strong>Kurt-Eisner-Straße:</strong> Kurt Eisner (1867–1919), deutscher Politiker, Journalist und Schriftsteller</li></ul><ul><li>Drei Größen, Lieferung ohne Rahmen</li><li>Wird auf Bestellung für dich gedruckt</li><li>Kartendaten © OpenStreetMap-Mitwirkende</li></ul>",
+  "seo": {
+   "title": "Stadtplan-Poster Südvorstadt, Leipzig mit Straßennamen",
+   "description": "Stadtplan-Poster von Südvorstadt in Leipzig mit Straßennamen direkt an den Straßen. In drei Größen, auf Bestellung gedruckt."
+  },
+  "productOptions": [
+   {
+    "name": "Größe",
+    "values": [
+     {
+      "name": "30 × 40 cm"
+     },
+     {
+      "name": "50 × 70 cm"
+     },
+     {
+      "name": "70 × 100 cm"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "30 × 40 cm"
+     }
+    ],
+    "price": "34.00",
+    "sku": "KK-SUDVORSTADT-30X40",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "50 × 70 cm"
+     }
+    ],
+    "price": "49.00",
+    "sku": "KK-SUDVORSTADT-50X70",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   },
+   {
+    "optionValues": [
+     {
+      "optionName": "Größe",
+      "name": "70 × 100 cm"
+     }
+    ],
+    "price": "79.00",
+    "sku": "KK-SUDVORSTADT-70X100",
+    "inventoryPolicy": "CONTINUE",
+    "inventoryItem": {
+     "tracked": false,
+     "requiresShipping": true
+    }
+   }
+  ],
+  "files": [
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/sudvorstadt_leipzig_terracotta_rahmen_50x70_mockup.jpg",
+    "alt": "Stadtplan-Poster Südvorstadt, Leipzig gerahmt an der Wand",
+    "contentType": "IMAGE"
+   },
+   {
+    "originalSource": "https://raw.githubusercontent.com/CartoonUsername/Konfi/claude/polsia-anfrage-wbpscs/stadtplan/katalog/sudvorstadt_leipzig_terracotta_rahmen_50x70_vorschau.jpg",
+    "alt": "Stadtplan-Poster Südvorstadt, Leipzig, Vorschau",
+    "contentType": "IMAGE"
+   }
+  ]
+ }
+]
